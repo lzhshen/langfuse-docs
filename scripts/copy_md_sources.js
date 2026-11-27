@@ -6,6 +6,10 @@
 const fs = require("fs");
 const path = require("path");
 const {
+  finalizeStaticMarkdown,
+  SITE_URL,
+} = require("../lib/finalize-static-markdown.js");
+const {
   stripMdxForPlainMarkdown,
 } = require("../lib/stripMdxForPlainMarkdown.js");
 const {
@@ -23,8 +27,6 @@ const {
 const {
   interpolateImportedMdxProps,
 } = require("../lib/inline-components-mdx-props.js");
-
-const SITE_URL = "https://langfuse.com";
 
 const SOURCE_DIR = path.join(process.cwd(), "content");
 const OUTPUT_DIR = path.join(process.cwd(), "public", "md-src");
@@ -238,6 +240,8 @@ function copyAll() {
       sourceHasSignupCta: /<SignupCTA\b/.test(originalContent),
     });
 
+    processed = finalizeStaticMarkdown(processed);
+
     fs.writeFileSync(dest, processed, "utf8");
     copied += 1;
   }
@@ -284,7 +288,9 @@ function applyOverrides() {
     const destRel = rel.split(path.sep).join("/");
     fs.writeFileSync(
       dest,
-      appendPageFooters(fs.readFileSync(file, "utf8"), destRel),
+      finalizeStaticMarkdown(
+        appendPageFooters(fs.readFileSync(file, "utf8"), destRel),
+      ),
       "utf8",
     );
     overridden += 1;
