@@ -1,0 +1,79 @@
+---
+title: 翻译清单与进度
+description: docs-zh 译文与英文源文件的对应关系、源快照版本与校验结果。
+---
+
+# 翻译清单与进度
+
+## 源快照
+
+- 英文源：`public/md-src/docs/`，共 131 个 `.md`（外加 `/docs` 落地页 `public/md-src/docs.md`，对应 `docs-zh/index.md`）。
+- 源提交：`895961aaa`（`fix(md-src): absolute URLs and plain headings in static markdown output`）。
+- 生成本地快照：`node scripts/copy_md_sources.js`。该目录被 `.gitignore` 忽略，`prebuild` 会先清空再重建，**不要**把译文放进 `public/md-src/`。
+
+## 目录约定
+
+- `docs-zh/<相对路径>.md` 与源文件一一对应，路径相对 `public/md-src/docs/`。
+- 例外：`public/md-src/docs.md`（`/docs` 落地页）对应 `docs-zh/index.md`。
+- `docs-zh/_glossary.md`：术语与规则，翻译前必读。
+- `docs-zh/_plan.md`：剩余文档的分档依据、选定范围（A+B 共 104 篇）与 5 个执行批次。
+- `docs-zh/_manifest.md`：本文件。
+
+## 校验
+
+```bash
+node scripts/verify-docs-zh.js                 # 校验全部译文
+node scripts/verify-docs-zh.js docs-zh/xxx.md  # 校验单篇
+```
+
+等价于 `pnpm docs-zh:verify`（若本机 `postinstall` 能跑通）。
+
+校验项：frontmatter 键与顺序、标题层级序列、代码块 info string 与内容、链接目标、图片目标、行内代码、JSX 标签序列、表格行列数、H1 数量、代码围栏配对、中间点、未翻译正文、页内锚点是否指向译文标题。
+
+## 进度
+
+选定范围共 112 篇（A 档 86 + B 档 18 + 试点 8）。批次划分见 `docs-zh/_plan.md`。
+
+| 批次    | 篇数 | 状态   |
+| ------- | ---- | ------ |
+| 试点    | 8    | 完成   |
+| 第 1 批 | 21   | 完成   |
+| 第 2 批 | 21   | 进行中 |
+| 第 3 批 | 21   | 待启动 |
+| 第 4 批 | 21   | 待启动 |
+| 第 5 批 | 20   | 待启动 |
+
+### 已完成（试点）
+
+| 译文                                                   | 源                                             | 说明                       |
+| ------------------------------------------------------ | ---------------------------------------------- | -------------------------- |
+| `docs-zh/observability/overview.md`                    | `observability/overview.md`                    | 纯正文，无代码块           |
+| `docs-zh/observability/data-model.md`                  | `observability/data-model.md`                  | mermaid 图保持原样         |
+| `docs-zh/observability/get-started.md`                 | `observability/get-started.md`                 | 最大篇幅，46 个代码块      |
+| `docs-zh/evaluation/core-concepts.md`                  | `evaluation/core-concepts.md`                  | 含裸 HTML 表格             |
+| `docs-zh/evaluation/scores/overview.md`                | `evaluation/scores/overview.md`                | 宽表格                     |
+| `docs-zh/api-and-data-platform/features/public-api.md` | `api-and-data-platform/features/public-api.md` | API 端点与 curl            |
+| `docs-zh/compatibility.md`                             | `compatibility.md`                             | MatrixTable 与 CompatBadge |
+| `docs-zh/glossary.md`                                  | `glossary.md`                                  | 71 个术语条目              |
+
+## 冒烟验证记录
+
+- `node scripts/verify-docs-zh.js`：8/8 通过。
+- `node scripts/check-h1-headings.js`：通过（全仓库）。
+- `node scripts/check-middle-dot.js`：通过（该脚本用 `git ls-files`，`docs-zh/` 提交后才会被扫描；提交前另用等价正则显式扫过，0 命中）。
+- `npx prettier --check docs-zh`：通过。
+- 站点转换链路冒烟：对 8 篇译文调用 `lib/stripMdxForPlainMarkdown.js`，代码围栏全部配对，MDX 剥离后仍为单 H1。
+- MatrixTable 查找键自检：`CompatDetail name`（12 个）与 `filters[].sections`（6 个）全部能按组件的 `startsWith` 语义匹配到译后表格行。
+
+## 剩余 124 篇的推进方式
+
+1. 按目录分批，每批 8 到 12 篇，每篇一个 subagent，并发执行。
+2. 每个 subagent 只拿到三样东西：源文件路径、输出路径、`docs-zh/_glossary.md`。不共享对话上下文。
+3. 每篇完成后立刻跑 `node scripts/verify-docs-zh.js docs-zh/<path>`，不通过就自己修到通过。
+4. 一批结束后跑一次全量门禁（verifier、Prettier、H1、中点），再进入下一批。
+5. `docs-zh/index.md` 单独一轮，源是 `public/md-src/docs.md`。
+
+## 已知取舍
+
+- `docs-zh/` 未被 `.prettierignore` 覆盖，因此译文按 Prettier 规范化（表格列宽重排、JSX 属性取消缩进）。`public/md-src/` 不受影响。
+- `filters[].label`、`CompatBadge` 文本、`CompatDetail name` 属于用户可见文字或查找键，按规则翻译；`id`、`variant`、`className`、`filterAliases` 保持英文，`#filter-*` 深链与筛选行为不变。
