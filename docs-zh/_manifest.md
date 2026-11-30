@@ -34,14 +34,16 @@ node scripts/verify-docs-zh.js docs-zh/xxx.md  # 校验单篇
 
 选定范围共 112 篇（A 档 86 + B 档 18 + 试点 8）。批次划分见 `docs-zh/_plan.md`。
 
-| 批次    | 篇数 | 状态   |
-| ------- | ---- | ------ |
-| 试点    | 8    | 完成   |
-| 第 1 批 | 21   | 完成   |
-| 第 2 批 | 21   | 进行中 |
-| 第 3 批 | 21   | 待启动 |
-| 第 4 批 | 21   | 待启动 |
-| 第 5 批 | 20   | 待启动 |
+| 批次    | 篇数 | 状态 |
+| ------- | ---- | ---- |
+| 试点    | 8    | 完成 |
+| 第 1 批 | 21   | 完成 |
+| 第 2 批 | 21   | 完成 |
+| 第 3 批 | 21   | 完成 |
+| 第 4 批 | 21   | 完成 |
+| 第 5 批 | 20   | 完成 |
+
+全部 112 篇已译完并通过校验。
 
 ### 已完成（试点）
 
@@ -58,20 +60,22 @@ node scripts/verify-docs-zh.js docs-zh/xxx.md  # 校验单篇
 
 ## 冒烟验证记录
 
-- `node scripts/verify-docs-zh.js`：8/8 通过。
+全量 112 篇完成后：
+
+- `node scripts/verify-docs-zh.js`：112/112 通过。
 - `node scripts/check-h1-headings.js`：通过（全仓库）。
-- `node scripts/check-middle-dot.js`：通过（该脚本用 `git ls-files`，`docs-zh/` 提交后才会被扫描；提交前另用等价正则显式扫过，0 命中）。
+- `node scripts/check-middle-dot.js`：通过（`git ls-files` 共 2208 个文本文件）。
 - `npx prettier --check docs-zh`：通过。
-- 站点转换链路冒烟：对 8 篇译文调用 `lib/stripMdxForPlainMarkdown.js`，代码围栏全部配对，MDX 剥离后仍为单 H1。
+- 产物卫生：112 篇均无 `<!-- agent-instructions -->` 残留、无 `h2]:mt-6` 转换残留、文件末尾有换行。
+- 正文覆盖：6946 行正文中 5953 行含中文（85.7%）。其余为 JSX 属性行、`export const` 代码块、纯链接行，本就不该翻译。
 - MatrixTable 查找键自检：`CompatDetail name`（12 个）与 `filters[].sections`（6 个）全部能按组件的 `startsWith` 语义匹配到译后表格行。
+- 三份 agentic-access 页的「Agent 能力 / 推荐的接入方式」表格四行文本已逐字对齐。
 
-## 剩余 124 篇的推进方式
+## 尚未覆盖的部分
 
-1. 按目录分批，每批 8 到 12 篇，每篇一个 subagent，并发执行。
-2. 每个 subagent 只拿到三样东西：源文件路径、输出路径、`docs-zh/_glossary.md`。不共享对话上下文。
-3. 每篇完成后立刻跑 `node scripts/verify-docs-zh.js docs-zh/<path>`，不通过就自己修到通过。
-4. 一批结束后跑一次全量门禁（verifier、Prettier、H1、中点），再进入下一批。
-5. `docs-zh/index.md` 单独一轮，源是 `public/md-src/docs.md`。
+- **`/docs` 落地页**：`public/md-src/docs.md` 对应 `docs-zh/index.md`，本轮未译。`_plan.md` 的 104 篇按 `public/md-src/docs/` 的相对路径枚举，该落地页不在其中。
+- **C 档 16 篇与 D 档 3 篇**：理由见 `docs-zh/_plan.md`。
+- **`public/md-src/faq/` 下 129 篇 FAQ**：本轮不译，理由同上。
 
 ## 已知取舍
 

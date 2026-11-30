@@ -8,7 +8,7 @@ sidebarTitle: 修正
 
 有了修正，你就可以在追踪与观测视图中直接记录 LLM 输出的改进版本。领域专家可以写下模型原本应该生成的内容，为微调数据集和持续改进打下基础。
 
-  ![带 diff 视图的修正后输出](https://langfuse.com/images/docs/corrections-diff-view.png)
+![带 diff 视图的修正后输出](https://langfuse.com/images/docs/corrections-diff-view.png)
 
 ## 为什么要用修正？
 

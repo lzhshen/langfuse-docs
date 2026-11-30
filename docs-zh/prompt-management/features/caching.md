@@ -200,7 +200,7 @@ prompt.compile(input="test")
 
 以下是使用 Langfuse Cloud 顺序执行 1000 次的结果（包含网络延迟）：
 
-  ![性能图表](https://langfuse.com/images/docs/prompt-performance-chart.png)
+![性能图表](https://langfuse.com/images/docs/prompt-performance-chart.png)
 
 ```
 count    1000.000000

@@ -10,7 +10,7 @@ Langfuse CLI 封装了完整的 [Langfuse API](https://langfuse.com/docs/api-and
 
 对于无法运行命令或安装包的工具，请改用 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server)。两者都能访问提示词管理之外的 Langfuse 功能。
 
-  ![Langfuse CLI](https://langfuse.com/images/changelog/2026-02-17-langfuse-cli.jpg)
+![Langfuse CLI](https://langfuse.com/images/changelog/2026-02-17-langfuse-cli.jpg)
 
 完整文档见专门的 [CLI GitHub 仓库](https://github.com/langfuse/langfuse-cli)。
 
@@ -26,7 +26,7 @@ npx @langfuse/cli api <resource> <action>
 please install @langfuse/cli
 ```
 
-  **注意：** 该包此前以 `langfuse-cli` 名称发布。该包与本包内容一致，并会同步更新，直到我们发布新的主版本。建议从现在起使用 `@langfuse/cli`。
+**注意：** 该包此前以 `langfuse-cli` 名称发布。该包与本包内容一致，并会同步更新，直到我们发布新的主版本。建议从现在起使用 `@langfuse/cli`。
 
 ## 从 `langfuse-cli` 迁移到新的 `@langfuse/cli` 包
 

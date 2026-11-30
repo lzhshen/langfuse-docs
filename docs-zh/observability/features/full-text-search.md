@@ -28,9 +28,9 @@ _[Video: 用全文搜索查找追踪](https://static.langfuse.com/docs-videos/fu
 
 在 `/api/public/v2/observations` 上构造筛选条件时，取值精确已知就用 `=`，想做基于 token 的搜索就用 `matches`：
 
-- 对 `input` 和 `output`，`matches` **不区分大小写**，所以 `refund failed` 可以匹配 `Refund Failed`。
+- `matches` 对 `input` 和 `output` **不区分大小写**，所以 `refund failed` 可以匹配 `Refund Failed`。
 - 对 metadata 筛选条件，`matches` **区分大小写**，作用于所选键的字符串 metadata 值。
-- 对 `input` 和 `output`，`contains`、`starts with`、`ends with` 这类子串运算符会返回 `400`，除非同一请求在 `input` 或 `output` 上还有 `=` 或 `matches` 条件，因为单独使用它们需要做缓慢的全内容扫描。在这些字段上做 token 搜索请改用 `matches`。
+- `contains`、`starts with`、`ends with` 这类子串运算符在 `input` 和 `output` 上会被拒绝并返回 `400`，除非同一请求还有 `=` 或 `matches` 条件作用于 `input` 或 `output`，因为单独使用它们需要做缓慢的全内容扫描。在这些字段上做 token 搜索请改用 `matches`。
 
 针对观测输出的 `matches` 筛选示例：
 
