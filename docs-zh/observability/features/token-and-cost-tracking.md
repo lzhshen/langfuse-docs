@@ -18,9 +18,9 @@ Langfuse 会追踪应用中每次 LLM 调用的用量与成本，让你可以按
 
 追踪到用量与成本后，你可以让这些数据发挥作用：
 
-- **[创建仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)：** 按模型、标签或用户监控成本。
-- **[设置告警](https://langfuse.com/docs/observability/features/alerts)：** 支出超过阈值时自动收到通知。
-- **[使用 Metrics API 查询](https://langfuse.com/docs/metrics/features/metrics-api)：** 按应用类型、用户或标签筛选，获取聚合的用量与成本，用于分析、计费和限流。
+- **[创建仪表盘](../../metrics/features/custom-dashboards.md)：** 按模型、标签或用户监控成本。
+- **[设置告警](alerts.md)：** 支出超过阈值时自动收到通知。
+- **[使用 Metrics API 查询](../../metrics/features/metrics-api.md)：** 按应用类型、用户或标签筛选，获取聚合的用量与成本，用于分析、计费和限流。
 
 ## 成本追踪的工作原理
 
@@ -115,12 +115,12 @@ DELETE /api/public/models/{id}
 
 ### 组织级模型定义
 
-在 **Organization Settings > Models** 中为所有项目统一定义模型，或通过 [Organization Models API](https://api.reference.langfuse.com/#tag/organizationmodels) 配合[组织范围的 API 密钥](https://langfuse.com/docs/administration/scim-and-org-api)管理它们。除非项目定义了匹配的项目模型，否则每个项目都会继承这些定义（见[模型解析](#模型解析)）。
+在 **Organization Settings > Models** 中为所有项目统一定义模型，或通过 [Organization Models API](https://api.reference.langfuse.com/#tag/organizationmodels) 配合[组织范围的 API 密钥](../../administration/scim-and-org-api.md)管理它们。除非项目定义了匹配的项目模型，否则每个项目都会继承这些定义（见[模型解析](#模型解析)）。
 
 - **克隆与覆盖：** 在 Langfuse 默认模型上使用 **Clone to organization** 从其价格开始，或在 **Project Settings > Models** 中使用 **Clone to project** 为一个项目覆盖组织模型。模式匹配的现有项目模型在被删除之前仍然优先。
 - **Overridden 标签与摄取：** **Overridden** 标签只比较模型名称，而摄取时匹配正则表达式模式。
 - **Test Model Match：** 在组织页面上，它只针对组织模型和 Langfuse 默认模型进行测试；在项目内部，项目模型仍可能优先。
-- **权限与审计：** 由组织的 Owner 和 Admin 管理（[RBAC](https://langfuse.com/docs/administration/rbac#reading-scopes)），变更记录在[审计日志](https://langfuse.com/docs/administration/audit-logs)中。
+- **权限与审计：** 由组织的 Owner 和 Admin 管理（[RBAC](../../administration/rbac.md#如何阅读权限范围)），变更记录在[审计日志](../../administration/audit-logs.md)中。
 
 ### 模型解析
 

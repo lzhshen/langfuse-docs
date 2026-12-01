@@ -24,15 +24,15 @@ skill 是交给 agent 的一套指令。它和提示词类似，但可以包含�
 
 ## 发布并为 skill 建立版本
 
-在 UI 中创建 skill，用 CLI 推送本地文件夹，或通过 API 发布。每个版本都会保存完整的文件集合。[移动 `staging`、`production` 等标签](https://langfuse.com/docs/skill-management/version-control#labels)，即可在不改动应用代码的情况下提升或回滚某个版本。
+在 UI 中创建 skill，用 CLI 推送本地文件夹，或通过 API 发布。每个版本都会保存完整的文件集合。[移动 `staging`、`production` 等标签](version-control.md#回滚)，即可在不改动应用代码的情况下提升或回滚某个版本。
 
 ## 把 skill 加载到你的 agent
 
-[用 CLI 安装 skill 文件夹，或通过 API 获取文件](https://langfuse.com/docs/skill-management/get-started#load-your-skill)。你的 agent 框架负责把 skill 提供给模型，并控制文件加载和脚本执行。
+[用 CLI 安装 skill 文件夹，或通过 API 获取文件](get-started.md#使用你的-skill)。你的 agent 框架负责把 skill 提供给模型，并控制文件加载和脚本执行。
 
 ## 追踪 skill 使用情况
 
-[上报可用的 skill，并追踪文件加载工具](https://langfuse.com/docs/skill-management/tracing)，以查看模型可以使用哪些版本，以及 agent 加载了哪些文件。发布或安装 skill 并不会自动追踪它的使用。
+[上报可用的 skill，并追踪文件加载工具](tracing.md)，以查看模型可以使用哪些版本，以及 agent 加载了哪些文件。发布或安装 skill 并不会自动追踪它的使用。
 
 ## 当前限制
 
@@ -69,4 +69,4 @@ skill 是交给 agent 的一套指令。它和提示词类似，但可以包含�
 
 ## 快速开始
 
-[创建并加载你的第一个 skill](https://langfuse.com/docs/skill-management/get-started)。要迁移已有的 skill，请查看[文件格式](https://langfuse.com/docs/prompt-and-skill-management/concepts#skill-structure)和[当前限制](#当前限制)。
+[创建并加载你的第一个 skill](get-started.md)。要迁移已有的 skill，请查看[文件格式](../prompt-and-skill-management/concepts.md#skill-结构)和[当前限制](#当前限制)。

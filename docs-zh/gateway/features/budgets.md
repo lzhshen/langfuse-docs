@@ -27,12 +27,12 @@ description: 设置预算，为每个网关密钥、每个用户以及整个组�
 
 ## 设置预算
 
-选择 **Add budget**，或在 **Users** 或 **API keys** 表格的某一行上选择 **Edit budget**。你也可以在[创建密钥](https://langfuse.com/docs/gateway/features/api-keys#create-a-key)时设置预算。行上的 [Show traces](https://langfuse.com/docs/gateway/features/api-keys#show-traces) 会打开该用户或该密钥的追踪。
+选择 **Add budget**，或在 **Users** 或 **API keys** 表格的某一行上选择 **Edit budget**。你也可以在[创建密钥](api-keys.md#创建密钥)时设置预算。行上的 [Show traces](api-keys.md#show-traces) 会打开该用户或该密钥的追踪。
 
 预算按每天（00:00 UTC）、每周（周一）、每月（1 日）重置，或永不重置（默认）。它只统计设置之后的支出。改金额会保留已统计的支出；改重置周期会重新开始计数。
 
 支出根据模型价格计算，所以带预算的密钥只能调用 Langfuse
-有[价格](https://langfuse.com/docs/observability/features/token-and-cost-tracking)的模型。
+有[价格](../../observability/features/token-and-cost-tracking.md)的模型。
 
 ## 默认预算
 
@@ -63,7 +63,7 @@ description: 设置预算，为每个网关密钥、每个用户以及整个组�
 
 在 **AI Gateway → Budgets** 上某个用户或 API 密钥的行菜单里，或在 **AI Gateway → Gateway keys** 上某个密钥处，选择 **Reset budget**。
 
-重置会立即把当前周期的支出归零，同时保留上限、重置周期和提醒阈值，因此新周期内提醒可以再次触发。管理员和所有者可以重置任何用户或 API 密钥的预算；用户可以重置自己 API 密钥的预算。重置操作会记入[审计日志](https://langfuse.com/docs/administration/audit-logs)。
+重置会立即把当前周期的支出归零，同时保留上限、重置周期和提醒阈值，因此新周期内提醒可以再次触发。管理员和所有者可以重置任何用户或 API 密钥的预算；用户可以重置自己 API 密钥的预算。重置操作会记入[审计日志](../../administration/audit-logs.md)。
 
 重置处于[默认预算](#默认预算)下的用户或密钥，会按当前默认上限为其创建一个自定义预算，
 此后默认值的变更不再对它生效。组织预算无法重置。

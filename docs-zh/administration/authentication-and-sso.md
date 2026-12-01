@@ -10,7 +10,7 @@ description: Langfuse 中单点登录（SSO）方式概述
 
 为了提升安全性，你还可以通过 OIDC 配置 Enterprise SSO（例如 Okta、Authentik、GitHub Enterprise、OneLogin、Azure AD、Keycloak、JumpCloud 等）。
 
-有关授权的更多细节，请参见 [RBAC 文档](https://langfuse.com/docs/administration/rbac)。
+有关授权的更多细节，请参见 [RBAC 文档](rbac.md)。
 
 对于自托管实例，请参见[自托管身份验证与 SSO 指南](https://langfuse.com/self-hosting/security/authentication-and-sso)。
 
@@ -58,7 +58,7 @@ Langfuse 仅通过 OIDC 支持 **Enterprise SSO**（例如 Okta、Authentik、On
 细节：
 
 - **迁移：** 使用邮箱/密码或社交登录注册的现有用户，会在 Enterprise SSO 提供方设置完成后自动迁移过去。
-- **授权：** Enterprise SSO 不会在注册时为新用户自动预配[角色](https://langfuse.com/docs/administration/rbac)。用户必须被邀请加入组织，可以通过 UI（设置 > 成员）或 [SCIM API](https://langfuse.com/docs/administration/scim-and-org-api)。
+- **授权：** Enterprise SSO 不会在注册时为新用户自动预配[角色](rbac.md)。用户必须被邀请加入组织，可以通过 UI（设置 > 成员）或 [SCIM API](scim-and-org-api.md)。
 - **登录：** 要用 Enterprise SSO 提供方登录，请（1）输入你的邮箱地址，（2）点击「继续」。你将被重定向到 Enterprise SSO 提供方进行身份验证。
 
   ![SSO 登录流程](https://langfuse.com/images/security/sso-signin.png)
@@ -179,8 +179,8 @@ https://cloud.langfuse.com/auth/sso-initiate?provider=<PROVIDER>
 ##### 使用 SCIM 进行用户预配
 
 Okta 不支持在自定义 OIDC 应用上启用 SCIM，因此除了上面的 OIDC 应用之外，你还需要一个专用于 SCIM 预配的**第二个 Okta 应用**。
-参见 [Okta SCIM 设置指南](https://langfuse.com/docs/administration/scim-and-org-api#okta)。
+参见 [Okta SCIM 设置指南](scim-and-org-api.md#okta)。
 
 ## 相关资源
 
-- [SCIM 与 Organization API](https://langfuse.com/docs/administration/scim-and-org-api)：在配置 SSO 后自动化用户预配、角色分配和项目设置
+- [SCIM 与 Organization API](scim-and-org-api.md)：在配置 SSO 后自动化用户预配、角色分配和项目设置

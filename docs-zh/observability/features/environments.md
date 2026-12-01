@@ -48,11 +48,11 @@ _[视频：按环境筛选](https://static.langfuse.com/docs-videos/environments
 `environment` 属性在 Langfuse 的所有事件上都可用：
 
 - 追踪
-- [观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)
+- [观测](../data-model.md#观测追踪与会话)
 - 评分
 - 会话
 
-更多细节参见[数据模型](https://langfuse.com/docs/observability/data-model)。
+更多细节参见[数据模型](../data-model.md)。
 
 **Python SDK**
 

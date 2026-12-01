@@ -5,7 +5,7 @@ description: 用全新的工作流工具轻松管理你的标注任务。创建�
 
 # 标注队列
 
-标注队列是一种人工的[评估方法](https://langfuse.com/docs/evaluation/core-concepts#evaluation-methods)，为领域专家而设计，用来给追踪、观测或会话添加[评分](https://langfuse.com/docs/evaluation/scores/overview)和评论。
+标注队列是一种人工的[评估方法](../core-concepts.md#评估方法)，为领域专家而设计，用来给追踪、观测或会话添加[评分](../scores/overview.md)和评论。
 
 _[视频：创建并使用标注队列](https://static.langfuse.com/docs-videos/2025-12-19-annotation-queues.mp4)：Human Annotation > 「New queue」：把它命名为「Error Analysis」，添加「First Pass」评分配置，然后点击「Create queue」。在 Tracing 中选中三条追踪，在操作栏选择「Add to Annotation Queue」，并挑选「Error Analysis」。用「Process queue」打开队列，在 Annotate 面板中标注第一条条目。_
 
@@ -13,8 +13,8 @@ _[视频：创建并使用标注队列](https://static.langfuse.com/docs-videos/
 
 - 手动探查应用的输出结果，并为其添加评分和评论
 - 让领域专家为一小部分追踪添加评分和评论
-- 添加[修正后的输出](https://langfuse.com/docs/observability/features/corrections)，记录模型本应生成的内容
-- 让 LLM-as-a-Judge 评估与人工标注对齐：在[评分分析](https://langfuse.com/docs/evaluation/scores/score-analytics#human-vs-ai-annotation-agreement)中度量一致性，并用审阅者的标注[校准裁判](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)
+- 添加[修正后的输出](../../observability/features/corrections.md)，记录模型本应生成的内容
+- 让 LLM-as-a-Judge 评估与人工标注对齐：在[评分分析](../scores/score-analytics.md#人工标注与-ai-标注的一致性)中度量一致性，并用审阅者的标注[校准裁判](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)
 
 ## 分步设置
 
@@ -23,7 +23,7 @@ _[视频：创建并使用标注队列](https://static.langfuse.com/docs-videos/
 ### 创建新的标注队列
 
 - 点击 `New Queue` 创建新队列。
-- 选择该队列要使用的 [`Score Configs`](https://langfuse.com/docs/evaluation/scores/data-model#score-config)。
+- 选择该队列要使用的 [`Score Configs`](../scores/data-model.md#评分配置)。
 - 设置 `Queue name` 和 `Description`（可选）。
 - 为队列分配用户（可选）。
 

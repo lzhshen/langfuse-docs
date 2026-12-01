@@ -14,7 +14,7 @@ _[Video: 用全文搜索查找追踪](https://static.langfuse.com/docs-videos/fu
 
 用追踪表和观测表上方的搜索栏，在 `input` 与 `output` 内容中搜索。匹配到的追踪和观测会被返回，这样你能快速定位要找的那次运行，并把搜索与已有的筛选条件、时间范围选择器结合使用。
 
-在 v4 的观测表和追踪表上，全文搜索也内嵌在[筛选搜索栏](https://langfuse.com/docs/observability/features/filter-search-bar)中，与 `level:ERROR`、`latency:>2` 这类结构化筛选条件并列。
+在 v4 的观测表和追踪表上，全文搜索也内嵌在[筛选搜索栏](filter-search-bar.md)中，与 `level:ERROR`、`latency:>2` 这类结构化筛选条件并列。
 
 ## 性能
 
@@ -24,7 +24,7 @@ _[Video: 用全文搜索查找追踪](https://static.langfuse.com/docs-videos/fu
 
 ## 通过 API 搜索
 
-[Observations API v2](https://langfuse.com/docs/api-and-data-platform/features/public-api#v2) 支持 `matches` 运算符，用于对 `input`、`output` 和字符串类型的 `metadata` 筛选条件做基于 token 的全文搜索。
+[Observations API v2](../../api-and-data-platform/features/public-api.md#observations-api-v2) 支持 `matches` 运算符，用于对 `input`、`output` 和字符串类型的 `metadata` 筛选条件做基于 token 的全文搜索。
 
 在 `/api/public/v2/observations` 上构造筛选条件时，取值精确已知就用 `=`，想做基于 token 的搜索就用 `matches`：
 
@@ -59,6 +59,6 @@ _[Video: 用全文搜索查找追踪](https://static.langfuse.com/docs-videos/fu
 ]
 ```
 
-把该 JSON 数组作为 URL 编码的 `filter` 查询参数，传给 `GET /api/public/v2/observations`。完整的筛选 schema 见 [Observations API v2 文档](https://langfuse.com/docs/api-and-data-platform/features/public-api#v2)与 [API 参考](https://api.reference.langfuse.com/#tag/observations/GET/api/public/v2/observations)。
+把该 JSON 数组作为 URL 编码的 `filter` 查询参数，传给 `GET /api/public/v2/observations`。完整的筛选 schema 见 [Observations API v2 文档](../../api-and-data-platform/features/public-api.md#observations-api-v2)与 [API 参考](https://api.reference.langfuse.com/#tag/observations/GET/api/public/v2/observations)。
 
 ## GitHub 讨论

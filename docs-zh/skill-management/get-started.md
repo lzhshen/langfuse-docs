@@ -17,9 +17,9 @@ description: 创建带版本的 agent skill，并用 CLI、Python SDK、JavaScri
 | Enterprise  | 可用              |
 | Self Hosted | Langfuse v4.73.0+ |
 
-本指南带你完成在 Langfuse 中创建和使用 skill 的全过程。如果你想先理解什么是 skill 管理、它为什么重要，请先阅读 [skill 管理概述](https://langfuse.com/docs/skill-management/overview)。关于 skill 在 Langfuse 中的结构以及后台的运行方式，参见[核心概念](https://langfuse.com/docs/prompt-and-skill-management/concepts)。
+本指南带你完成在 Langfuse 中创建和使用 skill 的全过程。如果你想先理解什么是 skill 管理、它为什么重要，请先阅读 [skill 管理概述](overview.md)。关于 skill 在 Langfuse 中的结构以及后台的运行方式，参见[核心概念](../prompt-and-skill-management/concepts.md)。
 
-**_想改为管理提示词？_** _请参阅 [提示词管理快速开始指南](https://langfuse.com/docs/prompt-management/get-started)。_
+**_想改为管理提示词？_** _请参阅 [提示词管理快速开始指南](../prompt-management/get-started.md)。_
 
 **从 Langfuse 开始** [注册](https://langfuse.com/cloud)
 
@@ -41,7 +41,7 @@ with Langfuse.
 
 _**要求** MCP 客户端支持 [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview)（例如 Claude Code 2.1.331 或更高版本），并具备项目级 API 密钥对。_
 
-连接 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#bundled-skills)，即可自动加载内置的 skill：
+连接 [Langfuse MCP server](../api-and-data-platform/features/mcp-server.md#内置-skills)，即可自动加载内置的 skill：
 
 ```bash
 export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -57,7 +57,7 @@ claude mcp add --transport http langfuse "$LANGFUSE_HOST/api/public/mcp" \
   --header "Authorization: Basic $(printf '%s:%s' "$LANGFUSE_PUBLIC_KEY" "$LANGFUSE_SECRET_KEY" | base64 | tr -d '\n')"
 ```
 
-其他 MCP 客户端参见 [MCP server 设置](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#set-up)。
+其他 MCP 客户端参见 [MCP server 设置](../api-and-data-platform/features/mcp-server.md#设置)。
 
 然后向你的 agent 提问：
 
@@ -165,7 +165,7 @@ mkdir -p skill_name
 langfuse skills push ./skill_name --label production
 ```
 
-该命令会输出已保存的版本。通过 API 发布和管理标签参见[版本控制](https://langfuse.com/docs/skill-management/version-control)。
+该命令会输出已保存的版本。通过 API 发布和管理标签参见[版本控制](version-control.md)。
 
 **Python SDK**
 
@@ -374,6 +374,6 @@ curl --get "$LANGFUSE_BASE_URL/api/public/skills/files/content" \
 
 你已经创建并加载了第一个 skill，接下来我们建议你做以下几件事，以充分利用 Langfuse skill 管理：
 
-- [发布修订并用标签提升它](https://langfuse.com/docs/skill-management/version-control)。
-- [追踪可用的 skill 和已加载的文件](https://langfuse.com/docs/skill-management/tracing)。
+- [发布修订并用标签提升它](version-control.md)。
+- [追踪可用的 skill 和已加载的文件](tracing.md)。
 - [排查缺失的 skill 或上传失败](https://langfuse.com/faq/all/skill-management-limits-and-troubleshooting)。

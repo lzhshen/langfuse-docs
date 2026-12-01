@@ -216,6 +216,6 @@ const handler = new CallbackHandler({
 
 ## 相关资源
 
-- 想在生产环境中对提示词版本做 A/B 测试，见 [A/B 测试](https://langfuse.com/docs/prompt-management/features/a-b-testing)。
-- 想在数据集上对应用改动做基准测试，见[数据集](https://langfuse.com/docs/evaluation/experiments/datasets)和[通过 UI 做实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)。
-- 想按发布或版本对比成本、延迟与质量，见[指标](https://langfuse.com/docs/metrics/overview)和[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)。
+- 想在生产环境中对提示词版本做 A/B 测试，见 [A/B 测试](../../prompt-management/features/a-b-testing.md)。
+- 想在数据集上对应用改动做基准测试，见[数据集](../../evaluation/experiments/datasets.md)和[通过 UI 做实验](../../evaluation/experiments/experiments-via-ui.md)。
+- 想按发布或版本对比成本、延迟与质量，见[指标](../../metrics/overview.md)和[自定义仪表盘](../../metrics/features/custom-dashboards.md)。

@@ -6,7 +6,7 @@ description: 在 generation 上上报可用的 skill，并在 Langfuse 追踪中
 
 # 关联到追踪
 
-记录模型可以使用哪些 skill 版本，以及 agent 加载了哪些文件。使用你的框架的 OpenTelemetry 埋点，或者 Langfuse 的 Python、JavaScript/TypeScript SDK，然后附加下面的 skill 元数据。先为你的模型调用和工具调用[配置追踪](https://langfuse.com/docs/observability/sdk/overview)。
+记录模型可以使用哪些 skill 版本，以及 agent 加载了哪些文件。使用你的框架的 OpenTelemetry 埋点，或者 Langfuse 的 Python、JavaScript/TypeScript SDK，然后附加下面的 skill 元数据。先为你的模型调用和工具调用[配置追踪](../observability/sdk/overview.md)。
 
 ## 可用 skill 与已加载文件
 
@@ -74,7 +74,7 @@ with propagate_attributes(
     run_agent()
 ```
 
-另外单独获取 [skill 内容](https://langfuse.com/docs/skill-management/get-started#api-fetch)并把它提供给你的 agent。在这里上报 skill 只是附加追踪元数据。
+另外单独获取 [skill 内容](get-started.md#通过-api-获取)并把它提供给你的 agent。在这里上报 skill 只是附加追踪元数据。
 
 **JS/TS SDK**
 
@@ -128,7 +128,7 @@ await propagateAttributes(
 );
 ```
 
-另外单独获取 [skill 内容](https://langfuse.com/docs/skill-management/get-started#api-fetch)并把它提供给你的 agent。在这里上报 skill 只是附加追踪元数据。
+另外单独获取 [skill 内容](get-started.md#通过-api-获取)并把它提供给你的 agent。在这里上报 skill 只是附加追踪元数据。
 
 在 SDK 示例中，`run_agent` 或 `runAgent` 是你现有的、已埋点的 agent。传播作用域会把 skill 列表附加到活动观测和新的子 span 上。嵌套的 skill 列表会替换外层列表；`[]` 会清空它。该列表只在当前进程内有效。带上版本可以把观测关联到已保存的 Langfuse skill 版本；没有版本的 skill 仍可按名称上报。
 
@@ -142,7 +142,7 @@ await propagateAttributes(
 | `skill_read`                  | `skillName` 和相对的 `path`                          |
 | `readFile`, `Read`            | `path` 或 `file_path` 中的已安装文件路径             |
 
-当工具执行成功、返回非空输出，且输入匹配可用列表中的某个 skill 时，Langfuse 会记录一次 skill 加载。对于 `readFile` 和 `Read`，路径必须把 skill 名称作为一个目录段包含在内，例如 `.agents/skills/skill_name/SKILL.md`。记录工具观测的方法参见 [SDK 埋点](https://langfuse.com/docs/observability/sdk/instrumentation)。
+当工具执行成功、返回非空输出，且输入匹配可用列表中的某个 skill 时，Langfuse 会记录一次 skill 加载。对于 `readFile` 和 `Read`，路径必须把 skill 名称作为一个目录段包含在内，例如 `.agents/skills/skill_name/SKILL.md`。记录工具观测的方法参见 [SDK 埋点](../observability/sdk/instrumentation.md)。
 
 如果你的 agent 通过其他工具或输入格式加载 skill，请带上工具名称以及输入和输出的样例[提交 GitHub issue](https://github.com/langfuse/langfuse/issues)。
 
@@ -153,7 +153,7 @@ await propagateAttributes(
 <Details>
 <Summary>JavaScript/TypeScript 示例：获取 skill 并追踪加载过程</Summary>
 
-运行这段代码之前先[配置 JavaScript 追踪](https://langfuse.com/docs/observability/sdk/overview)。示例 generation 不会调用模型；请把它的输入和输出替换成你真实的请求和响应。
+运行这段代码之前先[配置 JavaScript 追踪](../observability/sdk/overview.md)。示例 generation 不会调用模型；请把它的输入和输出替换成你真实的请求和响应。
 
 ```typescript
 import { trace } from "@opentelemetry/api";

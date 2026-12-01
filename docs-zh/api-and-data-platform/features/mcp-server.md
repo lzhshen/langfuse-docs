@@ -10,9 +10,9 @@ Langfuse [MCP](https://modelcontextprotocol.io) server 让 AI agent 在 Langfuse
 
 如果你有反馈或新工具的想法，请[在 GitHub 上分享](https://github.com/orgs/langfuse/discussions/10605)。
 
-如果你的 agent 能安装 CLI 工具并运行 bash 命令，我们建议配合 [Langfuse Agent Skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill) 与 [Langfuse CLI](https://langfuse.com/docs/api-and-data-platform/features/cli) 使用。该 MCP server 还为支持 MCP skills 的客户端[内置了 Langfuse skills](#内置-skills)。
+如果你的 agent 能安装 CLI 工具并运行 bash 命令，我们建议配合 [Langfuse Agent Skill](agent-skill.md) 与 [Langfuse CLI](cli.md) 使用。该 MCP server 还为支持 MCP skills 的客户端[内置了 Langfuse skills](#内置-skills)。
 
-本文介绍的是 Langfuse MCP server，它需要项目的 API 密钥。[Langfuse docs MCP server](https://langfuse.com/docs/docs-mcp) 是另一个用于搜索文档的公开 server。
+本文介绍的是 Langfuse MCP server，它需要项目的 API 密钥。[Langfuse docs MCP server](../../docs-mcp.md) 是另一个用于搜索文档的公开 server。
 
 ## MCP Reference
 
@@ -342,7 +342,7 @@ http_headers = { "Authorization" = "Basic {your-base64-token}" }
 
 ## 内置 skills
 
-MCP server 内置了官方 [Langfuse Agent Skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill)（`langfuse`）与迁移 skill（`migrate-to-langfuse`），通过 [MCP Skills 扩展](https://modelcontextprotocol.io/extensions/skills/overview)（`io.modelcontextprotocol/skills`）提供。支持 MCP skills 的客户端（例如 Claude Code 2.1.331 或更高版本）在连接后会自动发现并加载它们，自托管部署会提供与其 Langfuse 版本匹配的 skills。如果你的客户端不支持 MCP skills，请改为[从 GitHub 安装 skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill#install)。
+MCP server 内置了官方 [Langfuse Agent Skill](agent-skill.md)（`langfuse`）与迁移 skill（`migrate-to-langfuse`），通过 [MCP Skills 扩展](https://modelcontextprotocol.io/extensions/skills/overview)（`io.modelcontextprotocol/skills`）提供。支持 MCP skills 的客户端（例如 Claude Code 2.1.331 或更高版本）在连接后会自动发现并加载它们，自托管部署会提供与其 Langfuse 版本匹配的 skills。如果你的客户端不支持 MCP skills，请改为[从 GitHub 安装 skill](agent-skill.md#安装)。
 
 ## 过滤逻辑根观测
 
@@ -364,8 +364,8 @@ MCP server 内置了官方 [Langfuse Agent Skill](https://langfuse.com/docs/api-
 ## 相关文档
 
 - [MCP Reference](https://mcp.reference.langfuse.com) - MCP server、配置片段、工具、schema 与请求的参考
-- [Agentic Prompt Management](https://langfuse.com/docs/prompt-management/features/agentic-access) - 使用 agent 获取、创建、迁移和更新提示词
-- [Prompt Management Overview](https://langfuse.com/docs/prompt-management/overview) - 了解 Langfuse 提示词管理
-- [Public API](https://langfuse.com/docs/api-and-data-platform/features/public-api) - 用于程序化访问的 REST API
-- [Langfuse Agent Skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill) - 在你的编码 agent 中使用 Langfuse 功能
+- [Agentic Prompt Management](../../prompt-management/features/agentic-access.md) - 使用 agent 获取、创建、迁移和更新提示词
+- [Prompt Management Overview](../../prompt-management/overview.md) - 了解 Langfuse 提示词管理
+- [Public API](public-api.md) - 用于程序化访问的 REST API
+- [Langfuse Agent Skill](agent-skill.md) - 在你的编码 agent 中使用 Langfuse 功能
 - [Langfuse for Agents](https://langfuse.com/agents) - 面向编码 agent 的 skill、CLI 与 MCP server 概述

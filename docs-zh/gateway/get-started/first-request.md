@@ -8,7 +8,7 @@ description: 创建个人网关 API 密钥，把你的 coding agent、SDK 或应
 
 **Beta。** Langfuse AI Gateway 处于公开 beta 阶段，仍可能发生变化。
 
-本页带你走完通过网关发送第一个请求的流程。如果你的组织还没有配置好网关，请先让管理员按照[设置网关](https://langfuse.com/docs/gateway/get-started/admin-setup)操作。
+本页带你走完通过网关发送第一个请求的流程。如果你的组织还没有配置好网关，请先让管理员按照[设置网关](admin-setup.md)操作。
 
 ## 设置步骤
 
@@ -32,14 +32,14 @@ export LANGFUSE_GATEWAY_HOST="https://gateway.cloud.langfuse.com"
 
 你需要具备组织的 AI Gateway、Member、Admin 或 Owner 角色。Viewer
 无法创建网关密钥。参见[角色与
-权限](https://langfuse.com/docs/administration/rbac)。
+权限](../../administration/rbac.md)。
 
 用于 CI 或共享服务时，请让管理员提供一个服务账号密钥。参见 [API
-密钥](https://langfuse.com/docs/gateway/features/api-keys)。
+密钥](../features/api-keys.md)。
 
 ### 选择一个模型
 
-选择一个你可以调用的模型。它的 ID 形如 `<connection>:<model>`，例如 `openai-prod:<model>`。要发送哪种形式，参见[模型 ID](https://langfuse.com/docs/gateway/features/models#model-ids)。
+选择一个你可以调用的模型。它的 ID 形如 `<connection>:<model>`，例如 `openai-prod:<model>`。要发送哪种形式，参见[模型 ID](../features/models.md#模型-id)。
 
 **Langfuse UI**
 
@@ -90,7 +90,7 @@ _**Requires** 一个 `ANTHROPIC` 供应商连接。_
 3. 在 **Capabilities → General restrictions** 下，把 `*` 加入 **Allowed egress hosts**。否则 Claude 无法访问网关之外的服务，比如 GitHub。
 4. 选择 **Apply Changes**，再选择 **Save & Restart**，然后在新会话中发送一条消息。
 
-_这个示例使用 EU 主机。如果你的组织在其他区域，请使用你所在区域的[网关主机](https://langfuse.com/docs/gateway/features/rest-api#gateway-hosts)。_
+_这个示例使用 EU 主机。如果你的组织在其他区域，请使用你所在区域的[网关主机](../features/rest-api.md#网关主机)。_
 
 - [完整的 Claude Desktop 指南](https://langfuse.com/integrations/developer-tools/claude-code-gateway#claude-desktop)
 
@@ -117,7 +117,7 @@ env_key = "LANGFUSE_GATEWAY_KEY"   # sent as Authorization: Bearer
 wire_api = "responses"
 ```
 
-_这个示例使用 EU 主机。如果你的组织在其他区域，请使用你所在区域的[网关主机](https://langfuse.com/docs/gateway/features/rest-api#gateway-hosts)。_
+_这个示例使用 EU 主机。如果你的组织在其他区域，请使用你所在区域的[网关主机](../features/rest-api.md#网关主机)。_
 
 然后运行一个提示词：
 
@@ -149,7 +149,7 @@ _**Requires** OpenCode 2.0 或更高版本，以及一个 `ANTHROPIC` 供应商�
 }
 ```
 
-_这个示例使用 EU 主机。如果你的组织在其他区域，请使用你所在区域的[网关主机](https://langfuse.com/docs/gateway/features/rest-api#gateway-hosts)。_
+_这个示例使用 EU 主机。如果你的组织在其他区域，请使用你所在区域的[网关主机](../features/rest-api.md#网关主机)。_
 
 然后运行一个提示词：
 
@@ -193,7 +193,7 @@ npm install -g @earendil-works/pi-coding-agent
 }
 ```
 
-_这个示例使用 EU 主机。如果你的组织在其他区域，请使用你所在区域的[网关主机](https://langfuse.com/docs/gateway/features/rest-api#gateway-hosts)。_
+_这个示例使用 EU 主机。如果你的组织在其他区域，请使用你所在区域的[网关主机](../features/rest-api.md#网关主机)。_
 
 然后运行一个提示词：
 
@@ -361,13 +361,13 @@ curl -si "$LANGFUSE_GATEWAY_HOST/openai/v1/chat/completions" \
 
 响应就是 OpenAI 自己的响应。它的响应头包含 `langfuse-trace-id`，即网关记录的追踪的 ID。
 
-- [REST API](https://langfuse.com/docs/gateway/features/rest-api)
+- [REST API](../features/rest-api.md)
 
 把 `<model-id>` 替换为你在上一步选中的模型 ID。
 
 ### 在 Langfuse 中查看你的追踪（可选）
 
-在 Langfuse 中打开组织的摄取项目，进入 **Tracing** 查看你的请求。记录哪些内容取决于组织的[摄取模式](https://langfuse.com/docs/gateway/features/tracing#ingestion-modes)。
+在 Langfuse 中打开组织的摄取项目，进入 **Tracing** 查看你的请求。记录哪些内容取决于组织的[摄取模式](../features/tracing.md#摄取模式)。
 
 查看网关追踪需要具备该摄取项目的 Viewer 或更高权限。
 如果你打不开它，请让管理员把你加入。

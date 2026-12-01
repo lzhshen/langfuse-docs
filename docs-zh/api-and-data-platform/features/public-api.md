@@ -11,7 +11,7 @@ Langfuse 是开放的，可以通过自定义工作流与集成来扩展。Langf
 API 分为 3 组：
 
 - 本页 → 项目级 API：在项目内对追踪、评估、提示词、配置做 CRUD
-- [组织级 API](https://langfuse.com/docs/administration/scim-and-org-api)：预置项目、用户（SCIM）与权限
+- [组织级 API](../../administration/scim-and-org-api.md)：预置项目、用户（SCIM）与权限
 - [实例管理 API](https://langfuse.com/self-hosting/administration/instance-management-api)：在自托管安装上管理组织
 
 ## API 参考
@@ -95,9 +95,9 @@ curl -u public-key:secret-key https://cloud.langfuse.com/api/public/projects
 
 ## 通过 SDK 访问
 
-Langfuse 的 [Python SDK](https://langfuse.com/docs/observability/sdk/overview) 与 [JS/TS SDK](https://langfuse.com/docs/observability/sdk/overview) 都为公共 REST API 提供了强类型封装，方便你直接调用。两个 SDK 中都可以通过 Langfuse 客户端实例上的 `api` 属性访问这些 API 方法。
+Langfuse 的 [Python SDK](../../observability/sdk/overview.md) 与 [JS/TS SDK](../../observability/sdk/overview.md) 都为公共 REST API 提供了强类型封装，方便你直接调用。两个 SDK 中都可以通过 Langfuse 客户端实例上的 `api` 属性访问这些 API 方法。
 
-你可以用编辑器的智能提示浏览 API 方法及其参数。更多示例见[通过 SDK 查询](https://langfuse.com/docs/api-and-data-platform/features/query-via-sdk)。
+你可以用编辑器的智能提示浏览 API 方法及其参数。更多示例见[通过 SDK 查询](query-via-sdk.md)。
 
 从 Python SDK v4 和 JS/TS SDK v5 起，高性能的 observations 与 metrics 资源成为默认项：`api.observations` 和 `api.metrics`。
 Scores API v3 可用作 `api.scores_v3`（Python SDK `4.8.1+`）与
@@ -114,13 +114,13 @@ v2 读取方式同样移除。在这些版本中，`api.scores` 承载全部评�
 
 Observations API v2 与 Metrics API v2 在 Langfuse Cloud 和自托管
 Langfuse v4 上可用。在自托管 Langfuse v3 上，请使用 `api.legacy.*`
-资源。见[版本与兼容性](https://langfuse.com/docs/compatibility#sdk-server)。
+资源。见[版本与兼容性](../../compatibility.md#功能可用性矩阵)。
 
 读取 [提示词](https://langfuse.com/docs/prompts/get-started#use-prompt) 时，请使用 Langfuse 客户端上的 `get_prompt`（Python）/ `prompt.get`（JS/TS）方法，以便获得客户端缓存、自动重试与回退能力。
 
 **Python SDK**
 
-使用 [Python SDK](https://langfuse.com/docs/observability/sdk/overview) 时：
+使用 [Python SDK](../../observability/sdk/overview.md) 时：
 
 ```python
 from langfuse import get_client
@@ -246,12 +246,12 @@ Ingestion API 已弃用，并将在 2026 年 11 月 16 日（2026-11-16）于 La
 
 对于新的数据提取工作流，请使用下面这些高性能读取 API。它们都围绕游标分页与按需字段读取设计，让你只取需要的列。
 
-| 要读取的内容                                                                                                               | 使用的 API                                                                  |
-| -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| 行级[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)（span、generation、event） | [Observations API v2](#observations-api-v2)                                 |
-| 评分数据（评估、标注、通过 API 摄取）                                                                                      | [Scores API v3](#scores-api-v3)                                             |
-| 实验运行与条目                                                                                                             | [Experiments API](#experiments-api)                                         |
-| 聚合分析（成本、用量、延迟、流量）                                                                                         | [Metrics API v2](https://langfuse.com/docs/metrics/features/metrics-api#v2) |
+| 要读取的内容                                                                            | 使用的 API                                                             |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 行级[观测](../../observability/data-model.md#观测追踪与会话)（span、generation、event） | [Observations API v2](#observations-api-v2)                            |
+| 评分数据（评估、标注、通过 API 摄取）                                                   | [Scores API v3](#scores-api-v3)                                        |
+| 实验运行与条目                                                                          | [Experiments API](#experiments-api)                                    |
+| 聚合分析（成本、用量、延迟、流量）                                                      | [Metrics API v2](../../metrics/features/metrics-api.md#metrics-api-v2) |
 
 已弃用的追踪、观测、评分与指标读取 API 及其迁移步骤记录在[已弃用 API 迁移](https://langfuse.com/faq/all/deprecated-api-migration)中。请始终带上限定的时间范围（例如 `fromStartTime`/`toStartTime`），以保证每次请求足够快。
 
@@ -267,13 +267,13 @@ Ingestion API 已弃用，并将在 2026 年 11 月 16 日（2026-11-16）于 La
 | Enterprise | 可用         |
 | 自托管     | Langfuse v4+ |
 
-为自定义工作流、评估流水线和分析读取[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)数据（span、generation、event）。如果需要聚合指标（总成本、token 数、按用户、模型或时间分组的追踪量），请使用 [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api)，而不要自己拉取原始行再聚合。
+为自定义工作流、评估流水线和分析读取[观测](../../observability/data-model.md#观测追踪与会话)数据（span、generation、event）。如果需要聚合指标（总成本、token 数、按用户、模型或时间分组的追踪量），请使用 [Metrics API](../../metrics/features/metrics-api.md)，而不要自己拉取原始行再聚合。
 
 ```
 GET /api/public/v2/observations
 ```
 
-**数据可用性：** 来自旧版 SDK（`langfuse-python` < `4.7.0`、`langfuse-js` < `5.4.0`）或未发送 `x-langfuse-ingestion-version: 4` 的直接 OpenTelemetry 导出器的数据，在 v2 端点上最多可能延迟 15 分钟。升级到 [Python SDK v4.7.0+](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v3-to-v4) 或 [JS/TS SDK v5.4.0+](https://langfuse.com/docs/observability/sdk/upgrade-path/js-v4-to-v5)，或者[在你的 OTEL span 导出器上设置该请求头](https://langfuse.com/integrations/native/opentelemetry#real-time-ingestion)，即可实时看到新数据。详情见[版本与兼容性](https://langfuse.com/docs/compatibility#faq-delay)。
+**数据可用性：** 来自旧版 SDK（`langfuse-python` < `4.7.0`、`langfuse-js` < `5.4.0`）或未发送 `x-langfuse-ingestion-version: 4` 的直接 OpenTelemetry 导出器的数据，在 v2 端点上最多可能延迟 15 分钟。升级到 [Python SDK v4.7.0+](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v3-to-v4) 或 [JS/TS SDK v5.4.0+](https://langfuse.com/docs/observability/sdk/upgrade-path/js-v4-to-v5)，或者[在你的 OTEL span 导出器上设置该请求头](https://langfuse.com/integrations/native/opentelemetry#real-time-ingestion)，即可实时看到新数据。详情见[版本与兼容性](../../compatibility.md#faq-delay)。
 
 在自托管 Langfuse v3 上，请改用 v1 Observations API（`GET /api/public/observations`）；见[自托管兼容性矩阵](https://langfuse.com/self-hosting/upgrade/versioning#sdk-server)。
 
@@ -283,7 +283,7 @@ v2 Observations API 针对高性能读取重新设计，尽量降低 Langfuse �
 
 [迁移指南](https://langfuse.com/faq/all/deprecated-api-migration)把每个已弃用的读取端点（`/api/public/traces`、`/api/public/observations`、`/api/public/sessions`、...）映射到它的 v2 替代方案，并给出参数映射与前后对比示例。请始终带上 `fromStartTime` 与 `toStartTime`，让每次请求都有边界。
 
-v2 Observations API 返回的是观测行，而不是完整的追踪对象。需要还原追踪活动时，请按 `traceId` 对行分组；需要带 `traceName`、`traceRelease` 或 `traceVersion` 这类追踪级维度做聚合报表时，请使用 [Metrics API v2](https://langfuse.com/docs/metrics/features/metrics-api#v2)。v2 没有按 ID 查询的路由；要查单个观测，请改为传入一个 URL 编码的 `filter` 条件，作用在 `id` 列上。
+v2 Observations API 返回的是观测行，而不是完整的追踪对象。需要还原追踪活动时，请按 `traceId` 对行分组；需要带 `traceName`、`traceRelease` 或 `traceVersion` 这类追踪级维度做聚合报表时，请使用 [Metrics API v2](../../metrics/features/metrics-api.md#metrics-api-v2)。v2 没有按 ID 查询的路由；要查单个观测，请改为传入一个 URL 编码的 `filter` 条件，作用在 `id` 列上。
 
 #### 逻辑根观测
 
@@ -433,13 +433,13 @@ curl \
 | Enterprise | 可用               |
 | 自托管     | Langfuse v3.179.0+ |
 
-为自定义工作流、评估流水线和分析读取评分数据（评估、标注以及通过 API 摄取的评分）。如果需要聚合评分指标（例如按追踪名称、用户或时间分组的平均分），请改用 [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api)。
+为自定义工作流、评估流水线和分析读取评分数据（评估、标注以及通过 API 摄取的评分）。如果需要聚合评分指标（例如按追踪名称、用户或时间分组的平均分），请改用 [Metrics API](../../metrics/features/metrics-api.md)。
 
 ```
 GET /api/public/v3/scores
 ```
 
-本节讲读取评分。评分通过 `POST /api/public/scores` 或 SDK 辅助方法创建；见[通过 API/SDK 写入评分](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk)。完整的参数与响应 schema 见 [v3 Scores API 参考](https://api.reference.langfuse.com/#tag/scores/GET/api/public/v3/scores)。
+本节讲读取评分。评分通过 `POST /api/public/scores` 或 SDK 辅助方法创建；见[通过 API/SDK 写入评分](../../evaluation/evaluation-methods/scores-via-sdk.md)。完整的参数与响应 schema 见 [v3 Scores API 参考](https://api.reference.langfuse.com/#tag/scores/GET/api/public/v3/scores)。
 
 #### `value` 字段
 
@@ -491,7 +491,7 @@ GET /api/public/v3/scores
 - **枚举不区分大小写：** `source` 与 `dataType` 接受任意大小写（`numeric` 与 `NUMERIC` 等价）。
 - **时间戳边界：** `fromTimestamp` 包含边界，`toTimestamp` 不包含边界。
 
-非法的过滤组合会返回 HTTP 400，而不会被静默忽略。分页基于游标（默认 50，最大 100）；把返回的 `meta.cursor` 连同相同的过滤参数一起传回，即可取下一页。如果要定期把全量数据导出到数据仓库，请使用[定时 Blob 存储导出](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)，而不要通过 API 翻页。
+非法的过滤组合会返回 HTTP 400，而不会被静默忽略。分页基于游标（默认 50，最大 100）；把返回的 `meta.cursor` 连同相同的过滤参数一起传回，即可取下一页。如果要定期把全量数据导出到数据仓库，请使用[定时 Blob 存储导出](export-to-blob-storage.md)，而不要通过 API 翻页。
 
 #### 示例
 
@@ -511,7 +511,7 @@ curl \
   "https://cloud.langfuse.com/api/public/v3/scores?traceId=trace-1,trace-2&fields=details,subject"
 ```
 
-生成的 SDK 客户端暴露同一个端点：Python SDK v5+ 中的 `api.scores.get_many`，JS/TS SDK v6+ 中的 `api.scores.getMany`（更早版本为 `api.scores_v3.get_many_v3` / `api.scoresV3.getManyV3`）；见[通过 SDK 查询](https://langfuse.com/docs/api-and-data-platform/features/query-via-sdk)。创建评分使用另外的 SDK 辅助方法（例如 Python 的 `create_score`）；这个客户端只用于读取。
+生成的 SDK 客户端暴露同一个端点：Python SDK v5+ 中的 `api.scores.get_many`，JS/TS SDK v6+ 中的 `api.scores.getMany`（更早版本为 `api.scores_v3.get_many_v3` / `api.scoresV3.getManyV3`）；见[通过 SDK 查询](query-via-sdk.md)。创建评分使用另外的 SDK 辅助方法（例如 Python 的 `create_score`）；这个客户端只用于读取。
 
 ### Experiments API
 
@@ -527,25 +527,25 @@ curl \
 
 为分析、评估流水线、notebook 和 CI/CD 工作流读取实验数据。实验是你的应用针对测试数据的一次运行；每个实验条目代表一个输入、它的期望输出，以及你的应用实际产生的输出。完整的请求与响应契约见 [Experiments API 参考](https://api.reference.langfuse.com/#tag/experiments)。
 
-| 如果你的需求是                                        | 使用                                                                                                                                                                                                          |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 运行实验并摄取实验数据                                | [Experiment runner SDK](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk) 或[通过 OpenTelemetry 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-opentelemetry) |
-| 列出实验运行及其汇总                                  | `GET /api/public/experiments?fromStartTime=2026-01-01T00:00:00Z`                                                                                                                                              |
-| 读取实验条目及其输入、输出、期望输出、metadata 与评分 | `GET /api/public/experiment-items?fromStartTime=2026-01-01T00:00:00Z`                                                                                                                                         |
-| 读取某个条目的完整追踪与观测树                        | [Observations API v2](#observations-api-v2)，使用该条目的 `traceId`                                                                                                                                           |
-| 独立查询评估评分                                      | [Scores API v3](#scores-api-v3)                                                                                                                                                                               |
+| 如果你的需求是                                        | 使用                                                                                                                                                                        |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 运行实验并摄取实验数据                                | [Experiment runner SDK](../../evaluation/experiments/experiments-via-sdk.md) 或[通过 OpenTelemetry 运行实验](../../evaluation/experiments/experiments-via-opentelemetry.md) |
+| 列出实验运行及其汇总                                  | `GET /api/public/experiments?fromStartTime=2026-01-01T00:00:00Z`                                                                                                            |
+| 读取实验条目及其输入、输出、期望输出、metadata 与评分 | `GET /api/public/experiment-items?fromStartTime=2026-01-01T00:00:00Z`                                                                                                       |
+| 读取某个条目的完整追踪与观测树                        | [Observations API v2](#observations-api-v2)，使用该条目的 `traceId`                                                                                                         |
+| 独立查询评估评分                                      | [Scores API v3](#scores-api-v3)                                                                                                                                             |
 
 实验端点支持过滤、游标分页和可选的响应字段；可用的过滤条件与响应字段见 [Experiments API 参考](https://api.reference.langfuse.com/#tag/experiments)。
 
-实验级评分汇总整次运行，而条目级与追踪级评分评估单个实验条目。Experiments API 在各自的响应中返回这两个层级；当评分是你要查询的主要数据时，[Scores API v3](#scores-api-v3) 更合适。要了解数据集、实验、条目、追踪、观测与评分之间的关系，见[实验数据模型](https://langfuse.com/docs/evaluation/experiments/data-model)。
+实验级评分汇总整次运行，而条目级与追踪级评分评估单个实验条目。Experiments API 在各自的响应中返回这两个层级；当评分是你要查询的主要数据时，[Scores API v3](#scores-api-v3) 更合适。要了解数据集、实验、条目、追踪、观测与评分之间的关系，见[实验数据模型](../../evaluation/experiments/data-model.md)。
 
 ## 备选方案
 
 你也可以通过以下方式导出数据：
 
-- [通过 SDK 查询](https://langfuse.com/docs/api-and-data-platform/features/query-via-sdk) - 同一批端点的强类型 Python 与 JS/TS 封装
-- [UI](https://langfuse.com/docs/api-and-data-platform/features/export-from-ui) - 从 Langfuse UI 手动批量导出
-- [Blob 存储](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage) - 定时自动导出到云存储
+- [通过 SDK 查询](query-via-sdk.md) - 同一批端点的强类型 Python 与 JS/TS 封装
+- [UI](export-from-ui.md) - 从 Langfuse UI 手动批量导出
+- [Blob 存储](export-to-blob-storage.md) - 定时自动导出到云存储
 
 ## 常见问题
 
@@ -565,11 +565,11 @@ curl \
 
 ## 相关 API 资源
 
-- [通过 SDK 查询](https://langfuse.com/docs/api-and-data-platform/features/query-via-sdk) — 同一批端点的强类型 Python 与 JS/TS 封装
-- [Metrics API v2](https://langfuse.com/docs/metrics/features/metrics-api#v2) — 读取聚合分析数据
-- [CLI](https://langfuse.com/docs/api-and-data-platform/features/cli) — 在终端里调用公共 API
-- [MCP Server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server) — 把 AI 助手连接到 Langfuse 数据
-- [组织级 API](https://langfuse.com/docs/administration/scim-and-org-api) — 预置项目、用户（SCIM）与权限
+- [通过 SDK 查询](query-via-sdk.md) — 同一批端点的强类型 Python 与 JS/TS 封装
+- [Metrics API v2](../../metrics/features/metrics-api.md#metrics-api-v2) — 读取聚合分析数据
+- [CLI](cli.md) — 在终端里调用公共 API
+- [MCP Server](mcp-server.md) — 把 AI 助手连接到 Langfuse 数据
+- [组织级 API](../../administration/scim-and-org-api.md) — 预置项目、用户（SCIM）与权限
 - [实例管理 API](https://langfuse.com/self-hosting/administration/instance-management-api) — 在自托管安装上管理组织
 - [已弃用 API 迁移](https://langfuse.com/faq/all/deprecated-api-migration) — 已停止服务的读取与摄取端点的替代方案
 

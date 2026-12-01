@@ -6,9 +6,9 @@ sidebarTitle: 通过 API/SDK 写入评分
 
 # 通过 API/SDK 写入评分
 
-你可以使用 Langfuse SDK 或 API 为追踪、观测、会话和数据集实验添加[评分](https://langfuse.com/docs/evaluation/scores/overview)。这是一种评估方法，让你搭建自定义评估流程，并扩展 Langfuse 的评分能力。评分对象的完整说明见[数据模型](https://langfuse.com/docs/evaluation/scores/data-model#scores)。
+你可以使用 Langfuse SDK 或 API 为追踪、观测、会话和数据集实验添加[评分](../scores/overview.md)。这是一种评估方法，让你搭建自定义评估流程，并扩展 Langfuse 的评分能力。评分对象的完整说明见[数据模型](../scores/data-model.md#评分)。
 
-如果你希望 Langfuse 替你运行确定性的 Python 或 TypeScript 逻辑，请使用[代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)。当你的应用、流水线或 CI 任务自己计算评分，并通过 API 或 SDK 发送给 Langfuse 时，使用本页。
+如果你希望 Langfuse 替你运行确定性的 Python 或 TypeScript 逻辑，请使用[代码评估器](code-evaluators.md)。当你的应用、流水线或 CI 任务自己计算评分，并通过 API 或 SDK 发送给 Langfuse 时，使用本页。
 
 ## 通过 API/SDK 写入评分
 
@@ -20,7 +20,7 @@ sidebarTitle: 通过 API/SDK 写入评分
 
 ### 追踪或观测级评分
 
-你可以通过 Langfuse SDK 或 API 添加评分。评分有四种数据类型：**数值（Numeric）**、**分类（Categorical）**、**布尔（Boolean）**、**文本（Text）**。详见[评分类型](https://langfuse.com/docs/evaluation/scores/overview#score-types)。
+你可以通过 Langfuse SDK 或 API 添加评分。评分有四种数据类型：**数值（Numeric）**、**分类（Categorical）**、**布尔（Boolean）**、**文本（Text）**。详见[评分类型](../scores/overview.md#评分类型)。
 
 如果手动写入评分时用 `trace_id` 把评分关联到追踪，则不必等追踪创建完成。评分会先出现在评分表中，等同 `trace_id` 的追踪创建后自动关联。
 
@@ -422,7 +422,7 @@ curl -X POST https://cloud.langfuse.com/api/public/scores \
 
 ### 浏览器端写入评分
 
-当评分在前端代码中产生时使用 `@langfuse/browser`，例如点赞/点踩的用户反馈、星级评分或客户端质量信号。请使用带 [Scores 写入权限](https://langfuse.com/docs/administration/rbac#api-key-permissions) 的专用密钥，让它只能提交评分。浏览器 SDK 会把每个评分立即发送到 `POST /api/public/scores`（JS/TS SDK v5 及更早版本使用数据摄取 API）。
+当评分在前端代码中产生时使用 `@langfuse/browser`，例如点赞/点踩的用户反馈、星级评分或客户端质量信号。请使用带 [Scores 写入权限](../../administration/rbac.md#项目-api-密钥权限) 的专用密钥，让它只能提交评分。浏览器 SDK 会把每个评分立即发送到 `POST /api/public/scores`（JS/TS SDK v5 及更早版本使用数据摄取 API）。
 
 对于后端服务、脚本、CI 任务和评估流水线，请按上文 JS/TS SDK 示例使用 `@langfuse/client`。
 

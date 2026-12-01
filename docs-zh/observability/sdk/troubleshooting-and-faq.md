@@ -26,7 +26,7 @@ category: SDKs
 
 - 自托管用户使用基于 OTel 的 SDK 时，Langfuse 平台版本需 **>= 3.63.0**。
 - 优先使用上下文管理器（`with langfuse.start_as_current_observation(...)`）来维护 OTEL 上下文。
-- 如果使用[手动观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)（`langfuse.start_observation()`），务必调用 `.end()`。
+- 如果使用[手动观测](../data-model.md#观测追踪与会话)（`langfuse.start_observation()`），务必调用 `.end()`。
 - 在异步代码中，依靠 Langfuse 提供的辅助函数，避免在 `await` 边界丢失上下文。
 - 如果某个观测引用的父级从未到达 Langfuse，该观测会显示在追踪根节点下，而不是预期的父级之下。这通常发生在父级被过滤、被丢弃或从未发送的情况，因此请确保每个被引用的父级观测确实已导出。
 
@@ -42,6 +42,6 @@ category: SDKs
 ## 搭配 `@vercel/otel` 时追踪缺失
 
 - 确认使用的是 `@vercel/otel` v2 或更高版本。v2 之前的版本基于 OpenTelemetry JS SDK v1，无法接收 `LangfuseSpanProcessor`，而后者基于 OpenTelemetry JS SDK v2（[vercel/otel#154](https://github.com/vercel/otel/issues/154)）。使用 `@vercel/otel` v2+ 时，`registerOTel({ spanProcessors: [new LangfuseSpanProcessor()] })` 能正常导出追踪。
-- 或者，用 `NodeSDK` 手动配置 OpenTelemetry，并注册 `LangfuseSpanProcessor`。完整示例见 [TypeScript 埋点文档](https://langfuse.com/docs/observability/sdk/instrumentation#framework-third-party-telemetry)。
+- 或者，用 `NodeSDK` 手动配置 OpenTelemetry，并注册 `LangfuseSpanProcessor`。完整示例见 [TypeScript 埋点文档](instrumentation.md#framework-third-party-telemetry)。
 
 [再问一个问题](https://langfuse.com/docs/ask-ai)

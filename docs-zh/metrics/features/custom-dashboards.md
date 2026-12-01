@@ -16,7 +16,7 @@ description: 创建强大、可定制的仪表盘，用灵活的指标、丰富�
 
 ## 核心能力
 
-- **灵活的查询引擎**：基于 [Langfuse 数据模型](https://langfuse.com/docs/observability/data-model)，支持跨追踪、观测、用户、会话和评分的复杂聚合
+- **灵活的查询引擎**：基于 [Langfuse 数据模型](../../observability/data-model.md)，支持跨追踪、观测、用户、会话和评分的复杂聚合
 - **丰富的可视化选项**：包含折线图、柱状图和时间序列等多种图表类型，布局可自定义
 - **高级筛选**：按元数据、时间戳、用户属性、模型参数等筛选
 - **多级聚合**：在追踪、用户或会话层级聚合数据，回答复杂的分析问题
@@ -70,7 +70,7 @@ _[视频：创建仪表盘](https://static.langfuse.com/docs-videos/create-dashb
 - **成本仪表盘**：追踪 token 用量及随时间变化的成本
 - **使用仪表盘**：了解你的 Langfuse 平台使用情况
 
-要查看组织内所有项目的用量，请使用组织设置中的[组织用量明细](https://langfuse.com/docs/administration/billable-units#monitor-organization-usage)。
+要查看组织内所有项目的用量，请使用组织设置中的[组织用量明细](../../administration/billable-units.md#对比各项目的用量)。
 
 这些预先构建的仪表盘可以直接使用，也可以随意编辑。Langfuse 托管的仪表盘和组件保留全部编辑控件（拖拽、调整大小、删除、添加、编辑）。你做出的第一处改动会弹出对话框，把该仪表盘复制到你的项目中，并把改动应用到副本上，这样你就能定制托管仪表盘而不影响原件。
 
@@ -120,7 +120,7 @@ _[视频：创建仪表盘](https://static.langfuse.com/docs-videos/create-dashb
 - **基于时间的筛选**：分析特定时间段或对比不同时间范围
 - **用户属性**：按用户特征和行为模式分群
 - **模型参数**：按特定模型配置或版本筛选
-- **标签与标记**：使用[追踪标签](https://langfuse.com/docs/observability/features/tags)做分类筛选
+- **标签与标记**：使用[追踪标签](../../observability/features/tags.md)做分类筛选
 - **评分阈值**：按质量评分区间或反馈评级筛选
 
 ### 图表类型与可视化
@@ -143,19 +143,19 @@ _[视频：创建仪表盘](https://static.langfuse.com/docs-videos/create-dashb
 
 _[视频：将组件数据下载为 CSV](https://static.langfuse.com/docs-videos/download%20chart%20data%20as%20csv.mp4)：仪表盘 > Langfuse 成本仪表盘。打开「Total costs」组件的「⋯」菜单，点击「将数据下载为 CSV」。_
 
-把仪表盘数据导出，做进一步分析或接入外部工具。完整的导出选项见[导出数据](https://langfuse.com/docs/api-and-data-platform/overview)指南，包括：
+把仪表盘数据导出，做进一步分析或接入外部工具。完整的导出选项见[导出数据](../../api-and-data-platform/overview.md)指南，包括：
 
 - 仪表盘数据的 CSV 导出
 - 与外部分析工具集成
-- 通过 [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api) 进行程序化访问
+- 通过 [Metrics API](metrics-api.md) 进行程序化访问
 
 ### 通过 API、CLI 和 MCP 管理仪表盘
 
 除了 UI 中的仪表盘编辑器，你还可以用程序化方式创建和管理仪表盘、它们的图块位置以及可复用组件：
 
 - **Public API**：`/api/public/unstable` 下的端点涵盖仪表盘、图块位置和组件。参见[仪表盘](https://api.reference.langfuse.com/#tag/unstabledashboards)和[仪表盘组件](https://api.reference.langfuse.com/#tag/unstabledashboardwidgets)的 API 参考。
-- **Langfuse CLI**：[CLI](https://langfuse.com/docs/api-and-data-platform/features/cli) 会自动接入这些端点，因此你可以把仪表盘定义放进版本控制，并应用到多个项目和环境中。
-- **MCP server**：[Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server) 以工具形式提供同样的操作，让 AI agent 在人工确认改动的前提下搭建和编辑仪表盘。UI 中的 Langfuse 助手 [Halo](https://langfuse.com/docs/api-and-data-platform/features/halo) 也由这些工具驱动。
+- **Langfuse CLI**：[CLI](../../api-and-data-platform/features/cli.md) 会自动接入这些端点，因此你可以把仪表盘定义放进版本控制，并应用到多个项目和环境中。
+- **MCP server**：[Langfuse MCP server](../../api-and-data-platform/features/mcp-server.md) 以工具形式提供同样的操作，让 AI agent 在人工确认改动的前提下搭建和编辑仪表盘。UI 中的 Langfuse 助手 [Halo](../../api-and-data-platform/features/halo.md) 也由这些工具驱动。
 
   这些端点和 MCP 工具目前是**不稳定的**，在仪表盘与组件的契约定稿前可能发生变化。
 

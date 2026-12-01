@@ -6,11 +6,11 @@ sidebarTitle: 通过 UI 添加评分
 
 # 通过 UI 手动添加评分
 
-通过 UI 添加[评分](https://langfuse.com/docs/evaluation/scores/overview)是一种人工的[评估方法](https://langfuse.com/docs/evaluation/core-concepts#evaluation-methods)。它用于协作式地为追踪、会话和观测添加评估评分。
+通过 UI 添加[评分](../scores/overview.md)是一种人工的[评估方法](../core-concepts.md#评估方法)。它用于协作式地为追踪、会话和观测添加评估评分。
 
 _[视频：手动为 generation 评分](https://static.langfuse.com/docs-videos/2025-12-19-manual-scoring.mp4)：追踪详情中选中一个 generation。点击观测顶栏的「Annotate」，用「Add score」添加 Accuracy 和 Helpfulness 两个评分配置，为 Accuracy 选择「Correct」，为 Helpfulness 输入 4。评分会自动保存。_
 
-你也可以使用[标注队列](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)来简化处理大批量追踪、会话和观测的审阅工作。
+你也可以使用[标注队列](annotation-queues.md)来简化处理大批量追踪、会话和观测的审阅工作。
 
 ## 为什么要通过 UI 手动添加评分？
 
@@ -53,12 +53,12 @@ _[视频：手动为 generation 评分](https://static.langfuse.com/docs-videos/
 
 ## 为实验添加评分
 
-当你[通过 UI 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)或通过 [SDK](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk) 运行实验时，可以直接在实验对比视图中标注结果。
+当你[通过 UI 运行实验](../experiments/experiments-via-ui.md)或通过 [SDK](../experiments/experiments-via-sdk.md) 运行实验时，可以直接在实验对比视图中标注结果。
 
 **前提条件：**
 
 - 为你想要评估的维度设置[评分配置](https://langfuse.com/faq/all/manage-score-configs)
-- 执行一次[通过 UI 的实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)或[通过 SDK 的实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)，生成待审阅的结果
+- 执行一次[通过 UI 的实验](../experiments/experiments-via-ui.md)或[通过 SDK 的实验](../experiments/experiments-via-sdk.md)，生成待审阅的结果
 
   ![在对比视图中标注](https://langfuse.com/images/changelog/2025-10-23-annotate-compare-view-overview.png)
 

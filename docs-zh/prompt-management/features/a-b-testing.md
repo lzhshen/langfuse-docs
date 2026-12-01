@@ -112,4 +112,4 @@ _[视频：按指标对比提示词版本](https://static.langfuse.com/docs-vide
 
 ## 相关资源
 
-- 要在数据集上衡量整个应用的行为（而不只是提示词选择），请使用[实验](https://langfuse.com/docs/evaluation/core-concepts#experiments)。
+- 要在数据集上衡量整个应用的行为（而不只是提示词选择），请使用[实验](../../evaluation/core-concepts.md#实验)。

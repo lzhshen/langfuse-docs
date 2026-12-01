@@ -201,7 +201,7 @@ def mask_otel_spans(
 langfuse = Langfuse(mask_otel_spans=mask_otel_spans)
 ```
 
-`mask_otel_spans` 是同步的，通常运行在 OpenTelemetry 批量 span 处理器的 worker 线程上；在 `flush()` 和关闭时，它可能运行在调用方线程上。请保持函数执行足够快，以免堵塞导出队列。关于完整行为、错误处理以及与旧版 `mask` 的对比，参见[脱敏](https://langfuse.com/docs/observability/features/masking)。
+`mask_otel_spans` 是同步的，通常运行在 OpenTelemetry 批量 span 处理器的 worker 线程上；在 `flush()` 和关闭时，它可能运行在调用方线程上。请保持函数执行足够快，以免堵塞导出队列。关于完整行为、错误处理以及与旧版 `mask` 的对比，参见[脱敏](../features/masking.md)。
 
 **JS/TS SDK**
 
@@ -287,7 +287,7 @@ configureGlobalLogger({ level: LogLevel.DEBUG });
 
 你可以在初始化客户端时设置 `sample_rate` 参数，让 SDK 对追踪进行采样。该值应为 `0.0`（采样 0% 的追踪）到 `1.0`（采样 100% 的追踪）之间的浮点数。
 
-如果某条追踪未被采样，它的任何[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)以及相关评分都不会发送到 Langfuse。
+如果某条追踪未被采样，它的任何[观测](../data-model.md#观测追踪与会话)以及相关评分都不会发送到 Langfuse。
 
 ```python
 from langfuse import Langfuse
@@ -651,7 +651,7 @@ export async function withLangfuseProject<T>(
 }
 ```
 
-用 `withLangfuseProject` 包裹每个请求。回调内部的追踪调用，包括 `startObservation`、`startActiveObservation`、`observe` 以及 OpenAI 集成，都会发送到该项目。要获得每个请求可复现的 trace ID，例如从你自己的系统链接到该追踪，请传入用 [`createTraceId`](https://langfuse.com/docs/observability/features/trace-ids-and-distributed-tracing) 构建的父 span 上下文：
+用 `withLangfuseProject` 包裹每个请求。回调内部的追踪调用，包括 `startObservation`、`startActiveObservation`、`observe` 以及 OpenAI 集成，都会发送到该项目。要获得每个请求可复现的 trace ID，例如从你自己的系统链接到该追踪，请传入用 [`createTraceId`](../features/trace-ids-and-distributed-tracing.md) 构建的父 span 上下文：
 
 ```ts filename="handler.ts"
 import { createTraceId, startActiveObservation } from "@langfuse/tracing";
@@ -785,4 +785,4 @@ from opentelemetry.instrumentation.threading import ThreadingInstrumentor
 ThreadingInstrumentor().instrument()
 ```
 
-对于多进程，请遵循 [OpenTelemetry 指南](https://github.com/open-telemetry/opentelemetry-python/issues/2765#issuecomment-1158402076)。如果你使用 Pydantic Logfire，请启用 `distributed_tracing=True`。要跨服务或跨进程追踪，参见 [Trace ID 与分布式追踪](https://langfuse.com/docs/observability/features/trace-ids-and-distributed-tracing)。
+对于多进程，请遵循 [OpenTelemetry 指南](https://github.com/open-telemetry/opentelemetry-python/issues/2765#issuecomment-1158402076)。如果你使用 Pydantic Logfire，请启用 `distributed_tracing=True`。要跨服务或跨进程追踪，参见 [Trace ID 与分布式追踪](../features/trace-ids-and-distributed-tracing.md)。

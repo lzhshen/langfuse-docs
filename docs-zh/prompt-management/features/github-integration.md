@@ -116,7 +116,7 @@ jobs:
 
 用 [Prompt Version Webhooks](https://langfuse.com/docs/prompt-management/features/webhooks) 把 Langfuse 中的提示词变化自动同步到 GitHub。这样提示词就有了版本控制，也能触发 CI/CD 工作流。
 
-这种同步是单向的：每次创建提示词版本或标签变化时，Langfuse 向 GitHub 推送一个事件（GitHub action 用 `repository_dispatch`，你自己的端点用 Webhook）。Langfuse 从不读取你的仓库。若要把改动从 Git 回流到 Langfuse，例如把经过评审的提示词从 pull request 提升上线，让你的 CI 工作流调用 [prompts API](https://langfuse.com/docs/api-and-data-platform/features/public-api)（`POST /api/public/v2/prompts`），如上文 CI/CD 一节所示。
+这种同步是单向的：每次创建提示词版本或标签变化时，Langfuse 向 GitHub 推送一个事件（GitHub action 用 `repository_dispatch`，你自己的端点用 Webhook）。Langfuse 从不读取你的仓库。若要把改动从 Git 回流到 Langfuse，例如把经过评审的提示词从 pull request 提升上线，让你的 CI 工作流调用 [prompts API](../../api-and-data-platform/features/public-api.md)（`POST /api/public/v2/prompts`），如上文 CI/CD 一节所示。
 
 ### 同步工作流概述
 

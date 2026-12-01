@@ -20,7 +20,7 @@ description: 将应用版本与基线对比，检查单个回归，并在 Langfu
 
 你可以对比来自不同数据源的运行，但先要确认这些用例代表相同的输入和预期输出。缺失的用例不等于通过的用例。使用本地数据时，在测试产物中保留用例标识符，这样你的 CI 策略就能显式匹配用例。
 
-在解读结果之前先确定[发布策略](https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd#release-policy)：是每个必需用例都必须通过，还是候选必须保留此前所有已批准的通过项？已知失败需要显式接受；更新的运行不会自动成为已批准的基线。
+在解读结果之前先确定[发布策略](experiments-ci-cd.md#选择发布策略)：是每个必需用例都必须通过，还是候选必须保留此前所有已批准的通过项？已知失败需要显式接受；更新的运行不会自动成为已批准的基线。
 
 ## 检查评分与输出
 
@@ -43,20 +43,20 @@ _[视频：对比两个实验](https://static.langfuse.com/docs-videos/compare-e
 
 ![对比表旁打开的实验条目追踪，显示输入、输出、评分和标注控件](https://langfuse.com/images/docs/experiment-comparison-peek-view.png)
 
-把应用失败与评估器误判区分开。好的改述可能通不过字符串检查；流畅的回答也可能包含没有依据的说法。用[人工评分](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-ui)记录评审结果和失败原因。评审需要跨团队共享时，使用[标注队列](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)。
+把应用失败与评估器误判区分开。好的改述可能通不过字符串检查；流畅的回答也可能包含没有依据的说法。用[人工评分](../evaluation-methods/scores-via-ui.md)记录评审结果和失败原因。评审需要跨团队共享时，使用[标注队列](../evaluation-methods/annotation-queues.md)。
 
 评审后如果改动了评估器，就用同一份更新后的定义，对两个版本重新评分。保留原始实验元数据，以便复现该决策。
 
 ## 与评审者共享结果
 
-通过[组织邀请与角色](https://langfuse.com/docs/administration/rbac)让评审者获得项目访问权限。**Viewer** 可以查看结果；**Member** 可以添加评分和评论。只发送链接不会授予项目访问权限。
+通过[组织邀请与角色](../../administration/rbac.md)让评审者获得项目访问权限。**Viewer** 可以查看结果；**Member** 可以添加评分和评论。只发送链接不会授予项目访问权限。
 
 发送实验链接时，附上基线和候选运行的名称、各自的版本标识符、待评审的用例以及发布策略。请评审者打开 **Experiments**，选中那些运行，并选择指定的基线。把用到的评分筛选条件一并写进交接说明，以便评审者复现你的选择。
 
-如果由 QA 团队评审回答，把相关实验条目的观测加入[标注队列](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues#review-experiment-answers)。附上他们判断输出所需的来源材料和参考答案。评审者可以记录评分、说明失败原因，并提出修正后的回答，全程无需运行你的代码。
+如果由 QA 团队评审回答，把相关实验条目的观测加入[标注队列](../evaluation-methods/annotation-queues.md#review-experiment-answers)。附上他们判断输出所需的来源材料和参考答案。评审者可以记录评分、说明失败原因，并提出修正后的回答，全程无需运行你的代码。
 
 ## 把决策转化为 CI 策略
 
 显式批准一个基线，并连同数据集版本和评估器版本一起记录它的标识。不要让每个成功的候选自动替换它。有用的策略会把最低聚合评分，与针对新增失败的关键用例和未完成结果的检查结合起来。
 
-示例参见 [CI/CD 中的实验](https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd#approved-baseline)。基线的批准和门禁策略存放在你的代码仓库里；在对比 UI 中选择基线并不会配置 CI 门禁。
+示例参见 [CI/CD 中的实验](experiments-ci-cd.md#与已批准的基线比较)。基线的批准和门禁策略存放在你的代码仓库里；在对比 UI 中选择基线并不会配置 CI 门禁。

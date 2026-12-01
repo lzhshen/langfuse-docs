@@ -26,11 +26,11 @@ Python SDK v3+ 或 JS/TS SDK v4+。如有需要，请参阅 [Python v2 → v3 �
 指南](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v2-to-v3)或 [JS/TS v3 →
 v4 迁移指南](https://langfuse.com/docs/observability/sdk/upgrade-path/js-v3-to-v4)。
 
-代码评估器在 Langfuse 中运行自定义的 Python 或 TypeScript 逻辑，返回一个或多个[评分](https://langfuse.com/docs/evaluation/scores/overview)。凡是需要确定性、客观检查、且代码比基于模型的判断更可靠的场景，都可以使用它。
+代码评估器在 Langfuse 中运行自定义的 Python 或 TypeScript 逻辑，返回一个或多个[评分](../scores/overview.md)。凡是需要确定性、客观检查、且代码比基于模型的判断更可靠的场景，都可以使用它。
 
 常见示例包括精确匹配检查、正则校验、JSON 可解析性、schema 校验、关键词检查、工具调用检查，以及自定义业务规则。
 
-如果评估需要语义判断、基于评分标准的推理，或者诸如有用性、语气、回答质量这类主观评估，请改用 [LLM-as-a-Judge](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)。要用评估器和规则为线上生产追踪打分，请先从[评估生产流量](https://langfuse.com/docs/evaluation/get-started/online)开始。
+如果评估需要语义判断、基于评分标准的推理，或者诸如有用性、语气、回答质量这类主观评估，请改用 [LLM-as-a-Judge](llm-as-a-judge.md)。要用评估器和规则为线上生产追踪打分，请先从[评估生产流量](../get-started/online.md)开始。
 
 _[视频：设置代码评估器](https://static.langfuse.com/docs-videos/2026-08-21-evaluator-code-setup.mp4)：Evaluators > “New evaluator” > 浏览模板，搜索并选择 “Detect User Frustration (ALL CAPS)”（TypeScript 代码评估器）。在 “Test with sample observations” 中筛选出支持聊天机器人的 generation，选中一个并点击 “Run test on this sample”，查看评分和评论。点击右下角的 “Create evaluator” 即可保存。_
 
@@ -122,7 +122,7 @@ _[视频：设置代码评估器](https://static.langfuse.com/docs-videos/2026-0
 每次实验运行都会生成追踪和观测，你选定的评估器可以为其打分。评估器接收观测数据，以及实验条目上下文，例如预期输出和条目元数据。
 
 1. 创建数据集，包含测试输入，并可选择包含预期输出。
-2. 通过 UI 或 SDK 运行实验。请参阅[通过 UI 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)或[通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)。
+2. 通过 UI 或 SDK 运行实验。请参阅[通过 UI 运行实验](../experiments/experiments-via-ui.md)或[通过 SDK 运行实验](../experiments/experiments-via-sdk.md)。
 3. 选择代码评估器为生成的观测打分。
 4. 比较各次实验运行的结果，做出数据驱动的决策。
 
@@ -142,7 +142,7 @@ _[视频：设置代码评估器](https://static.langfuse.com/docs-videos/2026-0
 
 ### 定义并测试评估器
 
-评估器定义包含语言，以及 Langfuse 运行的 `evaluate` 函数。[规则](https://langfuse.com/docs/evaluation/core-concepts#evaluators-and-rules)决定它运行在哪些进入的观测上。
+评估器定义包含语言，以及 Langfuse 运行的 `evaluate` 函数。[规则](../core-concepts.md#评估器与规则)决定它运行在哪些进入的观测上。
 
 实现 `evaluate` 函数。保持代码的确定性，并遵守[运行时限制](#运行时限制)。
 
@@ -156,8 +156,8 @@ _[视频：设置代码评估器](https://static.langfuse.com/docs-videos/2026-0
 
 保存之后，你可以：
 
-- 用选择测试样本时使用的筛选条件创建一条[规则](https://langfuse.com/docs/evaluation/core-concepts#evaluators-and-rules)，或者把评估器关联到已有规则上，让它在进入的观测上运行。
-- 不创建规则继续。你仍然可以把该评估器用于[批量评估](https://langfuse.com/docs/evaluation/core-concepts#batch-evaluation)或[提示词实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)。
+- 用选择测试样本时使用的筛选条件创建一条[规则](../core-concepts.md#评估器与规则)，或者把评估器关联到已有规则上，让它在进入的观测上运行。
+- 不创建规则继续。你仍然可以把该评估器用于[批量评估](../core-concepts.md#批量评估)或[提示词实验](../experiments/experiments-via-ui.md)。
 
 </Steps>
 
@@ -340,14 +340,14 @@ function evaluate({
 
 ### 评分字段
 
-| 字段                     | 说明                                                                                                                                               |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`                   | 必填的评分名称。                                                                                                                                   |
-| `value`                  | 必填的评分值。                                                                                                                                     |
-| `data_type` / `dataType` | 必填的评分数据类型。支持的值为 [`NUMERIC`、`CATEGORICAL`、`BOOLEAN` 和 `TEXT`](https://langfuse.com/docs/evaluation/scores/overview#score-types)。 |
-| `comment`                | 可选，随评分一起存储的理由或说明。                                                                                                                 |
-| `config_id` / `configId` | 可选的评分配置 ID。提供后，评分必须满足所引用的[评分配置](https://langfuse.com/faq/all/manage-score-configs)。                                     |
-| `metadata`               | 可选，随评分一起存储的元数据。                                                                                                                     |
+| 字段                     | 说明                                                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `name`                   | 必填的评分名称。                                                                                                 |
+| `value`                  | 必填的评分值。                                                                                                   |
+| `data_type` / `dataType` | 必填的评分数据类型。支持的值为 [`NUMERIC`、`CATEGORICAL`、`BOOLEAN` 和 `TEXT`](../scores/overview.md#评分类型)。 |
+| `comment`                | 可选，随评分一起存储的理由或说明。                                                                               |
+| `config_id` / `configId` | 可选的评分配置 ID。提供后，评分必须满足所引用的[评分配置](https://langfuse.com/faq/all/manage-score-configs)。   |
+| `metadata`               | 可选，随评分一起存储的元数据。                                                                                   |
 
 ## 示例：精确匹配
 
@@ -467,7 +467,7 @@ Discussions](https://github.com/orgs/langfuse/discussions) 中说明你的用例
 
 ### 可以使用第三方包吗？
 
-不可以。代码评估器目前只支持标准库。如果你的评估需要第三方包，请在你自己的基础设施中运行该逻辑，并通过 [Scores via API/SDK](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk) 摄取结果。
+不可以。代码评估器目前只支持标准库。如果你的评估需要第三方包，请在你自己的基础设施中运行该逻辑，并通过 [Scores via API/SDK](scores-via-sdk.md) 摄取结果。
 
 ### 为什么有时不存在实验上下文？
 
@@ -477,7 +477,7 @@ Discussions](https://github.com/orgs/langfuse/discussions) 中说明你的用例
 
 可以。除了 Langfuse UI，稳定的公开评估器端点接受 `type: "code"` 来创建代码评估器，并可在评估规则中引用它们。请参阅 [Evaluators API 参考](https://api.reference.langfuse.com/#tag/evaluators)。
 
-如果你想在自己的应用或 CI 流水线中运行确定性评估逻辑，请使用 [Scores via API/SDK](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk) 把结果评分摄取到 Langfuse。
+如果你想在自己的应用或 CI 流水线中运行确定性评估逻辑，请使用 [Scores via API/SDK](scores-via-sdk.md) 把结果评分摄取到 Langfuse。
 
 ### 为什么找不到代码评估器执行追踪？
 

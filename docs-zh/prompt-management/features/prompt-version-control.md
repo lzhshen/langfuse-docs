@@ -181,4 +181,4 @@ _[视频：保护提示词标签](https://static.langfuse.com/docs-videos/250402
 ## 相关资源
 
 - 提示词归属于项目。如果你为不同环境使用独立项目，参见[如何在项目之间同步提示词](https://langfuse.com/faq/all/managing-different-environments)
-- 要在提升标签前在数据集上对比提示词版本，请运行[实验](https://langfuse.com/docs/evaluation/core-concepts#experiments)。
+- 要在提升标签前在数据集上对比提示词版本，请运行[实验](../../evaluation/core-concepts.md#实验)。

@@ -60,13 +60,13 @@ LLM 安全可以通过以下组合来解决
 
 ### 2. 使用 Langfuse 监控和评估安全措施
 
-使用 Langfuse [追踪](https://langfuse.com/docs/observability/overview)来获得安全机制每个环节的可视性与信心。常见工作流如下：
+使用 Langfuse [追踪](observability/overview.md)来获得安全机制每个环节的可视性与信心。常见工作流如下：
 
 1. 手动检查追踪，排查安全问题。
 2. 在 Langfuse 仪表盘中持续监控安全评分的变化。
-3. 验证安全检查。你可以用 Langfuse [评分](https://langfuse.com/docs/evaluation/core-concepts)评估安全工具的有效性。把 Langfuse 集成到团队工作流中，可以帮助团队识别哪些安全风险最为普遍，并针对这些具体问题构建更稳健的工具。这里有两种主要工作流值得考虑：
-   - [标注（在界面中）](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)。如果你通过标注一部分生产追踪来建立基线，就可以把安全工具返回的安全评分与这些标注做对比。
-   - [自动评估](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)。Langfuse 基于模型的评估会异步运行，可以扫描追踪中的毒性或敏感性等内容，标记潜在风险，找出 LLM 安全配置中的缺口。查阅文档了解如何设置这些评估。
+3. 验证安全检查。你可以用 Langfuse [评分](evaluation/core-concepts.md)评估安全工具的有效性。把 Langfuse 集成到团队工作流中，可以帮助团队识别哪些安全风险最为普遍，并针对这些具体问题构建更稳健的工具。这里有两种主要工作流值得考虑：
+   - [标注（在界面中）](evaluation/evaluation-methods/annotation-queues.md)。如果你通过标注一部分生产追踪来建立基线，就可以把安全工具返回的安全评分与这些标注做对比。
+   - [自动评估](evaluation/evaluation-methods/llm-as-a-judge.md)。Langfuse 基于模型的评估会异步运行，可以扫描追踪中的毒性或敏感性等内容，标记潜在风险，找出 LLM 安全配置中的缺口。查阅文档了解如何设置这些评估。
 4. 跟踪延迟。有些 LLM 安全检查必须先等待结果，才能调用模型；另一些会拦截返回给用户的响应。因此它们很快成为 LLM 应用整体延迟的关键影响因素。Langfuse 可以帮你在一条追踪内拆解这些检查的延迟，判断这些等待是否值得。
 
 ## 快速开始

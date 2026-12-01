@@ -38,7 +38,7 @@ _[视频：引用另一个提示词](https://static.langfuse.com/docs-videos/pro
 
 这并不完全符合你的需求？可以看看这些相近功能：
 
-- [变量](https://langfuse.com/docs/prompt-management/features/variables)，用于向提示词中插入动态文本
+- [变量](variables.md)，用于向提示词中插入动态文本
 - [消息占位符](https://langfuse.com/docs/prompt-management/features/message-placeholders)，用于插入完整的消息数组而不是字符串
 
 或者相关的 FAQ 页面：

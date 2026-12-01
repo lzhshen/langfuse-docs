@@ -6,7 +6,7 @@ description: 在深入了解全部平台功能之前，用几分钟时间通过 
 
 # 开始使用追踪
 
-本指南带你完成第一条追踪（trace）到 Langfuse 的数据摄取。如果你想先理解什么是追踪、它为什么重要，请先阅读[可观测性概述](https://langfuse.com/docs/observability/overview)。关于追踪在 Langfuse 中的结构以及后台的运行方式，参见[核心概念](https://langfuse.com/docs/observability/data-model)。
+本指南带你完成第一条追踪（trace）到 Langfuse 的数据摄取。如果你想先理解什么是追踪、它为什么重要，请先阅读[可观测性概述](overview.md)。关于追踪在 Langfuse 中的结构以及后台的运行方式，参见[核心概念](data-model.md)。
 
 Langfuse 是开源的。你可以使用 [Langfuse Cloud](https://langfuse.com/cloud)（由 Langfuse 托管、有免费套餐、无需自己运行基础设施），也可以[自托管](https://langfuse.com/self-hosting) Langfuse。两种方式的埋点（instrumentation）代码完全相同。
 
@@ -14,7 +14,7 @@ Langfuse 是开源的。你可以使用 [Langfuse Cloud](https://langfuse.com/cl
 
 ## 通过 agent 安装
 
-安装 [Langfuse Agent Skill](https://github.com/langfuse/skills)，让你的编码 agent 访问 Langfuse 的全部功能。如果你的 agent 支持 MCP，请再添加 [Langfuse Docs MCP server](https://langfuse.com/docs/docs-mcp)（`https://langfuse.com/api/mcp`，无需认证），这样它在工作时就能查询最新的文档。
+安装 [Langfuse Agent Skill](https://github.com/langfuse/skills)，让你的编码 agent 访问 Langfuse 的全部功能。如果你的 agent 支持 MCP，请再添加 [Langfuse Docs MCP server](../docs-mcp.md)（`https://langfuse.com/api/mcp`，无需认证），这样它在工作时就能查询最新的文档。
 
 **向你的编码 agent 提问**
 
@@ -30,7 +30,7 @@ following best practices.
 
 _**要求** MCP 客户端支持 [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview)（例如 Claude Code 2.1.331 或更高版本），并具备项目级 API 密钥对。_
 
-连接 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#bundled-skills)，即可自动加载内置的 skill：
+连接 [Langfuse MCP server](../api-and-data-platform/features/mcp-server.md#内置-skills)，即可自动加载内置的 skill：
 
 ```bash
 export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -46,7 +46,7 @@ claude mcp add --transport http langfuse "$LANGFUSE_HOST/api/public/mcp" \
   --header "Authorization: Basic $(printf '%s:%s' "$LANGFUSE_PUBLIC_KEY" "$LANGFUSE_SECRET_KEY" | base64 | tr -d '\n')"
 ```
 
-其他 MCP 客户端请参见 [MCP server 设置](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#set-up)。
+其他 MCP 客户端请参见 [MCP server 设置](../api-and-data-platform/features/mcp-server.md#设置)。
 
 然后向你的 agent 提问：
 
@@ -123,7 +123,7 @@ Add tracing to this application with Langfuse following best practices.
 
 Python SDK 需要 Python 3.11 或更高版本，JS/TS SDK 需要 Node.js 22 或更高版本。在更低版本上，包管理器会静默安装一个更旧的 SDK 主版本。
 
-选择你的框架、SDK 或 OpenTelemetry 方案开始接入。如果你的应用已经在发送 OTEL span，请从 OpenTelemetry 指南开始。（Langfuse 把 span 称为[观测（observation）](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)；`span` 本身也是一种具体的观测类型。）
+选择你的框架、SDK 或 OpenTelemetry 方案开始接入。如果你的应用已经在发送 OTEL span，请从 OpenTelemetry 指南开始。（Langfuse 把 span 称为[观测（observation）](data-model.md#观测追踪与会话)；`span` 本身也是一种具体的观测类型。）
 
 **OpenAI SDK (Python)**
 
@@ -507,7 +507,7 @@ SDK 读取的是环境变量，而不是文件本身，所以先用 `set -a; . .
 
 埋点的意思是添加代码来记录应用中正在发生的事情，以便发送到 Langfuse。使用 Python SDK 为代码添加埋点有三种主要方式。
 
-本例中我们使用[上下文管理器](https://langfuse.com/docs/observability/sdk/instrumentation#context-manager)。你也可以使用[装饰器](https://langfuse.com/docs/observability/sdk/instrumentation#observe-wrapper)，或者创建[手动观测](https://langfuse.com/docs/observability/sdk/instrumentation#manual-observations)。
+本例中我们使用[上下文管理器](sdk/instrumentation.md#上下文管理器)。你也可以使用[装饰器](sdk/instrumentation.md#observe-包装器)，或者创建[手动观测](sdk/instrumentation.md#手动创建观测)。
 
 ```python
 from langfuse import get_client
@@ -534,7 +534,7 @@ with langfuse.start_as_current_observation(as_type="span", name="process-request
 langfuse.flush()
 ```
 
-_[什么时候应该调用 `langfuse.flush()`？](https://langfuse.com/docs/observability/data-model#background-processing)_
+_[什么时候应该调用 `langfuse.flush()`？](data-model.md#后台处理)_
 
 **4. 运行你的应用，在 Langfuse 中查看追踪：**
 
@@ -625,7 +625,7 @@ async function main() {
 main().finally(() => sdk.shutdown());
 ```
 
-_[什么时候需要使用 `shutdown()`？](https://langfuse.com/docs/observability/data-model#background-processing)_
+_[什么时候需要使用 `shutdown()`？](data-model.md#后台处理)_
 
 **运行应用**
 
@@ -703,7 +703,7 @@ JSON
 
 _[视频：检查一条追踪](https://static.langfuse.com/docs-videos/trace-new-ui.mp4)：选中 generation 的 RAG 回答追踪详情。把鼠标悬停在 generation 头部的成本和 token 数值上，查看成本和用量明细，展开收起的对话历史，然后在树中选择检索 span 查看它返回的上下文。_
 
-_[一条好的追踪长什么样？](https://langfuse.com/docs/observability/best-practices)_
+_[一条好的追踪长什么样？](best-practices.md)_
 
 ### 设置 Topics（可选）
 
@@ -721,7 +721,7 @@ _[一条好的追踪长什么样？](https://langfuse.com/docs/observability/bes
 
 [再问一个问题](https://langfuse.com/docs/ask-ai)
 
-如果你的追踪看起来过于复杂或难以承受，追踪的设置本身可能需要再看一眼。请对照我们的[最佳实践指南](https://langfuse.com/docs/observability/best-practices)。
+如果你的追踪看起来过于复杂或难以承受，追踪的设置本身可能需要再看一眼。请对照我们的[最佳实践指南](best-practices.md)。
 
 ## 后续步骤
 
@@ -729,12 +729,12 @@ _[一条好的追踪长什么样？](https://langfuse.com/docs/observability/bes
 
 或者，如果你已经清楚自己要找什么，下面是最常用的功能：
 
-- [把追踪归入会话，用于多轮应用](https://langfuse.com/docs/observability/features/sessions)
-- [把追踪归属到具体用户](https://langfuse.com/docs/observability/features/users)
-- [为追踪添加属性，以便之后筛选](https://langfuse.com/docs/observability/features/tags)
-- [跟踪模型用量和成本](https://langfuse.com/docs/observability/features/token-and-cost-tracking)
-- [用评分监控应用质量](https://langfuse.com/docs/evaluation/scores/overview)
-- [通过告警在指标越过阈值时收到通知](https://langfuse.com/docs/observability/features/alerts)
-- [在自定义仪表盘中分析成本、延迟、量和质量](https://langfuse.com/docs/metrics/features/custom-dashboards)
+- [把追踪归入会话，用于多轮应用](features/sessions.md)
+- [把追踪归属到具体用户](features/users.md)
+- [为追踪添加属性，以便之后筛选](features/tags.md)
+- [跟踪模型用量和成本](features/token-and-cost-tracking.md)
+- [用评分监控应用质量](../evaluation/scores/overview.md)
+- [通过告警在指标越过阈值时收到通知](features/alerts.md)
+- [在自定义仪表盘中分析成本、延迟、量和质量](../metrics/features/custom-dashboards.md)
 
 在侧边栏的[功能](#sidebar-folder-docs-observability-features)下可以找到具体主题的指南。

@@ -6,7 +6,7 @@ sidebarTitle: 会话
 
 # 会话
 
-与 LLM 应用的大量交互会跨越多个[追踪](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)。Langfuse 中的 `Sessions` 让你把追踪归为一组，并看到整个交互的简易**会话回放**。
+与 LLM 应用的大量交互会跨越多个[追踪](../data-model.md#观测追踪与会话)。Langfuse 中的 `Sessions` 让你把追踪归为一组，并看到整个交互的简易**会话回放**。
 
 你可以用公开的[示例项目](https://langfuse.com/docs/demo)试用这个功能。
 
@@ -186,11 +186,11 @@ await startActiveObservation("langchain-call", async () => {
 
 ## 其他功能
 
-- 通过 SDK 或 API 以编程方式添加 `session-level` 评分，例如来自[用户反馈表单](https://langfuse.com/docs/observability/features/user-feedback)、审核检查或对话级 QA 流水线的评分。参见[通过 API/SDK 写入评分](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk)。
+- 通过 SDK 或 API 以编程方式添加 `session-level` 评分，例如来自[用户反馈表单](user-feedback.md)、审核检查或对话级 QA 流水线的评分。参见[通过 API/SDK 写入评分](../../evaluation/evaluation-methods/scores-via-sdk.md)。
 - 如何在 Langfuse 中[评估会话](https://langfuse.com/resources/engineering/evaluating-sessions-conversations)？
 
 ## 相关资源
 
-- 如果你需要把跨多个服务的操作归入单条追踪（而不是把多条追踪归为一组），参见[追踪 ID 与分布式追踪](https://langfuse.com/docs/observability/features/trace-ids-and-distributed-tracing)。
+- 如果你需要把跨多个服务的操作归入单条追踪（而不是把多条追踪归为一组），参见[追踪 ID 与分布式追踪](trace-ids-and-distributed-tracing.md)。
 
 ## GitHub Discussions

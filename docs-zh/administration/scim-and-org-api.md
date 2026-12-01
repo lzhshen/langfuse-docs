@@ -16,7 +16,7 @@ description: Langfuse 是开放的，旨在通过自定义工作流和集成进�
 | Enterprise | 可用   |
 | 自托管     | 企业版 |
 
-通过组织作用域的 API 密钥，你可以管理项目、用户以及项目/组织成员身份（参见 [RBAC 文档](https://langfuse.com/docs/administration/rbac)）。
+通过组织作用域的 API 密钥，你可以管理项目、用户以及项目/组织成员身份（参见 [RBAC 文档](rbac.md)）。
 
 Langfuse 是开放的，旨在通过自定义工作流和集成进行扩展。
 你可以使用这些端点自动化 Langfuse 组织上的项目和用户管理。
@@ -107,7 +107,7 @@ SCIM 预配不设置密码。
 **Okta 要求使用两个独立的应用。** Okta 不支持在[自定义 OIDC 应用上启用 SCIM](https://support.okta.com/help/s/article/configure-scim-for-a-custom-oidc-app?language=en_US)。
 请配置：
 
-1. 一个用于 SSO 的 **OIDC 应用**——参见 [身份验证与 SSO → Okta](https://langfuse.com/docs/administration/authentication-and-sso#okta)
+1. 一个用于 SSO 的 **OIDC 应用**——参见 [身份验证与 SSO → Okta](authentication-and-sso.md#okta)
 2. 一个用于 SCIM 预配的独立 **SAML 应用**——步骤如下
 
 SCIM/SAML 应用上的 SSO 设置不需要生效；Langfuse 使用 OIDC 应用进行身份验证。

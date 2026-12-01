@@ -6,7 +6,7 @@ sidebarTitle: 数据集
 
 # 数据集
 
-数据集是一组输入与预期输出的集合，用来测试你的应用。基于 [UI](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui) 的、基于 [SDK](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk) 的，以及基于 [OpenTelemetry](https://langfuse.com/docs/evaluation/experiments/experiments-via-opentelemetry) 的实验，都可以使用 Langfuse 数据集。
+数据集是一组输入与预期输出的集合，用来测试你的应用。基于 [UI](experiments-via-ui.md) 的、基于 [SDK](experiments-via-sdk.md) 的，以及基于 [OpenTelemetry](experiments-via-opentelemetry.md) 的实验，都可以使用 Langfuse 数据集。
 
 _Langfuse 数据集视图_
 
@@ -44,7 +44,7 @@ langfuse.create_dataset(
 )
 ```
 
-_初始化 Python 客户端的细节，参见 [Python SDK](https://langfuse.com/docs/observability/sdk/overview) 文档。_
+_初始化 Python 客户端的细节，参见 [Python SDK](../../observability/sdk/overview.md) 文档。_
 
 **JS/TS SDK**
 
@@ -115,7 +115,7 @@ langfuse.create_dataset_item(
 )
 ```
 
-_初始化 Python 客户端的细节，参见 [Python SDK](https://langfuse.com/docs/observability/sdk/overview) 文档。_
+_初始化 Python 客户端的细节，参见 [Python SDK](../../observability/sdk/overview.md) 文档。_
 
 **JS/TS SDK**
 
@@ -163,7 +163,7 @@ await langfuse.dataset.createItem({
 });
 ```
 
-_初始化 JS/TS 客户端的细节，参见 [JS/TS SDK](https://langfuse.com/docs/observability/sdk/overview) 文档。_
+_初始化 JS/TS 客户端的细节，参见 [JS/TS SDK](../../observability/sdk/overview.md) 文档。_
 
 **Langfuse UI**
 
@@ -175,7 +175,7 @@ _[视频：手动添加数据集条目](https://static.langfuse.com/docs-videos/
 
 _[视频：从 CSV 导入数据集条目](https://static.langfuse.com/docs-videos/dataset-item-upload.mp4)：空数据集 > “Upload CSV”：选择一个 CSV 文件，然后把 CSV 的 input、expected_output 和 metadata 列分别拖到“Map to Dataset Items”下的 Input、Expected Output 和 Metadata 字段，再点击“Import”。这些行会作为数据集条目出现。_
 
-_数据集上传用于上传输入与预期输出。如果你已经有生成的输出，请使用 [Experiments SDK](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)。_
+_数据集上传用于上传输入与预期输出。如果你已经有生成的输出，请使用 [Experiments SDK](experiments-via-sdk.md)。_
 
 **Add from trace**
 
@@ -183,7 +183,7 @@ _[视频：把一次 generation 添加到数据集](https://static.langfuse.com/
 
 **Add batch from observations table**
 
-在 **Observations** 表格中选中多条观测，然后点击 **Actions** → **Add to dataset**。你可以新建数据集，也可以添加到已有数据集，并通过灵活的字段映射选项控制观测数据如何映射到数据集条目。详见[批量把观测添加到数据集](https://langfuse.com/docs/evaluation/experiments/datasets#batch-add-observations-to-datasets)。
+在 **Observations** 表格中选中多条观测，然后点击 **Actions** → **Add to dataset**。你可以新建数据集，也可以添加到已有数据集，并通过灵活的字段映射选项控制观测数据如何映射到数据集条目。详见[批量把观测添加到数据集](#批量把观测添加到数据集)。
 
 </Steps>
 
@@ -248,7 +248,7 @@ await langfuse.dataset.createItem({
 const dataset = await langfuse.dataset.get("visual-qa");
 ```
 
-在实验中使用多模态条目，参见[通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk#multimodal-experiments)。
+在实验中使用多模态条目，参见[通过 SDK 运行实验](experiments-via-sdk.md#多模态实验)。
 
 CSV 导入面向文本和结构化 JSON 的数据集条目。多模态数据集条目请使用
 UI 条目编辑器或 SDK。
@@ -558,7 +558,7 @@ await langfuse.dataset.createItem({
 
 **Langfuse UI**
 
-在 UI 中，对生产追踪的任意[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)使用 `+ Add to dataset`。
+在 UI 中，对生产追踪的任意[观测](../../observability/data-model.md#观测追踪与会话)使用 `+ Add to dataset`。
 
 _[视频：把一次 generation 添加到数据集](https://static.langfuse.com/docs-videos/datasets-add-from-trace.mp4)：追踪详情中选中了 generate-reply 这个 generation。点击观测标题栏里的“Add to” > “Dataset” > support-replies。“Add item to datasets”对话框会打开，并预填该 generation 的输入，以及作为预期输出的输出；点击“Add to dataset”。_
 
@@ -622,8 +622,8 @@ await langfuse.dataset.createItem({
 
 创建数据集之后，你就可以基于它测试和评估你的应用。
 
-- [通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)
-- [通过 UI 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)
-- [通过 OpenTelemetry 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-opentelemetry)
+- [通过 SDK 运行实验](experiments-via-sdk.md)
+- [通过 UI 运行实验](experiments-via-ui.md)
+- [通过 OpenTelemetry 运行实验](experiments-via-opentelemetry.md)
 
-进一步了解[实验数据模型](https://langfuse.com/docs/evaluation/experiments/data-model)。
+进一步了解[实验数据模型](data-model.md)。

@@ -51,7 +51,7 @@ Pulse 把「发现一个尖峰」变成「导航到它」。
 
 ## 它会应用的筛选
 
-Pulse 绘制的查询与它下方的观测表格是同一个已筛选查询。时间范围、侧边栏分面以及[搜索栏](https://langfuse.com/docs/observability/features/filter-search-bar)都会沿用。
+Pulse 绘制的查询与它下方的观测表格是同一个已筛选查询。时间范围、侧边栏分面以及[搜索栏](filter-search-bar.md)都会沿用。
 
 有几类筛选无法表达为按时间的聚合，因此条带无法应用它们：
 
@@ -64,9 +64,9 @@ Pulse 绘制的查询与它下方的观测表格是同一个已筛选查询。�
 
 ## Pulse 与图表化表格
 
-Pulse 与[对任意表格绘制图表](https://langfuse.com/docs/observability/features/events-table-charts)都基于观测表格的数据绘制，但它们回答的是不同的问题。Pulse 是表格上方始终开启的条带，用来发现离群值并跳转过去，一个时间分桶对应一根柱子。图表化表格则是用一张完整的、可配置的图表（类型、指标、聚合、拆分）替换表格，绘制的是同一个已筛选查询，并且可以保存到仪表盘。用 Pulse 发现并深入查看尖峰；当你想要塑造一个视图并把它保留下来时，就切换到图表。
+Pulse 与[对任意表格绘制图表](events-table-charts.md)都基于观测表格的数据绘制，但它们回答的是不同的问题。Pulse 是表格上方始终开启的条带，用来发现离群值并跳转过去，一个时间分桶对应一根柱子。图表化表格则是用一张完整的、可配置的图表（类型、指标、聚合、拆分）替换表格，绘制的是同一个已筛选查询，并且可以保存到仪表盘。用 Pulse 发现并深入查看尖峰；当你想要塑造一个视图并把它保留下来时，就切换到图表。
 
 ## 了解更多
 
-- [对任意表格绘制图表](https://langfuse.com/docs/observability/features/events-table-charts)
-- [筛选搜索栏](https://langfuse.com/docs/observability/features/filter-search-bar)
+- [对任意表格绘制图表](events-table-charts.md)
+- [筛选搜索栏](filter-search-bar.md)

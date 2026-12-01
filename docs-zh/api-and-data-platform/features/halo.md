@@ -43,7 +43,7 @@ _[视频：Halo 简介](https://static.langfuse.com/docs-videos/halo-video-v14.m
 
 ## 工作原理
 
-Halo 使用与外部 agent 可连接的、相同的 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server) 项目工具，外加文档搜索和沙箱内的代码执行。应用内体验还补充了你当前的 UI 上下文（你正在查看的追踪、观测、会话或仪表盘，以及你的姓名、浏览器语言和时区）、后台执行、通知和 Langfuse 内的审批。
+Halo 使用与外部 agent 可连接的、相同的 [Langfuse MCP server](mcp-server.md) 项目工具，外加文档搜索和沙箱内的代码执行。应用内体验还补充了你当前的 UI 上下文（你正在查看的追踪、观测、会话或仪表盘，以及你的姓名、浏览器语言和时区）、后台执行、通知和 Langfuse 内的审批。
 
 它可以：
 
@@ -64,7 +64,7 @@ Halo 在更改数据或配置前会暂停等待你审批。**始终批准** 允�
 
 Halo 对话按用户和项目分别保存，方便你回到之前的对话。
 
-对话遵循项目的[数据保留策略](https://langfuse.com/docs/administration/data-retention#halo-conversations)，从每个对话的最后更新时刻算起。过期对话被删除时，其运行和事件也会一并删除。清理会等待未完成的运行和凭证清理，因此到期时删除不会立即发生。禁用 Halo 不会暂停保留期。
+对话遵循项目的[数据保留策略](../../administration/data-retention.md#halo-会话)，从每个对话的最后更新时刻算起。过期对话被删除时，其运行和事件也会一并删除。清理会等待未完成的运行和凭证清理，因此到期时删除不会立即发生。禁用 Halo 不会暂停保留期。
 
 ## 数据隐私与安全
 
@@ -86,7 +86,7 @@ Halo 可能误解问题，或返回不完整的结果。请核实重要的回答
 
 - [自托管 Halo 设置](https://langfuse.com/self-hosting/configuration/halo)
 - [AI 功能安全](https://langfuse.com/security/ai-features)
-- [Langfuse MCP Server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server)
-- [Langfuse Agent Skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill)
+- [Langfuse MCP Server](mcp-server.md)
+- [Langfuse Agent Skill](agent-skill.md)
 - [Halo 发布公告](https://langfuse.com/changelog/2026-06-19-langfuse-assistant-public-beta)
 - [分享 Halo 反馈](https://github.com/orgs/langfuse/discussions/14196)

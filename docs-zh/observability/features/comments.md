@@ -21,7 +21,7 @@ sidebarTitle: 评论
 评论可以添加到以下 Langfuse 对象：
 
 - **追踪** - 对完整的执行流程发表评论
-- **[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)** - 为特定的 LLM 调用、工具调用或其他步骤添加备注
+- **[观测](../data-model.md#观测追踪与会话)** - 为特定的 LLM 调用、工具调用或其他步骤添加备注
 - **会话** - 讨论用户交互模式
 - **提示词** - 就提示词版本与改进进行协作
 

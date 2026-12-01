@@ -70,37 +70,37 @@ filterAliases={{
 
 >
 
-| 功能                                                                                                          | Langfuse Cloud v3（2026 年 11 月 16 日移除）         | Langfuse Cloud v4（GA）                                |
-| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------ |
-| **Python**（[升级指南](https://langfuse.com/docs/observability/sdk/upgrade-path)）                            |                                                      |                                                        |
-| Python SDK v5                                                                                                 | <CompatBadge variant="none">不支持</CompatBadge>     | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| Python SDK v4                                                                                                 | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| Python SDK v3                                                                                                 | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="deprecated">已弃用</CompatBadge> |
-| Python SDK v2                                                                                                 | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="deprecated">已弃用</CompatBadge> |
-| Python SDK v1                                                                                                 | <CompatBadge variant="none">不支持</CompatBadge>     | <CompatBadge variant="none">不支持</CompatBadge>       |
-| **JS/TS**（[升级指南](https://langfuse.com/docs/observability/sdk/upgrade-path)）                             |                                                      |                                                        |
-| JS/TS SDK v6                                                                                                  | <CompatBadge variant="none">不支持</CompatBadge>     | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| JS/TS SDK v5                                                                                                  | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| JS/TS SDK v4                                                                                                  | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="deprecated">已弃用</CompatBadge> |
-| JS/TS SDK v3 / v2                                                                                             | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="deprecated">已弃用</CompatBadge> |
-| JS/TS SDK v1                                                                                                  | <CompatBadge variant="none">不支持</CompatBadge>     | <CompatBadge variant="none">不支持</CompatBadge>       |
-| **第三方埋点**（[OpenTelemetry 文档](https://langfuse.com/integrations/native/opentelemetry)）                |                                                      |                                                        |
-| OpenTelemetry<br />`/api/public/otel/v1/traces`                                                               | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| 直接评分摄取<br />`/api/public/scores`                                                                        | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| SDK 评分摄取<br />`score-create` 经由 `/api/public/ingestion`                                                 | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| 旧版追踪与观测事件<br />`/api/public/ingestion`                                                               | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="none">已移除</CompatBadge>       |
-| **读取 API**（[公共 API 文档](https://langfuse.com/docs/api-and-data-platform/features/public-api)）          |                                                      |                                                        |
-| Observations API v2 与 Metrics API v2<br />`/api/public/v2/...`                                               | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| Scores API v3<br />`/api/public/v3/scores`                                                                    | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| 已弃用的读取 API<br />`traces, observations, sessions, scores, metrics, dataset runs`                         | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="none">已移除</CompatBadge>       |
-| **集成与导出**（[导出文档](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)） |                                                      |                                                        |
-| [Blob 存储导出](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)              | <CompatBadge variant="full">追踪与观测</CompatBadge> | <CompatBadge variant="full">增强的观测</CompatBadge>   |
-| [PostHog 集成](https://langfuse.com/integrations/analytics/posthog)                                           | <CompatBadge variant="full">追踪与观测</CompatBadge> | <CompatBadge variant="full">增强的观测</CompatBadge>   |
-| [Mixpanel 集成](https://langfuse.com/integrations/analytics/mixpanel)                                         | <CompatBadge variant="full">追踪与观测</CompatBadge> | <CompatBadge variant="full">增强的观测</CompatBadge>   |
-| 旧版导出数据源（追踪与观测）                                                                                  | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="none">已移除</CompatBadge>       |
-| **评估**（[LLM-as-a-judge 文档](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)）     |                                                      |                                                        |
-| 观测级评估器                                                                                                  | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
-| 追踪级评估器                                                                                                  | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="none">已移除</CompatBadge>       |
+| 功能                                                                                           | Langfuse Cloud v3（2026 年 11 月 16 日移除）         | Langfuse Cloud v4（GA）                                |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------ |
+| **Python**（[升级指南](observability/sdk/upgrade-path.md)）                                    |                                                      |                                                        |
+| Python SDK v5                                                                                  | <CompatBadge variant="none">不支持</CompatBadge>     | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| Python SDK v4                                                                                  | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| Python SDK v3                                                                                  | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="deprecated">已弃用</CompatBadge> |
+| Python SDK v2                                                                                  | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="deprecated">已弃用</CompatBadge> |
+| Python SDK v1                                                                                  | <CompatBadge variant="none">不支持</CompatBadge>     | <CompatBadge variant="none">不支持</CompatBadge>       |
+| **JS/TS**（[升级指南](observability/sdk/upgrade-path.md)）                                     |                                                      |                                                        |
+| JS/TS SDK v6                                                                                   | <CompatBadge variant="none">不支持</CompatBadge>     | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| JS/TS SDK v5                                                                                   | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| JS/TS SDK v4                                                                                   | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="deprecated">已弃用</CompatBadge> |
+| JS/TS SDK v3 / v2                                                                              | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="deprecated">已弃用</CompatBadge> |
+| JS/TS SDK v1                                                                                   | <CompatBadge variant="none">不支持</CompatBadge>     | <CompatBadge variant="none">不支持</CompatBadge>       |
+| **第三方埋点**（[OpenTelemetry 文档](https://langfuse.com/integrations/native/opentelemetry)） |                                                      |                                                        |
+| OpenTelemetry<br />`/api/public/otel/v1/traces`                                                | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| 直接评分摄取<br />`/api/public/scores`                                                         | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| SDK 评分摄取<br />`score-create` 经由 `/api/public/ingestion`                                  | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| 旧版追踪与观测事件<br />`/api/public/ingestion`                                                | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="none">已移除</CompatBadge>       |
+| **读取 API**（[公共 API 文档](api-and-data-platform/features/public-api.md)）                  |                                                      |                                                        |
+| Observations API v2 与 Metrics API v2<br />`/api/public/v2/...`                                | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| Scores API v3<br />`/api/public/v3/scores`                                                     | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| 已弃用的读取 API<br />`traces, observations, sessions, scores, metrics, dataset runs`          | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="none">已移除</CompatBadge>       |
+| **集成与导出**（[导出文档](api-and-data-platform/features/export-to-blob-storage.md)）         |                                                      |                                                        |
+| [Blob 存储导出](api-and-data-platform/features/export-to-blob-storage.md)                      | <CompatBadge variant="full">追踪与观测</CompatBadge> | <CompatBadge variant="full">增强的观测</CompatBadge>   |
+| [PostHog 集成](https://langfuse.com/integrations/analytics/posthog)                            | <CompatBadge variant="full">追踪与观测</CompatBadge> | <CompatBadge variant="full">增强的观测</CompatBadge>   |
+| [Mixpanel 集成](https://langfuse.com/integrations/analytics/mixpanel)                          | <CompatBadge variant="full">追踪与观测</CompatBadge> | <CompatBadge variant="full">增强的观测</CompatBadge>   |
+| 旧版导出数据源（追踪与观测）                                                                   | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="none">已移除</CompatBadge>       |
+| **评估**（[LLM-as-a-judge 文档](evaluation/evaluation-methods/llm-as-a-judge.md)）             |                                                      |                                                        |
+| 观测级评估器                                                                                   | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="full">完全支持</CompatBadge>     |
+| 追踪级评估器                                                                                   | <CompatBadge variant="full">完全支持</CompatBadge>   | <CompatBadge variant="none">已移除</CompatBadge>       |
 
 <CompatDetail name="Python SDK v5">
 
@@ -127,7 +127,7 @@ GA。需要 Langfuse v4（自托管：v4.59.0 或更高版本）。SDK 使用 v4
 </CompatDetail>
 <CompatDetail name="Python SDK v2">
 
-已弃用。请通过 [SDK 升级路径](https://langfuse.com/docs/observability/sdk/upgrade-path) 升级。
+已弃用。请通过 [SDK 升级路径](observability/sdk/upgrade-path.md) 升级。
 
 **限制：**
 
@@ -154,7 +154,7 @@ GA。需要 Langfuse v4（自托管：v4.59.0 或更高版本）。SDK 使用 v4
 </CompatDetail>
 <CompatDetail name="JS/TS SDK v3 / v2">
 
-已弃用。请通过 [SDK 升级路径](https://langfuse.com/docs/observability/sdk/upgrade-path) 升级。
+已弃用。请通过 [SDK 升级路径](observability/sdk/upgrade-path.md) 升级。
 
 **限制：**
 
@@ -178,7 +178,7 @@ GA。任意 OpenTelemetry SDK 都可以导出到 OTLP 端点，该端点自 OSS 
 </CompatDetail>
 <CompatDetail name="Observations API v2 与 Metrics API v2">
 
-GA。需要 Langfuse v4。参见 [Observations API v2](https://langfuse.com/docs/api-and-data-platform/features/public-api#v2) 与 [Metrics API v2](https://langfuse.com/docs/metrics/features/metrics-api#v2) 文档。
+GA。需要 Langfuse v4。参见 [Observations API v2](api-and-data-platform/features/public-api.md#observations-api-v2) 与 [Metrics API v2](metrics/features/metrics-api.md#metrics-api-v2) 文档。
 
 - **通过 SDK：** 在 Python SDK v4+ 和 JS/TS SDK v5+ 中，这些是默认资源（`api.observations`、`api.metrics`）。在 OSS v3 上，默认资源会失败；使用 Python SDK v4 / JS/TS SDK v5 时，请改用 `api.legacy.observations_v1` / `api.legacy.metrics_v1`（Python）或 `api.legacy.observationsV1` / `api.legacy.metricsV1`（JS/TS）。
 - **通过 REST：** `GET /api/public/v2/observations?fromStartTime={datetime}&toStartTime={datetime}` 与 `GET /api/public/v2/metrics?query={json}`。
@@ -229,7 +229,7 @@ GA。需要 Langfuse v4。参见 [Observations API v2](https://langfuse.com/docs
 
 ### 旧版 SDK 何时在 Langfuse Cloud 上停止工作？
 
-Python SDK v2 与 JS/TS SDK v3（及更早版本）通过旧版批量摄取 API 发送追踪，该 API 自 2026 年 11 月 16 日（2026-11-16）起在 Langfuse Cloud 上移除。请立即升级到 GA SDK 主要版本；参见 [SDK 升级路径](https://langfuse.com/docs/observability/sdk/upgrade-path)。
+Python SDK v2 与 JS/TS SDK v3（及更早版本）通过旧版批量摄取 API 发送追踪，该 API 自 2026 年 11 月 16 日（2026-11-16）起在 Langfuse Cloud 上移除。请立即升级到 GA SDK 主要版本；参见 [SDK 升级路径](observability/sdk/upgrade-path.md)。
 
 ### 升级自托管服务端会破坏我的 SDK 吗？
 

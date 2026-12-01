@@ -18,7 +18,7 @@ sidebarTitle: 数据保留
 
 借助 Langfuse 的数据保留功能，你可以控制事件数据（追踪、观测、评分与媒体资源）在 Langfuse 中保存多久。
 
-同一套项目保留策略也适用于 [Halo](https://langfuse.com/docs/api-and-data-platform/features/halo) 会话，判断依据是每个会话的最后更新时间。
+同一套项目保留策略也适用于 [Halo](../api-and-data-platform/features/halo.md) 会话，判断依据是每个会话的最后更新时间。
 
 **项目数据保留不会删除审计日志或数据集条目。** 如果你把一条追踪添加到数据集，原始追踪过期后，已保存的数据集条目仍然可用。把追踪添加到数据集并不能让该追踪免于删除。
 
@@ -37,7 +37,7 @@ sidebarTitle: 数据保留
 
 _[视频：设置数据保留](https://static.langfuse.com/docs-videos/data-retention.mp4)：Project Settings > General > Data Retention。输入 30 并点击“Save”，该项目此后会保留数据 30 天。_
 
-数据保留也可以通过[组织管理 API](https://langfuse.com/docs/administration/scim-and-org-api) 配置。
+数据保留也可以通过[组织管理 API](scim-and-org-api.md) 配置。
 
 保留策略是每个项目各自的设置。不存在组织级或团队级的保留策略：若要在多个项目上应用同一窗口，需要在每个项目上分别设置，可以在 UI 中设置，也可以通过组织管理 API 设置。在自托管实例上，`LANGFUSE_INIT_PROJECT_RETENTION` 用于设置启动时创建的项目的保留策略。
 
@@ -54,7 +54,7 @@ Langfuse 会删除超过所配置保留期的追踪、观测、评分与媒体�
 - **评分**：`timestamp`
 - **媒体资源**：`created_at`
 
-已删除的资源无法恢复。如果你需要在保留窗口之外保存数据，可以设置 [Blob Storage 导出](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)，按周期自动把追踪、观测与评分同步到 S3、GCS 或 Azure。
+已删除的资源无法恢复。如果你需要在保留窗口之外保存数据，可以设置 [Blob Storage 导出](../api-and-data-platform/features/export-to-blob-storage.md)，按周期自动把追踪、观测与评分同步到 S3、GCS 或 Azure。
 
 ## 项目保留会删除什么？
 
@@ -77,12 +77,12 @@ Langfuse 会删除超过所配置保留期的追踪、观测、评分与媒体�
 
 ### 如果我把追踪添加到数据集，数据集条目会被删除吗？
 
-**不会。** 当你从追踪视图把一条追踪或观测添加到[数据集](https://langfuse.com/docs/evaluation/experiments/datasets)时，Langfuse 会把选中的输入、期望输出与元数据保存为一个独立的数据集条目。它还会保存一个指向源追踪或观测的引用。
+**不会。** 当你从追踪视图把一条追踪或观测添加到[数据集](../evaluation/experiments/datasets.md)时，Langfuse 会把选中的输入、期望输出与元数据保存为一个独立的数据集条目。它还会保存一个指向源追踪或观测的引用。
 
 例如，在 **30 天保留** 下，源追踪超出保留窗口并被清理删除之后：
 
 - 该数据集条目及其保存的数据仍然可用于后续实验。
-- 源链接指向一条已被删除的追踪。你无法再通过该链接查看原始追踪的[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)、时间或其他细节。
+- 源链接指向一条已被删除的追踪。你无法再通过该链接查看原始追踪的[观测](../observability/data-model.md#观测追踪与会话)、时间或其他细节。
 
 把一条较早的追踪添加到数据集不会重置该追踪的保留窗口。
 
@@ -92,7 +92,7 @@ Langfuse 会删除超过所配置保留期的追踪、观测、评分与媒体�
 
 ### 数据集媒体
 
-与已保存的数据集条目关联的、由 Langfuse 管理的媒体不在保留删除范围内，原始追踪过期时也是如此。关于如何把媒体与数据集条目一起保存，见[多模态数据集条目](https://langfuse.com/docs/evaluation/experiments/datasets#multi-modal-dataset-items)。
+与已保存的数据集条目关联的、由 Langfuse 管理的媒体不在保留删除范围内，原始追踪过期时也是如此。关于如何把媒体与数据集条目一起保存，见[多模态数据集条目](../evaluation/experiments/datasets.md#多模态数据集条目)。
 
 外部 URL 是指向别处托管的文件的引用。把外部 URL 保存到数据集条目并不会把文件复制进 Langfuse，也不保证它一直可用；它的可用性取决于外部主机。
 

@@ -8,7 +8,7 @@ description: Langfuse（开源）帮助你追踪与分析 LLM 应用。了解追
 
 本页深入介绍 Langfuse 如何结构化和捕获你的数据这一底层概念。理解这些概念，能让你更轻松地调试与使用追踪。
 
-准备好开始了吗？查看[快速开始指南](https://langfuse.com/docs/observability/get-started)来摄取你的第一条追踪。
+准备好开始了吗？查看[快速开始指南](get-started.md)来摄取你的第一条追踪。
 
 ## 观测、追踪与会话
 
@@ -26,7 +26,7 @@ Langfuse 将应用的数据组织为三个核心概念：观测、追踪与会�
 
 ### 会话
 
-追踪还可以选择性地分组为[会话](https://langfuse.com/docs/observability/features/sessions)。
+追踪还可以选择性地分组为[会话](features/sessions.md)。
 会话用于把属于同一次用户交互的追踪归为一组。
 一个常见例子是聊天界面中的一个话题串。
 
@@ -41,7 +41,7 @@ Langfuse UI 中的示例会话
 
 ![会话视图](https://langfuse.com/images/docs/session.png)
 
-对于有多轮对话或工作流的应用，建议使用会话。请参考[会话](https://langfuse.com/docs/observability/features/sessions)文档，为你的追踪添加会话。
+对于有多轮对话或工作流的应用，建议使用会话。请参考[会话](features/sessions.md)文档，为你的追踪添加会话。
 
 ## 添加属性
 
@@ -49,13 +49,13 @@ Langfuse UI 中的示例会话
 
 你可以添加以下几类属性：
 
-| 属性                                                                                            | 描述                                                                      |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| [Environments](https://langfuse.com/docs/observability/features/environments)                   | 区分来自不同部署环境的数据，例如 `production`、`staging` 或 `development` |
-| [Tags](https://langfuse.com/docs/observability/features/tags)                                   | 灵活的标签，按功能、API 端点或工作流对追踪分类                            |
-| [User](https://langfuse.com/docs/observability/features/users)                                  | 追踪每条追踪由哪个终端用户触发                                            |
-| [Metadata](https://langfuse.com/docs/observability/features/metadata)                           | 存放自定义信息的灵活键值存储                                              |
-| [Releases & Versions](https://langfuse.com/docs/observability/features/releases-and-versioning) | 追踪应用版本与组件变更                                                    |
+| 属性                                                       | 描述                                                                      |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [Environments](features/environments.md)                   | 区分来自不同部署环境的数据，例如 `production`、`staging` 或 `development` |
+| [Tags](features/tags.md)                                   | 灵活的标签，按功能、API 端点或工作流对追踪分类                            |
+| [User](features/users.md)                                  | 追踪每条追踪由哪个终端用户触发                                            |
+| [Metadata](features/metadata.md)                           | 存放自定义信息的灵活键值存储                                              |
+| [Releases & Versions](features/releases-and-versioning.md) | 追踪应用版本与组件变更                                                    |
 
 ## Langfuse 如何捕获数据
 
@@ -73,7 +73,7 @@ Langfuse 构建在 [OpenTelemetry](https://opentelemetry.io/) 之上，这是一
 
 埋点是指在你应用中添加代码、记录其行为的过程。一旦开启记录，Langfuse（通过 OpenTelemetry）就能自动捕获这些事件，并把它们组织成追踪与观测。
 
-[快速开始指南](https://langfuse.com/docs/observability/get-started)会带你走完为应用中某个函数添加埋点的流程。
+[快速开始指南](get-started.md)会带你走完为应用中某个函数添加埋点的流程。
 
 ### 后台处理
 
@@ -112,7 +112,7 @@ sequenceDiagram
 
 对于启动、执行、然后很快关闭的应用（短生命周期应用），存在应用终止时队列中仍有未发送追踪的风险。
 
-为避免数据丢失，短生命周期应用**必须在退出前显式调用 [`flush()`](https://langfuse.com/docs/observability/features/queuing-batching#manual-flushing)**。这会强制导出器立即发送所有已缓存的追踪，因此进程终止时不会丢失任何数据。
+为避免数据丢失，短生命周期应用**必须在退出前显式调用 [`flush()`](features/queuing-batching.md#手动-flush)**。这会强制导出器立即发送所有已缓存的追踪，因此进程终止时不会丢失任何数据。
 
 ```mermaid
 sequenceDiagram

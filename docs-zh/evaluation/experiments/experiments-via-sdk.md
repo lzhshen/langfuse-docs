@@ -12,17 +12,17 @@ description: 使用 Langfuse SDK 启动实验，以编程方式测试你的应�
 从 Python SDK v4 或 JS/TS SDK v5 升级？数据集运行辅助方法（以及 JS/TS 中的 `item.link()`）已被移除。参见 [Python v4 → v5](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v4-to-v5)和 [JS/TS v5 → v6](https://langfuse.com/docs/observability/sdk/upgrade-path/js-v5-to-v6)迁移指南。
 
 **不使用 Python 或 JS/TS？** 直接用
-[OpenTelemetry 实验属性](https://langfuse.com/docs/evaluation/experiments/experiments-via-opentelemetry)摄取实验追踪。
+[OpenTelemetry 实验属性](experiments-via-opentelemetry.md)摄取实验追踪。
 Experiment runner SDK 会为你设置这些属性。
 
 ## 为什么使用 SDK 运行实验？
 
 - 完全自由地使用你自己的应用逻辑
 - 用自定义评分函数评估单个条目的输出和整个运行的结果
-- 当你想在 Langfuse UI 中编写确定性的 Python 或 TypeScript 检查，并在观测和实验之间复用时，使用[代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)
+- 当你想在 Langfuse UI 中编写确定性的 Python 或 TypeScript 检查，并在观测和实验之间复用时，使用[代码评估器](../evaluation-methods/code-evaluators.md)
 - 在同一个数据集上并行运行多个实验
 - 易于接入你现有的评估基础设施
-- [在 CI/CD 中运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd)，在上线前捕获回归
+- [在 CI/CD 中运行实验](experiments-ci-cd.md)，在上线前捕获回归
 
 ## Experiment runner SDK
 
@@ -36,7 +36,7 @@ Python 和 JS/TS SDK 都提供了在数据集上运行实验的高层抽象。�
 - **错误隔离**：单个失败不会中断整个实验
 - **数据集集成**：便于比较和追踪
 
-Experiment runner SDK 既支持托管在 Langfuse 上的数据集，也支持本地数据。在 Langfuse v4 和当前的 SDK 中，两者都会出现在 **Experiments** 下，并可在 UI 中比较。托管数据集还额外提供共享的测试用例和历史数据集版本。参见[比较实验](https://langfuse.com/docs/evaluation/experiments/compare-experiments)。
+Experiment runner SDK 既支持托管在 Langfuse 上的数据集，也支持本地数据。在 Langfuse v4 和当前的 SDK 中，两者都会出现在 **Experiments** 下，并可在 UI 中比较。托管数据集还额外提供共享的测试用例和历史数据集版本。参见[比较实验](compare-experiments.md)。
 
 ### 基本用法
 
@@ -80,7 +80,7 @@ print(result.format())
 
 **JS/TS SDK**
 
-请确保 OpenTelemetry 已正确配置，追踪才能送达 Langfuse。配置细节参见[追踪设置文档](https://langfuse.com/docs/observability/sdk/overview#initialize-tracing)。执行结束时务必刷新 span 处理器，确保所有追踪都已发送。
+请确保 OpenTelemetry 已正确配置，追踪才能送达 Langfuse。配置细节参见[追踪设置文档](../../observability/sdk/overview.md#initialize-tracing)。执行结束时务必刷新 span 处理器，确保所有追踪都已发送。
 
 ```typescript
 import { OpenAI } from "openai";
@@ -139,7 +139,7 @@ console.log(await result.format());
 await otelSdk.shutdown();
 ```
 
-**JS/TS SDK 注意**：请确保 OpenTelemetry 已正确配置，追踪才能送达 Langfuse。配置细节参见[追踪设置文档](https://langfuse.com/docs/observability/sdk/overview#initialize-tracing)。执行结束时务必刷新 span 处理器，确保所有追踪都已发送。
+**JS/TS SDK 注意**：请确保 OpenTelemetry 已正确配置，追踪才能送达 Langfuse。配置细节参见[追踪设置文档](../../observability/sdk/overview.md#initialize-tracing)。执行结束时务必刷新 span 处理器，确保所有追踪都已发送。
 
 在 Langfuse v4 和当前的 SDK 中，本地数据实验无需托管数据集也会出现在 **Experiments** 中。每次任务执行还会创建一条追踪，便于调试。本地数据意味着输入来自你的进程；实验数据仍会发送到你配置的 Langfuse 实例。
 
@@ -201,7 +201,7 @@ await otelSdk.shutdown();
 
 使用 Langfuse 数据集时，Langfuse 会自动创建数据集运行，可在 UI 中用于比较。这样可以随时间追踪实验表现，并在同一数据集上比较不同方案。
 
-默认情况下，获取数据集会返回其最新版本。获取时传入版本时间戳，即可针对该历史状态运行，包括其间已被更新或删除的条目。参见[在带版本的数据集上运行实验](https://langfuse.com/docs/evaluation/experiments/datasets#run-experiments-on-versioned-datasets)。
+默认情况下，获取数据集会返回其最新版本。获取时传入版本时间戳，即可针对该历史状态运行，包括其间已被更新或删除的条目。参见[在带版本的数据集上运行实验](datasets.md#在带版本的数据集上运行实验)。
 
 ### 高级功能
 
@@ -211,7 +211,7 @@ await otelSdk.shutdown();
 
 评估器在条目级别评估任务输出的质量。它们接收每个条目的输入、元数据、输出和预期输出，返回评估指标，这些指标会作为评分记录在 Langfuse 的追踪上。
 
-这些 SDK 评估器函数在你的实验进程中运行。如果你想在 Langfuse UI 中编写确定性的评估器代码，并由 Langfuse 在实验观测上执行，请使用[代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)。
+这些 SDK 评估器函数在你的实验进程中运行。如果你想在 Langfuse UI 中编写确定性的评估器代码，并由 Langfuse 在实验观测上执行，请使用[代码评估器](../evaluation-methods/code-evaluators.md)。
 
 **Python SDK**
 
@@ -617,7 +617,7 @@ console.log(await result.format());
 **填写**你的外部评估服务 URL，实验被触发时该服务会收到 webhook。
 **指定**默认配置，该配置会发送到你的 webhook。用户在触发实验时可以修改它。
 
-远程实验触发请求可以选择携带与[提示词 webhook](https://langfuse.com/docs/prompt-management/features/webhooks-slack-integrations)相同的、经 HMAC 签名的 `x-langfuse-signature` 请求头。在设置表单中启用请求签名，并在 **Advanced Options** 中配置额外的自定义请求头。已有的、不带签名或自定义请求头的触发器仍可继续工作。你的端点应快速返回 2xx 响应，并异步运行实验。
+远程实验触发请求可以选择携带与[提示词 webhook](../../prompt-management/features/webhooks-slack-integrations.md)相同的、经 HMAC 签名的 `x-langfuse-signature` 请求头。在设置表单中启用请求签名，并在 **Advanced Options** 中配置额外的自定义请求头。已有的、不带签名或自定义请求头的触发器仍可继续工作。你的端点应快速返回 2xx 响应，并异步运行实验。
 
 ![带请求签名和自定义请求头的远程实验触发设置表单](https://langfuse.com/images/docs/trigger-remote-experiment-2.png)
 

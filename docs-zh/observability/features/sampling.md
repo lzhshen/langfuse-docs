@@ -44,7 +44,7 @@ def process_data():
     pass
 ```
 
-如果某条追踪未被采样，它的任何[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)以及相关评分都不会发送到 Langfuse，这能大幅减少高流量应用的数据量。
+如果某条追踪未被采样，它的任何[观测](../data-model.md#观测追踪与会话)以及相关评分都不会发送到 Langfuse，这能大幅减少高流量应用的数据量。
 
 **JS/TS SDK**
 

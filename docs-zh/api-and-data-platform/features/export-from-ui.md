@@ -23,6 +23,6 @@ _[视频：将观测导出为 CSV](https://static.langfuse.com/docs-videos/expor
 
 你也可以通过以下方式导出数据：
 
-- [Blob 存储](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage) - 按计划自动导出到云存储
-- [SDK/API](https://langfuse.com/docs/api-and-data-platform/features/public-api) - 使用 Langfuse SDK 或 API 以编程方式访问
-- [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api) - 查询聚合指标（成本、token 用量、评分），用于外部 BI 工具
+- [Blob 存储](export-to-blob-storage.md) - 按计划自动导出到云存储
+- [SDK/API](public-api.md) - 使用 Langfuse SDK 或 API 以编程方式访问
+- [Metrics API](../../metrics/features/metrics-api.md) - 查询聚合指标（成本、token 用量、评分），用于外部 BI 工具

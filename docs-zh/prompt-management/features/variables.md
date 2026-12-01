@@ -217,7 +217,7 @@ const compiledMessages = await langchainChatPrompt.formatMessages({
 
 不是你要的功能？可以参考这些相似功能：
 
-- [提示词引用](https://langfuse.com/docs/prompt-management/features/composability)，用于复用子提示词
+- [提示词引用](composability.md)，用于复用子提示词
 - [消息占位符](https://langfuse.com/docs/prompt-management/features/message-placeholders)，用于插入完整消息组成的数组，而不是字符串
 
 或相关的 FAQ 页面：

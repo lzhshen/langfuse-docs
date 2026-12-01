@@ -31,7 +31,7 @@ def my_function():
     )
 ```
 
-直接创建[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)时：
+直接创建[观测](../data-model.md#观测追踪与会话)时：
 
 ```python
 from langfuse import get_client
@@ -155,7 +155,7 @@ span.update({ output: "Paris" }).end();
 
 ## 级别的存储与映射
 
-`level` 以 `DEBUG`、`DEFAULT`、`WARNING`、`ERROR` 四个字符串之一存储并返回。它没有数值编码：Observations API、导出和筛选都使用这些确切的字符串，而 `level` 是 [Observations API](https://langfuse.com/docs/api-and-data-platform/features/public-api#observations-filters) 的固定筛选参数之一。未带级别摄取进来的观测会以 `DEFAULT` 存储。
+`level` 以 `DEBUG`、`DEFAULT`、`WARNING`、`ERROR` 四个字符串之一存储并返回。它没有数值编码：Observations API、导出和筛选都使用这些确切的字符串，而 `level` 是 [Observations API](../../api-and-data-platform/features/public-api.md#查询参数与过滤器) 的固定筛选参数之一。未带级别摄取进来的观测会以 `DEFAULT` 存储。
 
 通过 [OpenTelemetry 端点](https://langfuse.com/integrations/native/opentelemetry)发送 span 时，Langfuse 按以下顺序推导级别：
 

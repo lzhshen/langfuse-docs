@@ -8,7 +8,7 @@ sidebarTitle: Web Callouts
 
 借助 Web Callouts，项目成员可以在 Langfuse UI 中从追踪、观测或会话触发一个事先配置好的后端 HTTP 请求。用它把调试工作流接到内部工具、支持系统、故障处理流程或自定义的调查服务上。
 
-与[提示词 Webhook](https://langfuse.com/docs/prompt-management/features/webhooks-slack-integrations)不同，Web Callouts 需要从 UI 手动触发。用户点击该操作时，Langfuse 会从后端同步发出请求。
+与[提示词 Webhook](../../prompt-management/features/webhooks-slack-integrations.md)不同，Web Callouts 需要从 UI 手动触发。用户点击该操作时，Langfuse 会从后端同步发出请求。
 
 Web Callouts 只发送标识符：追踪 ID、观测 ID、会话 ID 以及项目 ID。
 如果你的工作流需要更多数据，请在你自己的后端从 Langfuse API 获取。

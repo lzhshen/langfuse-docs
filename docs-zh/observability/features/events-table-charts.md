@@ -10,7 +10,7 @@ sidebarTitle: 把任意表格变成图表
 
 你当前所在的视图会存进 URL，同时存进去的还有图表的类型、指标、聚合方式与拆分维度。图表可逆、可分享：把链接发给别人，他们打开后看到的就是同一张图表，筛选条件也一样。只有你改动过默认值的设置才会出现在 URL 里，所以一张默认图表的链接依然很短。
 
-不想看完整图表，只想找尖峰？[Pulse](https://langfuse.com/docs/observability/features/pulse) 是一条紧凑的离群值条带，位于表格上方且不取代表格，你可以点击或拖动某个尖峰，把表格收窄到那个时间窗口。
+不想看完整图表，只想找尖峰？[Pulse](pulse.md) 是一条紧凑的离群值条带，位于表格上方且不取代表格，你可以点击或拖动某个尖峰，把表格收窄到那个时间窗口。
 
 图表视图基于 [Langfuse v4](https://langfuse.com/docs/v4) 数据模型运行。在 Langfuse
 Cloud 上，打开 **Langfuse v4 preview** 才能使用。在自托管
@@ -71,12 +71,12 @@ Ranked 与 Pie 属于分类图，展示拆分维度中排名靠前的取值。
 
 ## 添加到仪表盘
 
-你在表格里搭好的图表不必留在表格里。**Add to dashboard** 会把当前图表连同类型、指标、聚合方式、拆分维度以及它应用的筛选条件保存为某个[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)上的 widget。选好目标仪表盘，Langfuse 就会创建这个 widget 并带你进入该仪表盘去摆放它。保存下来的 widget 就是一个普通的仪表盘 widget，与手工搭建的没有区别，展示的数字也与图表一致。
+你在表格里搭好的图表不必留在表格里。**Add to dashboard** 会把当前图表连同类型、指标、聚合方式、拆分维度以及它应用的筛选条件保存为某个[自定义仪表盘](../../metrics/features/custom-dashboards.md)上的 widget。选好目标仪表盘，Langfuse 就会创建这个 widget 并带你进入该仪表盘去摆放它。保存下来的 widget 就是一个普通的仪表盘 widget，与手工搭建的没有区别，展示的数字也与图表一致。
 
 图表的时间范围不会随 widget 保存，改由所在仪表盘提供范围。把图表添加到仪表盘需要拥有项目中编辑仪表盘的权限。
 
 ## 与筛选搜索栏的关系
 
-[筛选搜索栏](https://langfuse.com/docs/observability/features/filter-search-bar)与图表是同一条查询的两种视图。搜索栏用来收窄行，图表则是查看剩余数据的一种方式。通过输入把数据筛到你想要的切片，切到 **Chart** 看它的趋势，如果这个视图值得保留，再用 **Add to dashboard** 保存。
+[筛选搜索栏](filter-search-bar.md)与图表是同一条查询的两种视图。搜索栏用来收窄行，图表则是查看剩余数据的一种方式。通过输入把数据筛到你想要的切片，切到 **Chart** 看它的趋势，如果这个视图值得保留，再用 **Add to dashboard** 保存。
 
 ## GitHub Discussions

@@ -175,7 +175,7 @@ Langfuse SDK 中处理媒体。
 
 ### 在 LLM-as-a-Judge 中使用媒体
 
-[LLM-as-a-Judge 评估器](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge#multi-modal-evaluation)可以对观测中存储的媒体打分。把提示词变量映射到包含 Langfuse 媒体的观测输入、输出或元数据字段。Langfuse 会解析媒体引用，并把附件连同提示词文本一起发送给所选的 LLM-as-a-Judge 模型。
+[LLM-as-a-Judge 评估器](../../evaluation/evaluation-methods/llm-as-a-judge.md#多模态评估)可以对观测中存储的媒体打分。把提示词变量映射到包含 Langfuse 媒体的观测输入、输出或元数据字段。Langfuse 会解析媒体引用，并把附件连同提示词文本一起发送给所选的 LLM-as-a-Judge 模型。
 
 LLM-as-a-Judge 模型与提供商必须支持该媒体类型。自托管部署可以[配置评估器媒体发送给模型提供商的方式](https://langfuse.com/self-hosting/configuration#llm-as-a-judge-media)。
 
@@ -325,7 +325,7 @@ Langfuse 追踪中的 base64 data URI 和被包装的 `LangfuseMedia` 对象会�
 
 基于这个 token，Langfuse UI 可以自动识别 `mediaId` 并内联渲染媒体文件。`LangfuseMedia` 类提供了从引用字符串中提取 `mediaId` 的工具函数。
 
-对于多模态数据集，使用[通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk#multimodal-experiments)获取已解析为 `LangfuseMediaReference` 对象的数据集条目，并把媒体传入你的模型提供商。
+对于多模态数据集，使用[通过 SDK 运行实验](../../evaluation/experiments/experiments-via-sdk.md#多模态实验)获取已解析为 `LangfuseMediaReference` 对象的数据集条目，并把媒体传入你的模型提供商。
 
 ### 3. 解析媒体引用
 

@@ -21,14 +21,14 @@ sidebarTitle: 评分分析
 
 ## 为什么要用评分分析？
 
-评分分析补充了 Langfuse 的[实验 SDK](https://langfuse.com/docs/evaluation/overview) 与[自助式仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)，提供即时、零配置的评分分析能力：
+评分分析补充了 Langfuse 的[实验 SDK](../overview.md) 与[自助式仪表盘](../../metrics/features/custom-dashboards.md)，提供即时、零配置的评分分析能力：
 
 - **轻量配置**：无需任何配置，评分完成数据摄取后即可开始分析
 - **快速验证**：对比不同来源的评分（例如以 GPT-4 与 Gemini 作为评判），衡量一致程度并确认可靠性
 - **开箱即得的洞察**：可视化分布、跟踪趋势、发现相关性，无需自定义仪表盘配置
 - **统计严谨性**：提供 Pearson 相关系数、Cohen's Kappa、F1 分数等指标，并附带解读指引
 
-若需要自定义指标或复杂对比等高级分析，请使用[实验 SDK](https://langfuse.com/docs/evaluation/overview) 做更深入的调查。
+若需要自定义指标或复杂对比等高级分析，请使用[实验 SDK](../overview.md) 做更深入的调查。
 
 ## 快速开始
 
@@ -36,12 +36,12 @@ sidebarTitle: 评分分析
 
 ### 前置条件
 
-确保你的 Langfuse 项目中已有来自任意评估方法的[评分数据](https://langfuse.com/docs/evaluation/overview)：
+确保你的 Langfuse 项目中已有来自任意评估方法的[评分数据](../overview.md)：
 
 - [人工标注](https://langfuse.com/docs/evaluation/evaluation-methods/annotation)
-- [LLM-as-a-Judge 评估](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)
-- [代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)
-- 通过 [SDK](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk) 或 [API](https://langfuse.com/docs/api) 摄取的评分
+- [LLM-as-a-Judge 评估](../evaluation-methods/llm-as-a-judge.md)
+- [代码评估器](../evaluation-methods/code-evaluators.md)
+- 通过 [SDK](../evaluation-methods/scores-via-sdk.md) 或 [API](https://langfuse.com/docs/api) 摄取的评分
 
 ### 进入评分分析
 
@@ -85,7 +85,7 @@ sidebarTitle: 评分分析
 
 评分分析会根据评分数据类型自动调整可视化与指标。
 
-[文本评分](https://langfuse.com/docs/evaluation/scores/overview#score-types) 在评分分析中不受支持，因为自由文本无法有意义地聚合或对比。
+[文本评分](overview.md#评分类型) 在评分分析中不受支持，因为自由文本无法有意义地聚合或对比。
 
 **数值评分**（如 1-10 打分这样的连续值）
 
@@ -191,7 +191,7 @@ sidebarTitle: 评分分析
 4. 查看 Cohen's Kappa：0.85 显示「几乎完全」一致
 5. **结果**：AI 评估与人工判断吻合良好
 
-如果一致程度低，就对照带标签的示例[校准评判提示词](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)，然后再次对比评分。审核者可以通过[标注队列](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)补充人工评分。
+如果一致程度低，就对照带标签的示例[校准评判提示词](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)，然后再次对比评分。审核者可以通过[标注队列](../evaluation-methods/annotation-queues.md)补充人工评分。
 
 ### 识别负相关
 
@@ -261,7 +261,7 @@ sidebarTitle: 评分分析
 ## 相关资源
 
 - 在依赖 LLM-as-a-judge 的评分之前，用带标签的示例[校准你的 LLM-as-a-judge](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)。
-- 构建[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)，把评分趋势与其他指标一起可视化。
-- 若要以编程方式查询聚合的评分数据用于外部监控，请使用 [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api)。
+- 构建[自定义仪表盘](../../metrics/features/custom-dashboards.md)，把评分趋势与其他指标一起可视化。
+- 若要以编程方式查询聚合的评分数据用于外部监控，请使用 [Metrics API](../../metrics/features/metrics-api.md)。
 
 ## GitHub 讨论

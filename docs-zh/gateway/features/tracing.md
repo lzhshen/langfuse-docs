@@ -8,7 +8,7 @@ description: Langfuse AI Gateway 为每次模型调用记录的内容、FULL 与
 
 **Beta。** Langfuse AI Gateway 处于公开 beta 阶段，仍可能发生变化。
 
-网关会把它路由的每次模型调用记录为一条 Langfuse [generation](https://langfuse.com/docs/observability/data-model)。网关追踪就是普通的 Langfuse 追踪，因此你可以像对待 SDK 产生的追踪一样对它们做筛选、评估和图表分析。
+网关会把它路由的每次模型调用记录为一条 Langfuse [generation](../../observability/data-model.md)。网关追踪就是普通的 Langfuse 追踪，因此你可以像对待 SDK 产生的追踪一样对它们做筛选、评估和图表分析。
 
 ![网关记录的 Codex 对话在 Langfuse 会话视图中的样子，包含消息、工具调用、成本和 token 用量](https://langfuse.com/images/docs/ai-gateway/tracing-session.png)
 
@@ -25,16 +25,16 @@ description: Langfuse AI Gateway 为每次模型调用记录的内容、FULL 与
 <Details>
 <Summary>`FULL` 与 `USAGE` 模式下记录的完整字段列表</Summary>
 
-- 模型（供应商返回带日期的响应模型时以该模型为准），匹配到[模型价格](https://langfuse.com/docs/observability/features/token-and-cost-tracking)，以及 `temperature` 等标量模型参数（`FULL` 还会记录 `response_format` 这类结构化选项）
+- 模型（供应商返回带日期的响应模型时以该模型为准），匹配到[模型价格](../../observability/features/token-and-cost-tracking.md)，以及 `temperature` 等标量模型参数（`FULL` 还会记录 `response_format` 这类结构化选项）
 - token 用量，包括缓存 token 和推理 token，以及成本、延迟和首 token 时间
 - 失败的调用记为 `ERROR` 级别并带上供应商的状态码和消息，客户端主动取消记为 `WARNING`
 - 会话，按各编码 agent 自己的会话 ID 自动分组
-- [追踪用户](https://langfuse.com/docs/gateway/features/api-keys#trace-user)，取决于密钥类型
-- 网关密钥、它的[密钥元数据](https://langfuse.com/docs/gateway/features/api-keys#key-metadata)，以及元数据中的供应商连接，分别放在 `langfuse.gateway.api_key.*` 和 `langfuse.gateway.connection.*` 下
+- [追踪用户](api-keys.md#用户-id)，取决于密钥类型
+- 网关密钥、它的[密钥元数据](api-keys.md#密钥元数据)，以及元数据中的供应商连接，分别放在 `langfuse.gateway.api_key.*` 和 `langfuse.gateway.connection.*` 下
 
 </Details>
 
-使用 `FULL` 摄取模式的好处是，你可以观察并改进 agent 响应的质量。例如，你可以对生产流量运行 [LLM-as-a-Judge 评估](https://langfuse.com/docs/evaluation/get-started/online)，在[标注队列](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)中审阅调用，或者把真实的提示词变成[数据集](https://langfuse.com/docs/evaluation/experiments/datasets)来改进你的方案。
+使用 `FULL` 摄取模式的好处是，你可以观察并改进 agent 响应的质量。例如，你可以对生产流量运行 [LLM-as-a-Judge 评估](../../evaluation/get-started/online.md)，在[标注队列](../../evaluation/evaluation-methods/annotation-queues.md)中审阅调用，或者把真实的提示词变成[数据集](../../evaluation/experiments/datasets.md)来改进你的方案。
 
 用可选的[请求头](#请求头)添加标签、元数据、环境、会话或追踪名称。关于编码
 agent 的调用如何分组为追踪和会话，参见相应的[编码 agent
@@ -46,14 +46,14 @@ agent 的调用如何分组为追踪和会话，参见相应的[编码 agent
 
 ### 请求头
 
-| 请求头                 | 格式                        | 作用                                                                                                                                                                                                                                                     |
-| ---------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `langfuse-user-id`     | string                      | 追踪的[用户](https://langfuse.com/docs/observability/features/users)。仅在使用服务账户密钥时生效：用户密钥始终记录密钥所有者。参见[追踪用户](https://langfuse.com/docs/gateway/features/api-keys#trace-user)。                                           |
-| `langfuse-session-id`  | string                      | 覆盖 agent 自己的[会话](https://langfuse.com/docs/observability/features/sessions)。                                                                                                                                                                     |
-| `langfuse-environment` | string                      | 追踪的[环境](https://langfuse.com/docs/observability/features/environments)。值不合法时回退为 `default`。                                                                                                                                                |
-| `langfuse-tags`        | comma-separated             | [标签](https://langfuse.com/docs/observability/features/tags)，会去除首尾空白并去重。                                                                                                                                                                    |
-| `langfuse-metadata`    | comma-separated `key:value` | 顶层[元数据](https://langfuse.com/docs/observability/features/metadata)。在第一个冒号处切分，值保持字符串类型。字面逗号要百分号编码（`%2C`）。客户端无法修改的元数据请用[密钥元数据](https://langfuse.com/docs/gateway/features/api-keys#key-metadata)。 |
-| `langfuse-trace-name`  | string                      | 覆盖默认的追踪名称（即 agent 名称）。                                                                                                                                                                                                                    |
+| 请求头                 | 格式                        | 作用                                                                                                                                                                                          |
+| ---------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `langfuse-user-id`     | string                      | 追踪的[用户](../../observability/features/users.md)。仅在使用服务账户密钥时生效：用户密钥始终记录密钥所有者。参见[追踪用户](api-keys.md#用户-id)。                                            |
+| `langfuse-session-id`  | string                      | 覆盖 agent 自己的[会话](../../observability/features/sessions.md)。                                                                                                                           |
+| `langfuse-environment` | string                      | 追踪的[环境](../../observability/features/environments.md)。值不合法时回退为 `default`。                                                                                                      |
+| `langfuse-tags`        | comma-separated             | [标签](../../observability/features/tags.md)，会去除首尾空白并去重。                                                                                                                          |
+| `langfuse-metadata`    | comma-separated `key:value` | 顶层[元数据](../../observability/features/metadata.md)。在第一个冒号处切分，值保持字符串类型。字面逗号要百分号编码（`%2C`）。客户端无法修改的元数据请用[密钥元数据](api-keys.md#密钥元数据)。 |
+| `langfuse-trace-name`  | string                      | 覆盖默认的追踪名称（即 agent 名称）。                                                                                                                                                         |
 
 示例：
 
@@ -68,7 +68,7 @@ langfuse-metadata: repo:langfuse-docs,branch:main
 
 - **不要在配置文件中写死 `langfuse-session-id` 或 `langfuse-trace-name`。** 静态会话 ID 会把你的所有会话合并成一个，静态追踪名称会重命名每一条追踪。要从环境变量按每次运行设置它们，并且只在你确实想要这种效果时才设置，例如脚本化运行或 CI 运行。
 - 显式请求头优先于网关从 agent 推断出的值。空值会被忽略。
-- `langfuse-environment` 必须符合[环境格式](https://langfuse.com/docs/observability/features/environments)：小写字母、数字、`-` 和 `_`，最长 40 个字符，且不能以 `langfuse` 开头。其他任何值都会记录为 `default`，请求仍然成功。
+- `langfuse-environment` 必须符合[环境格式](../../observability/features/environments.md)：小写字母、数字、`-` 和 `_`，最长 40 个字符，且不能以 `langfuse` 开头。其他任何值都会记录为 `default`，请求仍然成功。
 - 请求头的值会做百分号解码。字面 `%` 要编码为 `%25`，标签或元数据值里的逗号要编码为 `%2C`。
 - 不合法的值会被丢弃，请求不会因此失败。
 
@@ -77,7 +77,7 @@ langfuse-metadata: repo:langfuse-docs,branch:main
 
 ### 追踪上下文与 baggage
 
-如果你的客户端已经在追踪自己的工作，例如使用 [Langfuse SDK](https://langfuse.com/docs/observability/sdk/overview) 或 OpenTelemetry，网关可以把它的 generation 记录进你的追踪里，而不是新起一条：
+如果你的客户端已经在追踪自己的工作，例如使用 [Langfuse SDK](../../observability/sdk/overview.md) 或 OpenTelemetry，网关可以把它的 generation 记录进你的追踪里，而不是新起一条：
 
 - **`traceparent`**（W3C Trace Context）：网关使用它的 trace ID，并把 generation 嵌套在发起调用的 span 之下。`tracestate` 会保留。Claude Code 的[轮次分组](https://langfuse.com/integrations/developer-tools/claude-code-gateway#turn-grouping)也是通过它实现的。
 - **`baggage`**（W3C Baggage）：网关读取这些条目，键与 Langfuse 各 SDK 传播的一致：

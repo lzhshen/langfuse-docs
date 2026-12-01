@@ -8,7 +8,7 @@ sidebarTitle: 用户追踪
 
 用户（Users）视图提供所有用户的概览，也能深入查看单个用户。把 Langfuse 中的数据映射到具体用户很简单，只需在各个观测上传播 `userId` 属性。它可以是用户名、邮箱，或任何其他唯一标识符。`userId` 是可选的，但使用它能让你从 Langfuse 中得到更多，例如按 `userId` 聚合 LLM 使用成本等指标。更多信息见集成文档。
 
-_想改为采集用户反馈信号？见[用户反馈](https://langfuse.com/docs/observability/features/user-feedback)。_
+_想改为采集用户反馈信号？见[用户反馈](user-feedback.md)。_
 
 ## 产品用法
 
@@ -181,7 +181,7 @@ await startActiveObservation("langchain-call", async () => {
 
 ## 相关资源
 
-- 构建[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)，可视化成本、token 用量和追踪数量等用户级指标。
-- 要以编程方式查询成本、token 用量和追踪数量这类按用户聚合的指标，请使用 [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api)。
+- 构建[自定义仪表盘](../../metrics/features/custom-dashboards.md)，可视化成本、token 用量和追踪数量等用户级指标。
+- 要以编程方式查询成本、token 用量和追踪数量这类按用户聚合的指标，请使用 [Metrics API](../../metrics/features/metrics-api.md)。
 
 ## GitHub Discussions

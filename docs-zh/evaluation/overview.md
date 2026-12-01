@@ -30,29 +30,29 @@ AI 工程循环：
 
 你可以评估以下两者：
 
-- [实时进入的追踪](https://langfuse.com/docs/evaluation/get-started/online)，衡量生产数据的质量并跟踪随时间变化的趋势。
-- [在预定义数据集上运行你现有的应用](https://langfuse.com/docs/evaluation/get-started/offline)，确认你的改动已准备好上生产。
+- [实时进入的追踪](get-started/online.md)，衡量生产数据的质量并跟踪随时间变化的趋势。
+- [在预定义数据集上运行你现有的应用](get-started/offline.md)，确认你的改动已准备好上生产。
 
-想了解更多评估器、评分、数据集和实验如何配合的内容，请阅读[核心概念](https://langfuse.com/docs/evaluation/core-concepts)。
+想了解更多评估器、评分、数据集和实验如何配合的内容，请阅读[核心概念](core-concepts.md)。
 
-要在回归发布前捕捉它们，请在 CI 中运行实验：把 [`langfuse/experiment-action`](https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd) GitHub Action 加入 `pull_request` 工作流，并在评分违反阈值时从实验脚本中抛出 `RegressionError`；该 action 随后会让任务失败。它适用于 Langfuse Cloud 和自托管的 Langfuse。
+要在回归发布前捕捉它们，请在 CI 中运行实验：把 [`langfuse/experiment-action`](experiments/experiments-ci-cd.md) GitHub Action 加入 `pull_request` 工作流，并在评分违反阈值时从实验脚本中抛出 `RegressionError`；该 action 随后会让任务失败。它适用于 Langfuse Cloud 和自托管的 Langfuse。
 
 如果你在找其他特定工作流，用下表找到合适的功能页面：
 
-| 如果你想……                        | 使用这个 Langfuse 功能                                                                                                                                                                                                                                                                            |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 手动审核并给追踪打分              | [标注队列](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)、[通过 UI 添加评分](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-ui)                                                                                                                  |
-| 把实验答案交给 QA 团队            | [审核实验答案](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues#review-experiment-answers)、[分享对比结果](https://langfuse.com/docs/evaluation/experiments/compare-experiments#share-results)                                                                           |
-| 收集最终用户的反馈                | [用户反馈](https://langfuse.com/docs/observability/features/user-feedback)                                                                                                                                                                                                                        |
-| 在追踪上留下开放式备注            | [文本评分](https://langfuse.com/docs/evaluation/scores/overview#score-types)、[标注队列](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)                                                                                                                               |
-| 构建一套可复用的测试用例          | [数据集](https://langfuse.com/docs/evaluation/experiments/datasets)                                                                                                                                                                                                                               |
-| 并排对比提示词、模型或代码改动    | [通过 UI 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)、[通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)、[通过 OpenTelemetry 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-opentelemetry) |
-| 在出现回归时阻止部署              | [CI/CD 实验](https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd)                                                                                                                                                                                                                  |
-| 在应用或 CI 流程中复用检查        | [评估现有应用](https://langfuse.com/resources/engineering/evaluate-existing-application)                                                                                                                                                                                                          |
-| 运行确定性检查                    | [代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)                                                                                                                                                                                                             |
-| 自动为线上生产追踪打分            | [LLM-as-a-Judge](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)、[决策模型评估器](https://langfuse.com/docs/evaluation/evaluation-methods/decision-models)、[通过 API/SDK 添加评分](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk)              |
-| 检查 LLM 评判器是否与人工标签一致 | [校准你的 LLM-as-a-judge](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)、[评分分析](https://langfuse.com/docs/evaluation/scores/score-analytics#human-vs-ai-annotation-agreement)                                                                                                 |
-| 查看评分随时间的变化趋势          | [评分分析](https://langfuse.com/docs/evaluation/scores/score-analytics)、[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)                                                                                                                                             |
+| 如果你想……                        | 使用这个 Langfuse 功能                                                                                                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 手动审核并给追踪打分              | [标注队列](evaluation-methods/annotation-queues.md)、[通过 UI 添加评分](evaluation-methods/scores-via-ui.md)                                                                                |
+| 把实验答案交给 QA 团队            | [审核实验答案](evaluation-methods/annotation-queues.md#review-experiment-answers)、[分享对比结果](experiments/compare-experiments.md#与评审者共享结果)                                      |
+| 收集最终用户的反馈                | [用户反馈](../observability/features/user-feedback.md)                                                                                                                                      |
+| 在追踪上留下开放式备注            | [文本评分](scores/overview.md#评分类型)、[标注队列](evaluation-methods/annotation-queues.md)                                                                                                |
+| 构建一套可复用的测试用例          | [数据集](experiments/datasets.md)                                                                                                                                                           |
+| 并排对比提示词、模型或代码改动    | [通过 UI 运行实验](experiments/experiments-via-ui.md)、[通过 SDK 运行实验](experiments/experiments-via-sdk.md)、[通过 OpenTelemetry 运行实验](experiments/experiments-via-opentelemetry.md) |
+| 在出现回归时阻止部署              | [CI/CD 实验](experiments/experiments-ci-cd.md)                                                                                                                                              |
+| 在应用或 CI 流程中复用检查        | [评估现有应用](https://langfuse.com/resources/engineering/evaluate-existing-application)                                                                                                    |
+| 运行确定性检查                    | [代码评估器](evaluation-methods/code-evaluators.md)                                                                                                                                         |
+| 自动为线上生产追踪打分            | [LLM-as-a-Judge](evaluation-methods/llm-as-a-judge.md)、[决策模型评估器](evaluation-methods/decision-models.md)、[通过 API/SDK 添加评分](evaluation-methods/scores-via-sdk.md)              |
+| 检查 LLM 评判器是否与人工标签一致 | [校准你的 LLM-as-a-judge](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)、[评分分析](scores/score-analytics.md#人工标注与-ai-标注的一致性)                                   |
+| 查看评分随时间的变化趋势          | [评分分析](scores/score-analytics.md)、[自定义仪表盘](../metrics/features/custom-dashboards.md)                                                                                             |
 
 已经知道自己要找什么？在侧边栏浏览*评估方法*和*实验*。
 

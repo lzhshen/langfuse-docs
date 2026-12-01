@@ -38,7 +38,7 @@ GET /api/public/v2/metrics
 | Enterprise  | 可用         |
 | Self Hosted | Langfuse v4+ |
 
-**数据可用性：** 来自旧版 SDK（`langfuse-python` < `4.7.0`、`langfuse-js` < `5.4.0`）或直接使用 OpenTelemetry exporter 且未发送 `x-langfuse-ingestion-version: 4` 的数据，在 v2 端点上可能最多延迟 15 分钟。升级到 [Python SDK v4.7.0+](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v3-to-v4) 或 [JS/TS SDK v5.4.0+](https://langfuse.com/docs/observability/sdk/upgrade-path/js-v4-to-v5)，或[在你的 OTEL span exporter 上设置该请求头](https://langfuse.com/integrations/native/opentelemetry#real-time-ingestion)，即可实时看到新数据。详情见[版本与兼容性](https://langfuse.com/docs/compatibility#faq-delay)。
+**数据可用性：** 来自旧版 SDK（`langfuse-python` < `4.7.0`、`langfuse-js` < `5.4.0`）或直接使用 OpenTelemetry exporter 且未发送 `x-langfuse-ingestion-version: 4` 的数据，在 v2 端点上可能最多延迟 15 分钟。升级到 [Python SDK v4.7.0+](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v3-to-v4) 或 [JS/TS SDK v5.4.0+](https://langfuse.com/docs/observability/sdk/upgrade-path/js-v4-to-v5)，或[在你的 OTEL span exporter 上设置该请求头](https://langfuse.com/integrations/native/opentelemetry#real-time-ingestion)，即可实时看到新数据。详情见[版本与兼容性](../../compatibility.md#faq-delay)。
 
 在自托管的 Langfuse v3 上，请改用 [Metrics API v1](https://langfuse.com/faq/all/deprecated-api-migration#metrics-v1)，参见[自托管兼容性矩阵](https://langfuse.com/self-hosting/upgrade/versioning#sdk-server)。
 
@@ -77,7 +77,7 @@ v2 Metrics API 的数据架构经过优化，构建在宽表 observations 之上
 
 ### 语义根过滤与分组
 
-仅 v2 提供的布尔维度 `isRootObservation` 用于标识应用入口。`true` 同时包含没有父级的外层根，以及 OpenTelemetry 埋点或基础设施父级被 SDK 从导出中过滤掉的应用根。用它统计、过滤或分组应用入口，就不会漏掉后一种情况。物理根与逻辑根的区别以及追踪计数的边界情况，见[逻辑根观测](https://langfuse.com/docs/api-and-data-platform/features/public-api#logical-root-observations)。
+仅 v2 提供的布尔维度 `isRootObservation` 用于标识应用入口。`true` 同时包含没有父级的外层根，以及 OpenTelemetry 埋点或基础设施父级被 SDK 从导出中过滤掉的应用根。用它统计、过滤或分组应用入口，就不会漏掉后一种情况。物理根与逻辑根的区别以及追踪计数的边界情况，见[逻辑根观测](../../api-and-data-platform/features/public-api.md#逻辑根观测)。
 
 例如，把下面的条件加入查询的 `filters` 数组，即可统计语义根：
 

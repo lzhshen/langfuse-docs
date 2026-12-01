@@ -6,9 +6,9 @@ description: 在命令行中与完整的 Langfuse API 交互。为 AI agent 与�
 
 # Langfuse CLI
 
-Langfuse CLI 封装了完整的 [Langfuse API](https://langfuse.com/docs/api-and-data-platform/features/public-api)，让你可以直接在终端与 Langfuse 交互。它面向偏好命令行的 AI 编码 agent 与高级用户。
+Langfuse CLI 封装了完整的 [Langfuse API](public-api.md)，让你可以直接在终端与 Langfuse 交互。它面向偏好命令行的 AI 编码 agent 与高级用户。
 
-对于无法运行命令或安装包的工具，请改用 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server)。两者都能访问提示词管理之外的 Langfuse 功能。
+对于无法运行命令或安装包的工具，请改用 [Langfuse MCP server](mcp-server.md)。两者都能访问提示词管理之外的 Langfuse 功能。
 
 ![Langfuse CLI](https://langfuse.com/images/changelog/2026-02-17-langfuse-cli.jpg)
 
@@ -74,7 +74,7 @@ CLI 会自动读取这些变量，没有单独的 `login` 步骤。密钥的作�
 
 ## 它能做什么
 
-[Langfuse API](https://langfuse.com/docs/api-and-data-platform/features/public-api) 能做的事，CLI 都能做。
+[Langfuse API](public-api.md) 能做的事，CLI 都能做。
 
 它由完整的 OpenAPI 规范生成，因此每个端点（观测、提示词、数据集、评分、实验、指标等）都以 CLI 命令的形式提供。通过 `observations list` 读取追踪与会话，并用 `--trace-id` 或 `--session-id` 过滤。详见完整的 [API Reference](https://api.reference.langfuse.com)。
 
@@ -88,4 +88,4 @@ CLI 会自动读取这些变量，没有单独的 `login` 步骤。密钥的作�
 
 ## 与 Agent Skills 配合
 
-CLI 设计为与 [Agent Skills](https://langfuse.com/docs/api-and-data-platform/features/agent-skill) 配合使用。该 skill 教会 agent 如何发现端点、遵循常见工作流并访问文档，全部通过 CLI 完成。关于 skill、CLI 与 MCP server 如何协同的完整说明，见 [Langfuse for Agents](https://langfuse.com/agents)，或阅读[博客文章](https://langfuse.com/blog/2026-02-13-will-you-be-my-cli)。
+CLI 设计为与 [Agent Skills](agent-skill.md) 配合使用。该 skill 教会 agent 如何发现端点、遵循常见工作流并访问文档，全部通过 CLI 完成。关于 skill、CLI 与 MCP server 如何协同的完整说明，见 [Langfuse for Agents](https://langfuse.com/agents)，或阅读[博客文章](https://langfuse.com/blog/2026-02-13-will-you-be-my-cli)。

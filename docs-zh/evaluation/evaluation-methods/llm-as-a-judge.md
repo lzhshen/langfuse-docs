@@ -10,13 +10,13 @@ LLM-as-a-Judge 是一种评估方法：用一个 LLM 评估另一个 LLM 应用�
 
 这种做法已成为评估 LLM 应用最流行的方式之一，因为它把人类判断的细腻与自动评估的可扩展性结合在一起。
 
-若要用评估器和规则为线上生产追踪评分，请从[评估生产流量](https://langfuse.com/docs/evaluation/get-started/online)开始。
+若要用评估器和规则为线上生产追踪评分，请从[评估生产流量](../get-started/online.md)开始。
 
 _[视频：设置 LLM-as-a-judge 评估器](https://static.langfuse.com/docs-videos/2026-08-21-evaluator-llmaaj-setup.mp4)：评估器 >“New evaluator”> 模板 “Classify Input Topic”（LLM-as-a-judge）。把示例观测筛选到客服机器人，在“Map variables to data”下把 {{input}} 变量映射到 payload.message，在一个样本上运行裁判以查看其评分与推理，然后点击“Create evaluator”，并在“Evaluator saved”对话框中确认规则。_
 
 ## LLM-as-a-Judge 的工作原理
 
-核心思路很直接：把一个 LLM 与输入、应用的输出以及评分准则放在一起，然后让它评估该输出。裁判模型会产出一个 [`score`](https://langfuse.com/docs/evaluation/scores/overview)，并附上说明其判断的推理。
+核心思路很直接：把一个 LLM 与输入、应用的输出以及评分准则放在一起，然后让它评估该输出。裁判模型会产出一个 [`score`](../scores/overview.md)，并附上说明其判断的推理。
 
 一个典型的 LLM-as-a-Judge 提示词包含：
 
@@ -33,7 +33,7 @@ _[视频：设置 LLM-as-a-judge 评估器](https://static.langfuse.com/docs-vid
 - **类人：** 相比简单指标，更能捕捉细微差别（例如有用性、毒性、相关性），尤其在由评分准则引导时。
 - **可重复：** 使用固定的评分准则，你可以重跑相同的提示词，得到一致的评分。
 
-裁判就是你写的一条提示词，所以在依赖它之前，先确认它打分的方式与你的评审者一致：[用标注样本校准它](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)，或者在[评分分析](https://langfuse.com/docs/evaluation/scores/score-analytics#human-vs-ai-annotation-agreement)中，把它的评分与同一数据上的人工标注评分做对比。
+裁判就是你写的一条提示词，所以在依赖它之前，先确认它打分的方式与你的评审者一致：[用标注样本校准它](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)，或者在[评分分析](../scores/score-analytics.md#人工标注与-ai-标注的一致性)中，把它的评分与同一数据上的人工标注评分做对比。
 
 ## 如何使用 LLM-as-a-Judge？
 
@@ -97,7 +97,7 @@ LLM-as-a-Judge 评估器可以运行在**观测**（单个操作）或**实验**
 
 它们不会加载同一追踪中的同级或子观测。如果你的评估器需要某次应用或 agent 调用的整体请求与响应，请定位记录了该整体输入与输出的逻辑根观测。逻辑根是指没有物理父级的观测，或由 SDK 显式标记为应用根的观测。因此它也可以有物理父级。评估器仍然只能看到该根观测上的数据；除非你的应用把所需的摘要或上下文写入根观测，否则它不会自动包含子观测的数据。
 
-在[规则](https://langfuse.com/docs/evaluation/core-concepts#evaluators-and-rules)中使用 **Is Root Observation** 筛选器来定位逻辑根。这与筛选物理父级为空的观测不同，后者只会选中没有物理父级的观测。
+在[规则](../core-concepts.md#评估器与规则)中使用 **Is Root Observation** 筛选器来定位逻辑根。这与筛选物理父级为空的观测不同，后者只会选中没有物理父级的观测。
 
 **为什么以观测为目标**
 
@@ -131,7 +131,7 @@ LLM-as-a-Judge 评估器可以运行在**观测**（单个操作）或**实验**
 每次实验运行都会生成追踪，这些追踪由你选定的评估器自动评分。把每个数据集条目看作一个测试用例：输入 → 执行 → 输出 → 评估。
 
 1. 创建带测试输入和（可选）预期输出的数据集。你也可以在本地定义测试数据。
-2. 通过 UI 或 SDK 运行实验——这会针对每个数据集条目执行你的应用代码。更多信息见[通过 UI 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)或[通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)。
+2. 通过 UI 或 SDK 运行实验——这会针对每个数据集条目执行你的应用代码。更多信息见[通过 UI 运行实验](../experiments/experiments-via-ui.md)或[通过 SDK 运行实验](../experiments/experiments-via-sdk.md)。
 3. 选定的评估器会自动为生成的输出评分
 4. 对比不同实验运行的结果，做出数据驱动的决策
 
@@ -145,7 +145,7 @@ LLM-as-a-Judge 评估器可以运行在**观测**（单个操作）或**实验**
 
 ### 设置 LLM 连接
 
-要使用 LLM-as-a-Judge 评估器，你需要设置一个 [LLM 连接](https://langfuse.com/docs/administration/llm-connection)。
+要使用 LLM-as-a-Judge 评估器，你需要设置一个 [LLM 连接](../../administration/llm-connection.md)。
 
 ### 创建 LLM-as-a-Judge 评估器
 
@@ -155,11 +155,11 @@ LLM-as-a-Judge 评估器可以运行在**观测**（单个操作）或**实验**
 
 ### 定义评估器
 
-评估器定义了数据如何被评分：它的[裁判提示词](https://langfuse.com/academy/evaluate/writing-evaluators#writing-a-good-llm-as-a-judge)、模型、评分定义以及默认变量映射。[规则](https://langfuse.com/docs/evaluation/core-concepts#evaluators-and-rules)则挑出它要运行的传入观测。
+评估器定义了数据如何被评分：它的[裁判提示词](https://langfuse.com/academy/evaluate/writing-evaluators#writing-a-good-llm-as-a-judge)、模型、评分定义以及默认变量映射。[规则](../core-concepts.md#评估器与规则)则挑出它要运行的传入观测。
 
 1. 选择要使用的模型。使用[项目默认模型](#项目默认模型)，或者为该评估器设置专用模型。
 2. 编写或编辑评估提示词，用 `{{variables}}` 表示裁判需要的数据，例如 `{{input}}`、`{{output}}` 或 `{{ground_truth}}`。
-3. 选择[评分类型](https://langfuse.com/docs/evaluation/scores/overview#score-types)：Numeric 用于 `0` 到 `1` 的有用性这类数值，Categorical 用于标签，Boolean 用于 `true` / `false` 判断。对于分类评分，请定义允许的类别。当可能有多个类别同时适用时，你可以允许多项匹配。
+3. 选择[评分类型](../scores/overview.md#评分类型)：Numeric 用于 `0` 到 `1` 的有用性这类数值，Categorical 用于标签，Boolean 用于 `true` / `false` 判断。对于分类评分，请定义允许的类别。当可能有多个类别同时适用时，你可以允许多项匹配。
 
 ### 映射变量
 
@@ -175,18 +175,18 @@ LLM-as-a-Judge 评估器可以运行在**观测**（单个操作）或**实验**
 
 保存之后，你可以：
 
-- 用选择测试样本时的筛选条件创建一条[规则](https://langfuse.com/docs/evaluation/core-concepts#evaluators-and-rules)，或者把评估器附加到已有规则上，让它对传入的观测运行。
-- 不创建规则直接继续。你仍然可以用该评估器执行[批量评估](https://langfuse.com/docs/evaluation/core-concepts#batch-evaluation)或[提示词实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)。
+- 用选择测试样本时的筛选条件创建一条[规则](../core-concepts.md#评估器与规则)，或者把评估器附加到已有规则上，让它对传入的观测运行。
+- 不创建规则直接继续。你仍然可以用该评估器执行[批量评估](../core-concepts.md#批量评估)或[提示词实验](../experiments/experiments-via-ui.md)。
 
 </Steps>
 
 ✨ 完成！你已经创建了一个评估器，用样本观测测试过它，并且可以通过规则在线运行它。
 
 需要确定性的自定义逻辑？使用[代码
-评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)，或从[外部评估
-流水线](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk)摄取评分。需要
+评估器](code-evaluators.md)，或从[外部评估
+流水线](scores-via-sdk.md)摄取评分。需要
 类型化的判定结果（标签、准则等级或是/否）？使用[决策模型
-评估器](https://langfuse.com/docs/evaluation/evaluation-methods/decision-models)。
+评估器](decision-models.md)。
 
 **追踪级评估器的弃用：** 追踪级评估器构建于旧的以追踪为中心的数据模型之上，作为 [Langfuse v4](https://langfuse.com/docs/v4) 的一部分已弃用。在 Langfuse Cloud 上，现有的追踪级评估器会继续运行，直到 2026 年 11 月 16 日（2026-11-16）的 v4 切换；此后它们将不再产出结果。在自托管的 Langfuse v4 上，一旦以 `events_only` 模式运行，它们就不再产出结果。多 span 评估将构建在新的以观测为先的数据模型之上。要迁移现有的追踪级评估器，请遵循[升级指南](https://langfuse.com/faq/all/llm-as-a-judge-migration)。
 
@@ -202,7 +202,7 @@ LLM-as-a-Judge 评估器可以运行在**观测**（单个操作）或**实验**
 
 ## 多模态评估
 
-LLM-as-a-Judge 评估器可以评估包含图像、音频、文档和其他媒体的观测。在评估器提示词中添加 `{{input}}` 或 `{{output}}` 这样的变量，然后把它映射到包含 [Langfuse 媒体](https://langfuse.com/docs/observability/features/multi-modality)的观测字段。Langfuse 会解析媒体引用，并把附件连同周围的文本一起发送给 LLM-as-a-Judge 模型。
+LLM-as-a-Judge 评估器可以评估包含图像、音频、文档和其他媒体的观测。在评估器提示词中添加 `{{input}}` 或 `{{output}}` 这样的变量，然后把它映射到包含 [Langfuse 媒体](../../observability/features/multi-modality.md)的观测字段。Langfuse 会解析媒体引用，并把附件连同周围的文本一起发送给 LLM-as-a-Judge 模型。
 
 例如，可以用多模态评估器来：
 
@@ -214,9 +214,9 @@ LLM-as-a-Judge 评估器可以评估包含图像、音频、文档和其他媒�
 
 ## 评估器的运行位置
 
-LLM-as-a-Judge 评估器由 Langfuse 的 **worker** 执行：它从队列中取出每个匹配的观测，渲染评估提示词，通过项目的 [LLM 连接](https://langfuse.com/docs/administration/llm-connection)调用模型，并把得到的评分写回。你的应用内和浏览器内都不会运行任何东西。
+LLM-as-a-Judge 评估器由 Langfuse 的 **worker** 执行：它从队列中取出每个匹配的观测，渲染评估提示词，通过项目的 [LLM 连接](../../administration/llm-connection.md)调用模型，并把得到的评分写回。你的应用内和浏览器内都不会运行任何东西。
 
-对自托管部署来说，这意味着需要出网访问 LLM 连接中配置的 LLM 提供商或网关的是 worker 容器——不是 web 容器，也不是你埋点的应用——并且 [SSRF 允许列表变量](https://langfuse.com/docs/administration/llm-connection#blocked-ip-address)会作用于该调用。用 `LANGFUSE_LLM_AS_JUDGE_EXECUTION_WORKER_CONCURRENCY`（默认 `5`）调整 LLM-as-a-Judge 执行队列的并发；旧版评估队列使用 `LANGFUSE_EVAL_EXECUTION_WORKER_CONCURRENCY`。在 Langfuse Cloud 上，评估器运行在 Langfuse 的基础设施中。[代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)使用独立的 worker 队列和沙箱。
+对自托管部署来说，这意味着需要出网访问 LLM 连接中配置的 LLM 提供商或网关的是 worker 容器——不是 web 容器，也不是你埋点的应用——并且 [SSRF 允许列表变量](../../administration/llm-connection.md#故障排查blocked-ip-address-detected)会作用于该调用。用 `LANGFUSE_LLM_AS_JUDGE_EXECUTION_WORKER_CONCURRENCY`（默认 `5`）调整 LLM-as-a-Judge 执行队列的并发；旧版评估队列使用 `LANGFUSE_EVAL_EXECUTION_WORKER_CONCURRENCY`。在 Langfuse Cloud 上，评估器运行在 Langfuse 的基础设施中。[代码评估器](code-evaluators.md)使用独立的 worker 队列和沙箱。
 
 ## 项目默认模型
 
@@ -269,13 +269,13 @@ LLM-as-a-Judge 评估器由 Langfuse 的 **worker** 执行：它从队列中取�
 保存 LLM-as-a-Judge 评估器时，Langfuse 会使用评估器的结构化输出定义（你选择的评分类型）向所选模型发送一个简短的测试请求。如果该请求失败，保存会被阻止，并给出 `Model configuration not valid for evaluation.` 以及提供商返回的错误。典型原因：
 
 - 模型或它前面的代理不支持结构化输出（JSON schema）。提到 `response_format` 的提供商错误通常指向这一点。选择一个支持结构化输出的模型，或者直接路由到提供商，而不经过会剥离该参数的代理。
-- 模型名称在提供商处不存在，或者 [LLM 连接](https://langfuse.com/docs/administration/llm-connection)的 API 密钥或 base URL 有误。提供商的错误文本会指出具体问题。
+- 模型名称在提供商处不存在，或者 [LLM 连接](../../administration/llm-connection.md)的 API 密钥或 base URL 有误。提供商的错误文本会指出具体问题。
 
 修复连接或换一个模型，然后再次保存。修改现有评估器的模型时，也会运行同样的检查。
 
 ### 回填历史观测评分
 
-使用[批量评估](https://langfuse.com/docs/evaluation/core-concepts#batch-evaluation)对选定的历史观测运行 LLM-as-a-Judge 评估器。
+使用[批量评估](../core-concepts.md#批量评估)对选定的历史观测运行 LLM-as-a-Judge 评估器。
 
 ## 调试 LLM-as-a-Judge 执行
 
@@ -308,7 +308,7 @@ LLM-as-a-Judge 评估器由 Langfuse 的 **worker** 执行：它从队列中取�
 
 自托管者可以在 worker 上用 `LANGFUSE_LLM_AS_JUDGE_QUEUE_RETRY_MAX_ATTEMPTS` 修改重试次数，用 `LANGFUSE_LLM_AS_JUDGE_QUEUE_RETRY_MAX_AGE_SECONDS` 修改窗口。默认值与单位见[重试配置](https://langfuse.com/self-hosting/configuration#llm-as-a-judge-retries)。这些是部署级设置，不是 Langfuse Cloud 中按项目控制的选项。
 
-Langfuse 不提供托管评估器的每分钟请求数上限或按时间段执行的计划。用[规则筛选与采样](https://langfuse.com/docs/evaluation/core-concepts#evaluators-and-rules)减少被评估的量。自托管的 worker 并发控制同时执行数；它不强制每分钟速率。
+Langfuse 不提供托管评估器的每分钟请求数上限或按时间段执行的计划。用[规则筛选与采样](../core-concepts.md#评估器与规则)减少被评估的量。自托管的 worker 并发控制同时执行数；它不强制每分钟速率。
 
 ### 查找并重新运行失败的评估
 
@@ -316,7 +316,7 @@ Langfuse 不提供托管评估器的每分钟请求数上限或按时间段执�
 2. 查看出错的执行并打开其追踪，阅读提供商错误与渲染后的提示词。失败的尝试可能仍有计划的重试；在重新运行之前，先确认该评估是 **Delayed** 还是已进入终结性的 **Error**。
 3. 从执行追踪的 `target_trace_id` 元数据（以及观测级评估的 `target_observation_id`）中确定原始应用数据。先解决提供商配额或配置问题。
 4. 打开评估器，检查是否有被阻止的状态或横幅。修复提供商问题后，如果评估器曾被暂停，请**重新启用**它，以便它恢复为线上流量评分。参见 [LLM 连接故障排查](https://langfuse.com/faq/all/observation-eval-not-executing#llm-connection)。
-5. 回到 Traces 表中的原始应用追踪，选中受影响的那些行，选择 **Actions → Evaluate**。选择该评估器，对这些观测运行一次新的[批量评估](https://langfuse.com/docs/evaluation/core-concepts#batch-evaluation)。要做范围更广的历史回填，请使用[同时在过去的观测上运行](https://langfuse.com/docs/evaluation/core-concepts#backfill-evaluator-scores)。
+5. 回到 Traces 表中的原始应用追踪，选中受影响的那些行，选择 **Actions → Evaluate**。选择该评估器，对这些观测运行一次新的[批量评估](../core-concepts.md#批量评估)。要做范围更广的历史回填，请使用[同时在过去的观测上运行](../core-concepts.md#对历史观测运行评估器)。
 
 请重新运行原始应用数据，而不是裁判的执行追踪。批量评估会创建新的评估，也可以为已有评分的观测再次评分；请谨慎选择受影响的数据。
 
@@ -328,11 +328,11 @@ LLM-as-a-Judge 是一种评估方法，用一个大型语言模型（「裁判�
 
 ### LLM-as-a-Judge 与人工评估相比准确度如何？
 
-研究表明，强大的 LLM 裁判（例如 GPT-5 级别的模型）在许多质量维度上与人类评估者达成 80-90% 的一致率，这与人与人之间的标注者一致率相当。设计良好的评分准则和清晰的评估标准会显著提升准确度。要获得最佳效果，请用一小批人工标注样本[校准你的 LLM-as-a-Judge 设置](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)，并用[评分分析](https://langfuse.com/docs/evaluation/scores/score-analytics#human-vs-ai-annotation-agreement)衡量裁判评分与人工评分之间的一致程度。
+研究表明，强大的 LLM 裁判（例如 GPT-5 级别的模型）在许多质量维度上与人类评估者达成 80-90% 的一致率，这与人与人之间的标注者一致率相当。设计良好的评分准则和清晰的评估标准会显著提升准确度。要获得最佳效果，请用一小批人工标注样本[校准你的 LLM-as-a-Judge 设置](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)，并用[评分分析](../scores/score-analytics.md#人工标注与-ai-标注的一致性)衡量裁判评分与人工评分之间的一致程度。
 
 ### 哪些模型最适合作为 LLM 裁判？
 
-能力最强的模型通常能给出最好的评估。指令遵循与推理能力强的模型（例如 GPT-4o、Claude Sonnet 或 Gemini Pro）被普遍使用。裁判模型应支持结构化输出，这样评分才能被可靠地解析。在 Langfuse 中，你通过 [LLM 连接](https://langfuse.com/docs/administration/llm-connection)配置裁判模型。
+能力最强的模型通常能给出最好的评估。指令遵循与推理能力强的模型（例如 GPT-4o、Claude Sonnet 或 Gemini Pro）被普遍使用。裁判模型应支持结构化输出，这样评分才能被可靠地解析。在 Langfuse 中，你通过 [LLM 连接](../../administration/llm-connection.md)配置裁判模型。
 
 ### LLM-as-a-Judge 的成本是多少？
 
@@ -350,6 +350,6 @@ LLM-as-a-Judge 是一种评估方法，用一个大型语言模型（「裁判�
 - [编写好的评估器](https://langfuse.com/academy/evaluate/writing-evaluators)说明如何设计你可以信赖的裁判提示词。
 - [选择评估什么](https://langfuse.com/academy/evaluate/choosing-what-to-evaluate)帮你判断哪些质量检查值得自动化。
 - [校准你的 LLM-as-a-judge](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)检查你的裁判是否与你自己标注用例的方式一致。
-- [评分分析](https://langfuse.com/docs/evaluation/scores/score-analytics#human-vs-ai-annotation-agreement)衡量裁判评分与人工标注评分之间的一致程度，例如用 Cohen's Kappa 和混淆矩阵。
+- [评分分析](../scores/score-analytics.md#人工标注与-ai-标注的一致性)衡量裁判评分与人工标注评分之间的一致程度，例如用 Cohen's Kappa 和混淆矩阵。
 
 ## GitHub 讨论

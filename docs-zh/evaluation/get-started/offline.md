@@ -10,7 +10,7 @@ description: 在 Langfuse 数据集上运行你的第一个离线评估，并比
 
 **从 Langfuse 开始** [注册](https://langfuse.com/cloud)
 
-本演练针对[通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)：你从 Langfuse 取出数据集，在外部运行你的 agent，再把结果推送到 Langfuse 平台。你也可以[在 UI 中运行提示词实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)、[在 UI 中给追踪评分](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-ui)，或[在标注队列中审阅条目](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)。
+本演练针对[通过 SDK 运行实验](../experiments/experiments-via-sdk.md)：你从 Langfuse 取出数据集，在外部运行你的 agent，再把结果推送到 Langfuse 平台。你也可以[在 UI 中运行提示词实验](../experiments/experiments-via-ui.md)、[在 UI 中给追踪评分](../evaluation-methods/scores-via-ui.md)，或[在标注队列中审阅条目](../evaluation-methods/annotation-queues.md)。
 
 ## Agent 安装
 
@@ -30,7 +30,7 @@ with Langfuse.
 
 _**要求** 一个支持 [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview) 的 MCP 客户端（例如 Claude Code 2.1.331 或更高版本），以及一对项目范围的 API 密钥。_
 
-连接 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#bundled-skills) 以自动加载内置的 skill：
+连接 [Langfuse MCP server](../../api-and-data-platform/features/mcp-server.md#内置-skills) 以自动加载内置的 skill：
 
 ```bash
 export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -46,7 +46,7 @@ claude mcp add --transport http langfuse "$LANGFUSE_HOST/api/public/mcp" \
   --header "Authorization: Basic $(printf '%s:%s' "$LANGFUSE_PUBLIC_KEY" "$LANGFUSE_SECRET_KEY" | base64 | tr -d '\n')"
 ```
 
-其他 MCP 客户端见 [MCP server 设置](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#set-up)。
+其他 MCP 客户端见 [MCP server 设置](../../api-and-data-platform/features/mcp-server.md#设置)。
 
 然后向你的 agent 提问：
 
@@ -117,7 +117,7 @@ Set up offline evaluation for this application with Langfuse.
 - **实验条件**：你要测试的应用变体或模型调用
 - **评估器**：给输出打分的函数
 
-  本指南使用当前的 Langfuse SDK：**Python SDK v5** 和 **JS/TS SDK v6**。两者都使用 Langfuse 基于 OpenTelemetry 的追踪和当前的实验运行器，代码在 Python SDK v4 和 JS/TS SDK v5 下同样可以运行。如果你使用更早的 SDK，见[升级路径](https://langfuse.com/docs/observability/sdk/upgrade-path)（[Python v4 → v5](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v4-to-v5)、[JS/TS v5 → v6](https://langfuse.com/docs/observability/sdk/upgrade-path/js-v5-to-v6)）。
+  本指南使用当前的 Langfuse SDK：**Python SDK v5** 和 **JS/TS SDK v6**。两者都使用 Langfuse 基于 OpenTelemetry 的追踪和当前的实验运行器，代码在 Python SDK v4 和 JS/TS SDK v5 下同样可以运行。如果你使用更早的 SDK，见[升级路径](../../observability/sdk/upgrade-path.md)（[Python v4 → v5](https://langfuse.com/docs/observability/sdk/upgrade-path/python-v4-to-v5)、[JS/TS v5 → v6](https://langfuse.com/docs/observability/sdk/upgrade-path/js-v5-to-v6)）。
 
 <Steps>
 
@@ -327,15 +327,15 @@ _[视频：从 CSV 导入数据集条目](https://static.langfuse.com/docs-video
 
 _[视频：把一次 generation 添加到数据集](https://static.langfuse.com/docs-videos/datasets-add-from-trace.mp4)：追踪详情，选中 generate-reply 这个 generation。在观测头部点击 “Add to” > “Dataset” > support-replies。“Add item to datasets” 对话框会打开，并预填该 generation 的输入，以及作为预期输出的输出；点击 “Add to dataset”。_
 
-关于 CSV 导入、从追踪中添加条目以及数据集版本，见[数据集](https://langfuse.com/docs/evaluation/experiments/datasets)。
+关于 CSV 导入、从追踪中添加条目以及数据集版本，见[数据集](../experiments/datasets.md)。
 
 通过 SDK 创建条目时，数据集条目 ID 是稳定的，因此用相同 ID 添加条目会更新它，而不会创建重复项。
 
 ### 运行实验
 
-SDK 让现有应用逐个处理每个数据集条目。你的应用仍留在自己的环境中，可以访问自己的工具、检索逻辑和依赖。任务函数把每个条目映射为应用的输入，并返回输出供评估。如果你只需要测试提示词 + 模型的组合，也可以[在 UI 中运行提示词实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)。
+SDK 让现有应用逐个处理每个数据集条目。你的应用仍留在自己的环境中，可以访问自己的工具、检索逻辑和依赖。任务函数把每个条目映射为应用的输入，并返回输出供评估。如果你只需要测试提示词 + 模型的组合，也可以[在 UI 中运行提示词实验](../experiments/experiments-via-ui.md)。
 
-你仍然可以从 UI 发起 SDK 实验：通过[配置 webhook](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk#configure-webhook) 触发外部执行。
+你仍然可以从 UI 发起 SDK 实验：通过[配置 webhook](../experiments/experiments-via-sdk.md#配置-webhook) 触发外部执行。
 
 下面的示例使用一个小的 `answer_question` / `answerQuestion` 应用函数，让脚本可以直接运行。在你的项目里，把它替换为对现有应用函数的导入，并让任务保持为薄层适配。传入应用需要的全部输入；从你在生产环境使用的同一条代码路径中取得输出用于评估。当输出与预期的景点名称完全一致时，评估器返回 `1`，否则返回 `0`。
 
@@ -510,15 +510,15 @@ Answer the question about a site in San Francisco. Return only the site's offici
 
 ### 为什么有些精确匹配评分是 0？
 
-打开受影响的条目，把模型输出与预期输出做对比。大小写、多余的词以及标点都会让精确匹配失败。这对确定性的输出契约很有用；当正确性需要语义判断时，改用 [LLM-as-a-Judge](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)。
+打开受影响的条目，把模型输出与预期输出做对比。大小写、多余的词以及标点都会让精确匹配失败。这对确定性的输出契约很有用；当正确性需要语义判断时，改用 [LLM-as-a-Judge](../evaluation-methods/llm-as-a-judge.md)。
 
 [再问一个问题](https://langfuse.com/docs/ask-ai)
 
 ## 下一步
 
-- 了解[数据集与数据集版本](https://langfuse.com/docs/evaluation/experiments/datasets)如何支持可复现的测试。
-- 不写任务函数，用[通过 UI 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)来比较提示词和模型。
-- 探索完整的[实验运行器 SDK](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)，包括异步评估器、并发和运行级指标。
-- 把[实验接入 CI/CD](https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd)，在部署前捕获回归。
+- 了解[数据集与数据集版本](../experiments/datasets.md)如何支持可复现的测试。
+- 不写任务函数，用[通过 UI 运行实验](../experiments/experiments-via-ui.md)来比较提示词和模型。
+- 探索完整的[实验运行器 SDK](../experiments/experiments-via-sdk.md)，包括异步评估器、并发和运行级指标。
+- 把[实验接入 CI/CD](../experiments/experiments-ci-cd.md)，在部署前捕获回归。
 - [编写可信赖的评估器](https://langfuse.com/academy/evaluate/writing-evaluators)。
-- 为你的应用在[代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)、[LLM-as-a-Judge](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)和人工审阅之间做选择。
+- 为你的应用在[代码评估器](../evaluation-methods/code-evaluators.md)、[LLM-as-a-Judge](../evaluation-methods/llm-as-a-judge.md)和人工审阅之间做选择。

@@ -34,7 +34,7 @@ description: 使用 skill 标签，通过 CLI、SDK 或 API 获取指定的 skil
 
 **CLI**
 
-先[配置项目凭据](https://langfuse.com/docs/skill-management/get-started#get-api-keys)并安装 CLI，然后推送 skill 文件夹：
+先[配置项目凭据](get-started.md#获取-api-密钥)并安装 CLI，然后推送 skill 文件夹：
 
 ```bash
 langfuse skills push ./skill_name --label staging
@@ -134,7 +134,7 @@ curl --get "$LANGFUSE_BASE_URL/api/public/skills/skill_name" \
   --data-urlencode "includeContent=true"
 ```
 
-要固定版本，把 `label=staging` 换成 `version=2`。文件获取与安装的细节参见[加载 skill](https://langfuse.com/docs/skill-management/get-started#load-your-skill)。
+要固定版本，把 `label=staging` 换成 `version=2`。文件获取与安装的细节参见[加载 skill](get-started.md#使用你的-skill)。
 
 ### 标签解析的工作方式
 
@@ -179,5 +179,5 @@ curl --request PATCH \
 
 ## 相关资源
 
-- 要按标签或版本加载 skill，参见[加载 skill](https://langfuse.com/docs/skill-management/get-started#load-your-skill)。
-- 要在追踪中报告所选的 skill 版本，参见[追踪 Skill 使用情况](https://langfuse.com/docs/skill-management/tracing)。
+- 要按标签或版本加载 skill，参见[加载 skill](get-started.md#使用你的-skill)。
+- 要在追踪中报告所选的 skill 版本，参见[追踪 Skill 使用情况](tracing.md)。

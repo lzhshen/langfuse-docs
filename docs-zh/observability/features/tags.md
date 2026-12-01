@@ -24,13 +24,13 @@ sidebarTitle: 标签
 | 适合用来 | 名字与值都明确的属性，包括标识符和请求上下文     | 表示归属多个分类                   |
 | 设计考量 | 一个字段可能有很多不同取值，让部分聚合变得昂贵   | 标签可以重叠，使细分和总计更难解读 |
 
-当信息与以下专用字段匹配时，改用这些字段：[environment](https://langfuse.com/docs/observability/features/environments)、[user ID](https://langfuse.com/docs/observability/features/users) 和 [session ID](https://langfuse.com/docs/observability/features/sessions)。
+当信息与以下专用字段匹配时，改用这些字段：[environment](environments.md)、[user ID](users.md) 和 [session ID](sessions.md)。
 
 ### 筛选与分组不是一回事
 
 筛选回答的是「显示客户 123 的观测」。分组回答的是「显示每个客户的成本」。一个字段可能适合筛选，但作为仪表盘的分组维度并不可用，或者效率不高。
 
-在专门为报表挑选字段之前，先查看[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)和 [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api) 支持的维度。支持用 metadata 筛选，并不意味着支持任意 metadata 细分。
+在专门为报表挑选字段之前，先查看[自定义仪表盘](../../metrics/features/custom-dashboards.md)和 [Metrics API](../../metrics/features/metrics-api.md) 支持的维度。支持用 metadata 筛选，并不意味着支持任意 metadata 细分。
 
 ### 为不同取值与重叠分类做好规划
 
@@ -42,8 +42,8 @@ sidebarTitle: 标签
 
 观测有了标签之后，你可以：
 
-- 在追踪表和观测表中按一个或多个标签筛选，包括从[筛选搜索栏](https://langfuse.com/docs/observability/features/filter-search-bar)筛选（`tags:(billing AND urgent)`）。
-- 按标签切分[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)和[指标](https://langfuse.com/docs/metrics/features/metrics-api)，例如对比 `checkout` 与 `support-bot` 的成本或延迟。
+- 在追踪表和观测表中按一个或多个标签筛选，包括从[筛选搜索栏](filter-search-bar.md)筛选（`tags:(billing AND urgent)`）。
+- 按标签切分[自定义仪表盘](../../metrics/features/custom-dashboards.md)和[指标](../../metrics/features/metrics-api.md)，例如对比 `checkout` 与 `support-bot` 的成本或延迟。
 - 按功能、端点或工作流组织追踪，而不把这类分类混进环境、用户或会话。
 
   ![带 Trace Tags 列的追踪表](https://langfuse.com/images/docs/tags-traces-table.png)
@@ -168,7 +168,7 @@ with langfuse.start_as_current_observation(as_type="span", name="openai-call"):
         )
 ```
 
-另一种做法是，使用 OpenAI 时不在外层套[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)：
+另一种做法是，使用 OpenAI 时不在外层套[观测](../data-model.md#观测追踪与会话)：
 
 ```python
 from langfuse.openai import openai
@@ -286,12 +286,12 @@ await chain.invoke({ input: "<user_input>" }, { callbacks: [langfuseHandler], ta
 
 ## 相关资源
 
-- [筛选搜索栏](https://langfuse.com/docs/observability/features/filter-search-bar)——用 `tags:(billing AND urgent)` 这类类型化查询按标签筛选观测与追踪
-- [Metadata](https://langfuse.com/docs/observability/features/metadata#choosing-between-tags-and-metadata)——用命名属性承载结构化上下文
-- [Environments](https://langfuse.com/docs/observability/features/environments)——隔离生产、预发布与开发数据
-- [自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)——按标签细分指标
-- [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api)——查询按标签筛选后的聚合用量与成本
-- [评分与标签](https://langfuse.com/docs/evaluation/scores/overview#scores-vs-tags)——需要在追踪之后分类或评估时，选择评分
-- [好的追踪长什么样？](https://langfuse.com/docs/observability/best-practices#use-tags-for-business-level-dimensions)——为筛选和报表挑选属性
+- [筛选搜索栏](filter-search-bar.md)——用 `tags:(billing AND urgent)` 这类类型化查询按标签筛选观测与追踪
+- [Metadata](metadata.md#在标签与元数据之间做选择)——用命名属性承载结构化上下文
+- [Environments](environments.md)——隔离生产、预发布与开发数据
+- [自定义仪表盘](../../metrics/features/custom-dashboards.md)——按标签细分指标
+- [Metrics API](../../metrics/features/metrics-api.md)——查询按标签筛选后的聚合用量与成本
+- [评分与标签](../../evaluation/scores/overview.md#该用评分还是标签)——需要在追踪之后分类或评估时，选择评分
+- [好的追踪长什么样？](../best-practices.md#为筛选与报表选择属性)——为筛选和报表挑选属性
 
 ## GitHub Discussions

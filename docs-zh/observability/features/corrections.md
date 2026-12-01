@@ -15,7 +15,7 @@ sidebarTitle: 修正
 - **领域专家反馈**：领域专家依据自己的专业知识，给出模型本应输出的内容
 - **微调数据集**：把修正后的输出连同原始输入一起导出，从生产环境的追踪中构建高质量训练数据
 - **质量基准**：对比生产追踪中实际输出与预期输出，找出系统性问题
-- **人在回路的工作流**：在评审过程中记录修正，这在[标注队列](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)中尤其有用
+- **人在回路的工作流**：在评审过程中记录修正，这在[标注队列](../../evaluation/evaluation-methods/annotation-queues.md)中尤其有用
 
 ## 工作原理
 
@@ -114,7 +114,7 @@ curl -X POST https://cloud.langfuse.com/api/public/scores \
 
 ## 获取修正
 
-修正以评分的形式存储，可以用程序获取，用来构建数据集或分析模型表现。用 `dataType=CORRECTION` 筛选 [Scores API](https://langfuse.com/docs/api-and-data-platform/features/public-api#v3)。修正后的输出位于 `value` 字段。
+修正以评分的形式存储，可以用程序获取，用来构建数据集或分析模型表现。用 `dataType=CORRECTION` 筛选 [Scores API](../../api-and-data-platform/features/public-api.md#scores-api-v3)。修正后的输出位于 `value` 字段。
 
 **Python**
 

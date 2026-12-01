@@ -7,7 +7,7 @@ description: 在数据集上使用不同的提示词版本和模型运行实验�
 
 你可以在 Langfuse UI 中通过 UI 运行实验（也称为提示词实验），用来测试[提示词管理](https://langfuse.com/docs/prompt-management)中的不同提示词版本或语言模型，并并排对比结果。
 
-你也可以使用 [LLM-as-a-Judge 评估器](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)或[代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)，根据预期输出自动为响应评分，从而在聚合层面进一步分析结果。
+你也可以使用 [LLM-as-a-Judge 评估器](../evaluation-methods/llm-as-a-judge.md)或[代码评估器](../evaluation-methods/code-evaluators.md)，根据预期输出自动为响应评分，从而在聚合层面进一步分析结果。
 
 _[视频：从 UI 运行提示词实验](https://static.langfuse.com/docs-videos/prompt-experiments.mp4)：Datasets > capital-cities > “Run experiment” > “via User Interface” > Configure。选择提示词 answer-question、版本 3 和模型 gpt-4.1，保留数据集 capital-cities，跳过评估器，为本次运行命名，然后点击 “Run Experiment”。弹出提示确认实验已触发。_
 
@@ -19,7 +19,7 @@ _[视频：从 UI 运行提示词实验](https://static.langfuse.com/docs-videos
 - 可选地使用 LLM-as-a-Judge 或代码评估器，根据数据集的预期输出为响应评分
 - 在修改提示词时运行测试，防止出现回归
 
-配置实验时选择一个**数据集版本（Dataset Version）**，即可针对历史数据集状态运行。若未选择版本，实验会使用最新版本。参见[在版本化数据集上运行实验](https://langfuse.com/docs/evaluation/experiments/datasets#run-experiments-on-versioned-datasets)。
+配置实验时选择一个**数据集版本（Dataset Version）**，即可针对历史数据集状态运行。若未选择版本，实验会使用最新版本。参见[在版本化数据集上运行实验](datasets.md#在带版本的数据集上运行实验)。
 
 ## 前置条件
 
@@ -27,7 +27,7 @@ _[视频：从 UI 运行提示词实验](https://static.langfuse.com/docs-videos
 
 ### 创建一个可用的提示词
 
-创建一个你想测试和评估的提示词。[如何创建提示词？](https://langfuse.com/docs/prompt-management/get-started)
+创建一个你想测试和评估的提示词。[如何创建提示词？](../../prompt-management/get-started.md)
 
 **提示词可用条件：** 提示词中的变量与将用于本次实验的数据集中的数据集条目键相匹配。参见下面的示例。
 
@@ -137,11 +137,11 @@ Question: {{question}}
 
 ### 配置 LLM 连接
 
-由于提示词会针对每个数据集条目执行，你需要先在项目设置中配置 LLM 连接。[如何配置 LLM 连接？](https://langfuse.com/docs/administration/llm-connection)
+由于提示词会针对每个数据集条目执行，你需要先在项目设置中配置 LLM 连接。[如何配置 LLM 连接？](../../administration/llm-connection.md)
 
 ### 可选：设置评估器
 
-你可以设置 [LLM-as-a-judge 评估器](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)来评分语义标准，或设置[代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)做确定性检查。请确保目标设为实验，并筛选出你要使用的数据集。
+你可以设置 [LLM-as-a-judge 评估器](../evaluation-methods/llm-as-a-judge.md)来评分语义标准，或设置[代码评估器](../evaluation-methods/code-evaluators.md)做确定性检查。请确保目标设为实验，并筛选出你要使用的数据集。
 
 </Steps>
 
@@ -191,7 +191,7 @@ Playground 中定义的相同 schema 可以在实验中使用。
 
 ### 对比运行结果
 
-每次实验运行后，你都可以在 Experiments 表格中查看聚合评分，并并排对比结果。参见[对比实验](https://langfuse.com/docs/evaluation/experiments/compare-experiments)，了解如何选择基线、检查回归并查看单条输出。
+每次实验运行后，你都可以在 Experiments 表格中查看聚合评分，并并排对比结果。参见[对比实验](compare-experiments.md)，了解如何选择基线、检查回归并查看单条输出。
 
 _[视频：对比实验运行结果](https://static.langfuse.com/docs-videos/datasets-compare.mp4)：Datasets > capital-cities > “Experiments” 标签页。勾选三个实验，点击选择栏中的 “Compare”，即可并排查看每个条目的输出和评分，然后点击某个输出，在侧边面板中打开该条目的追踪并选择其 generation。_
 
@@ -199,7 +199,7 @@ _[视频：对比实验运行结果](https://static.langfuse.com/docs-videos/dat
 
 ## 相关资源
 
-- 如果你需要评估完整的应用或 agent 逻辑（包括自定义运行时配置），而不是仅运行提示词，请使用[通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)。你也可以通过 [webhooks](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk#configure-webhook) 从 UI 触发基于 SDK 的评估运行。
-- 如果你通过其他语言的 OpenTelemetry 或自定义管道发送追踪，请使用[通过 OpenTelemetry 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-opentelemetry)。
+- 如果你需要评估完整的应用或 agent 逻辑（包括自定义运行时配置），而不是仅运行提示词，请使用[通过 SDK 运行实验](experiments-via-sdk.md)。你也可以通过 [webhooks](experiments-via-sdk.md#配置-webhook) 从 UI 触发基于 SDK 的评估运行。
+- 如果你通过其他语言的 OpenTelemetry 或自定义管道发送追踪，请使用[通过 OpenTelemetry 运行实验](experiments-via-opentelemetry.md)。
 
 ## GitHub 讨论

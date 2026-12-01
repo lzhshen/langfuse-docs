@@ -6,7 +6,7 @@ sidebarTitle: 数据模型
 
 # 评分数据模型
 
-本页介绍 Langfuse 中评分相关对象的数据模型。关于评分是什么、什么时候使用的概述，参见[评分概述](https://langfuse.com/docs/evaluation/scores/overview)。关于数据集、数据集实验和函数定义，参见[实验数据模型](https://langfuse.com/docs/evaluation/experiments/data-model)。
+本页介绍 Langfuse 中评分相关对象的数据模型。关于评分是什么、什么时候使用的概述，参见[评分概述](overview.md)。关于数据集、数据集实验和函数定义，参见[实验数据模型](../experiments/data-model.md)。
 
 详细参考请见
 
@@ -43,7 +43,7 @@ direction LR
 评分具有以下属性：
 
 - 每个评分都**恰好引用** `Trace`、`Observation`、`Session` 或 `DatasetRun` 之一
-- 评分的类型为**数值**、**分类**、**布尔**或**文本**（参见[评分类型](https://langfuse.com/docs/evaluation/scores/overview#score-types)）
+- 评分的类型为**数值**、**分类**、**布尔**或**文本**（参见[评分类型](overview.md#评分类型)）
 - 评分可以**选择性地关联到一个 `ScoreConfig`**，以确保它符合特定 schema
 
 ### Score 对象

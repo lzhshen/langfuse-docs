@@ -26,7 +26,7 @@ Langfuse 是[开源](https://langfuse.com/open-source)项目，我们希望项�
 
 ### 新能力
 
-- **正式发布 [AI Gateway](https://langfuse.com/docs/gateway/overview)**
+- **正式发布 [AI Gateway](gateway/overview.md)**
   - 扩大模型和提供商的支持范围。
   - 增加回退机制，在模型或提供商不可用时保持请求正常流转。
   - 通过 SCIM 开通用户。
@@ -35,7 +35,7 @@ Langfuse 是[开源](https://langfuse.com/open-source)项目，我们希望项�
 - **Agent 对话记录**
   - 在追踪和会话之间扩展统一的对话记录表示形式，让长时间运行的 agent 交互更易阅读。
   - 把对话记录作为 Topics 和其他改进流程的基础。
-- **[Halo](https://langfuse.com/docs/api-and-data-platform/features/halo) 改进**
+- **[Halo](api-and-data-platform/features/halo.md) 改进**
   - 借助能力更强的沙箱工具，帮助用户完成 LLM-as-a-judge 校准等工作流。
   - 推出 Halo 循环，自动执行周期性工作流。
   - 推出 Halo 报告和应用，在你的 Langfuse 数据之上构建自定义视图。

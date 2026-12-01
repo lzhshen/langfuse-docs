@@ -8,7 +8,7 @@ description: 在 Langfuse（开源）中管理并版本化提示词与 agent ski
 
 提示词/skill 管理是一种系统性方法，用于存储、版本化和检索 LLM 应用的指令。你不必把提示词和 skill 硬编码在应用代码里，而是在 Langfuse 中集中管理。
 
-提示词是你的应用为调用模型而编译的文本或对话模板。skill 是 `SKILL.md` 文件中的任务指令，可附带配套文件，agent 在任务需要时加载。参考[提示词与 skill 一览](https://langfuse.com/docs/prompt-and-skill-management/concepts#prompts-and-skills-at-a-glance)来决定用哪一种。
+提示词是你的应用为调用模型而编译的文本或对话模板。skill 是 `SKILL.md` 文件中的任务指令，可附带配套文件，agent 在任务需要时加载。参考[提示词与 skill 一览](concepts.md#提示词与-skill-一览)来决定用哪一种。
 
 **提示词**
 
@@ -30,20 +30,20 @@ description: 在 Langfuse（开源）中管理并版本化提示词与 agent ski
 
 ## 没有延迟，也没有可用性风险
 
-**Langfuse 提示词与 Skill 管理不会给你的应用增加延迟**。提示词由 SDK 在客户端缓存，读取速度与读内存相当。详情参见[缓存文档页](https://langfuse.com/docs/prompt-management/features/caching)。用 CLI 安装的 skill 是 agent 从磁盘读取的文件，加载时不会调用 Langfuse。
+**Langfuse 提示词与 Skill 管理不会给你的应用增加延迟**。提示词由 SDK 在客户端缓存，读取速度与读内存相当。详情参见[缓存文档页](../prompt-management/features/caching.md)。用 CLI 安装的 skill 是 agent 从磁盘读取的文件，加载时不会调用 Langfuse。
 
-SDK 不缓存 skill。每次通过 SDK 或 API 获取 skill 都是一次对 Langfuse 的请求，因此会增加网络耗时，并依赖 Langfuse 可用。按哈希缓存文件内容，以便在多次请求间复用（[按需获取文件](https://langfuse.com/docs/skill-management/get-started#api-fetch)）。用 CLI 安装的 skill 会保持已安装的版本，直到你运行 [`langfuse skills update`](https://langfuse.com/docs/skill-management/get-started#restore-or-update)。
+SDK 不缓存 skill。每次通过 SDK 或 API 获取 skill 都是一次对 Langfuse 的请求，因此会增加网络耗时，并依赖 Langfuse 可用。按哈希缓存文件内容，以便在多次请求间复用（[按需获取文件](../skill-management/get-started.md#通过-api-获取)）。用 CLI 安装的 skill 会保持已安装的版本，直到你运行 [`langfuse skills update`](../skill-management/get-started.md#恢复或更新)。
 
 ## 快速开始
 
-先在 Langfuse 中[添加第一个提示词](https://langfuse.com/docs/prompt-management/get-started)或[创建第一个 skill](https://langfuse.com/docs/skill-management/get-started)，再把它接入你的应用。你可以在 UI 中从零创建提示词与 skill，也可以从应用中导入已有的。
+先在 Langfuse 中[添加第一个提示词](../prompt-management/get-started.md)或[创建第一个 skill](../skill-management/get-started.md)，再把它接入你的应用。你可以在 UI 中从零创建提示词与 skill，也可以从应用中导入已有的。
 
-花点时间理解核心概念：[提示词类型、skill 结构、版本与标签](https://langfuse.com/docs/prompt-and-skill-management/concepts)。
+花点时间理解核心概念：[提示词类型、skill 结构、版本与标签](concepts.md)。
 
 当提示词或 skill 已在 Langfuse 中并在应用里使用后，你可以做几件事来充分发挥 Langfuse 提示词与 Skill 管理的作用：
 
-- 把[提示词](https://langfuse.com/docs/prompt-management/features/link-to-traces)和 [skill](https://langfuse.com/docs/skill-management/tracing)关联到追踪，按提示词版本分析性能，并查看 agent 加载了哪些 skill 版本
-- 用版本控制与标签管理不同环境中的部署：[提示词](https://langfuse.com/docs/prompt-management/features/prompt-version-control)与 [skill](https://langfuse.com/docs/skill-management/version-control)
+- 把[提示词](https://langfuse.com/docs/prompt-management/features/link-to-traces)和 [skill](../skill-management/tracing.md)关联到追踪，按提示词版本分析性能，并查看 agent 加载了哪些 skill 版本
+- 用版本控制与标签管理不同环境中的部署：[提示词](../prompt-management/features/prompt-version-control.md)与 [skill](../skill-management/version-control.md)
 
 想找特定内容？到 _功能_ 下查看具体主题的指南。
 

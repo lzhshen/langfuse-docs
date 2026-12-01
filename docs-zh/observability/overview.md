@@ -18,8 +18,8 @@ description: "面向 LLM 应用的开源应用追踪与可观测性。捕获追�
 
 ## 快速开始
 
-先[配置你的第一个追踪](https://langfuse.com/docs/observability/get-started)，再对照我们的
-[最佳实践指南](https://langfuse.com/docs/observability/best-practices)，这样你就为成功打好了基础。如果你刚接触 AI 可观测性，也可以看看[核心概念](https://langfuse.com/docs/observability/data-model)。
+先[配置你的第一个追踪](get-started.md)，再对照我们的
+[最佳实践指南](best-practices.md)，这样你就为成功打好了基础。如果你刚接触 AI 可观测性，也可以看看[核心概念](data-model.md)。
 
 **从 Langfuse 开始** [注册](https://langfuse.com/cloud)
 
@@ -29,11 +29,11 @@ description: "面向 LLM 应用的开源应用追踪与可观测性。捕获追�
 
 如果需要针对具体功能的实现指导，可以从下面这些最常见的功能开始：
 
-- 跟踪[模型用量与成本](https://langfuse.com/docs/observability/features/token-and-cost-tracking)
-- 用[评分](https://langfuse.com/docs/evaluation/scores/overview)监控应用质量
+- 跟踪[模型用量与成本](features/token-and-cost-tracking.md)
+- 用[评分](../evaluation/scores/overview.md)监控应用质量
 - 用 [Topics](https://langfuse.com/docs/observability/features/topics) 发现反复出现的目的、结果与问题
-- 在[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)中分析成本、延迟、调用量与质量
-- 通过[告警](https://langfuse.com/docs/observability/features/alerts)在指标越过阈值时收到通知
+- 在[自定义仪表盘](../metrics/features/custom-dashboards.md)中分析成本、延迟、调用量与质量
+- 通过[告警](features/alerts.md)在指标越过阈值时收到通知
 
 侧边栏的[功能章节](#使用你的追踪)列出了可观测性的全部功能。
 
@@ -49,10 +49,10 @@ description: "面向 LLM 应用的开源应用追踪与可观测性。捕获追�
 
 ### Langfuse 与其他追踪方案相比如何？
 
-Langfuse 专为 LLM 应用打造，因此它原生理解 LLM 特有的概念，例如 token 用量、模型参数、提示词与补全对，以及评估评分。与通用 APM 工具不同，Langfuse 提供面向 AI 工程的功能：[LLM-as-a-Judge 评估](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)、[提示词管理](https://langfuse.com/docs/prompt-management/overview)、[实验与数据集](https://langfuse.com/docs/evaluation/experiments/datasets) 以及[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)。它也是[开源的](https://langfuse.com/self-hosting)，可以自托管。
+Langfuse 专为 LLM 应用打造，因此它原生理解 LLM 特有的概念，例如 token 用量、模型参数、提示词与补全对，以及评估评分。与通用 APM 工具不同，Langfuse 提供面向 AI 工程的功能：[LLM-as-a-Judge 评估](../evaluation/evaluation-methods/llm-as-a-judge.md)、[提示词管理](../prompt-management/overview.md)、[实验与数据集](../evaluation/experiments/datasets.md) 以及[自定义仪表盘](../metrics/features/custom-dashboards.md)。它也是[开源的](https://langfuse.com/self-hosting)，可以自托管。
 
 ### Langfuse 会给应用增加延迟吗？
 
-不会。Langfuse SDK 在后台异步发送追踪数据。追踪事件在本地排队并批量发送，因此应用的响应时间不受影响。详见[排队与批量发送](https://langfuse.com/docs/observability/features/queuing-batching)。
+不会。Langfuse SDK 在后台异步发送追踪数据。追踪事件在本地排队并批量发送，因此应用的响应时间不受影响。详见[排队与批量发送](features/queuing-batching.md)。
 
 [继续提问](https://langfuse.com/docs/ask-ai)

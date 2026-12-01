@@ -7,9 +7,9 @@ description: 快速上手 Langfuse 提示词管理。
 
 # 快速开始使用提示词管理
 
-本指南带你用 Langfuse 创建并使用一个提示词。如果你想先理解什么是提示词管理、它为什么重要，请先阅读[提示词管理概述](https://langfuse.com/docs/prompt-management/overview)。关于提示词在 Langfuse 中的结构以及后台的运行方式，参见[核心概念](https://langfuse.com/docs/prompt-and-skill-management/concepts)。
+本指南带你用 Langfuse 创建并使用一个提示词。如果你想先理解什么是提示词管理、它为什么重要，请先阅读[提示词管理概述](overview.md)。关于提示词在 Langfuse 中的结构以及后台的运行方式，参见[核心概念](../prompt-and-skill-management/concepts.md)。
 
-**_想改为管理 agent skill？_** _请阅读[技能管理快速开始指南](https://langfuse.com/docs/skill-management/get-started)。_
+**_想改为管理 agent skill？_** _请阅读[技能管理快速开始指南](../skill-management/get-started.md)。_
 
 **从 Langfuse 开始** [注册](https://langfuse.com/cloud)
 
@@ -30,7 +30,7 @@ and use it to migrate the prompts in this codebase to Langfuse.
 
 _**要求** MCP 客户端支持 [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview)（例如 Claude Code 2.1.331 或更高版本），并具备项目级 API 密钥对。_
 
-连接 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#bundled-skills)，即可自动加载内置的 skill：
+连接 [Langfuse MCP server](../api-and-data-platform/features/mcp-server.md#内置-skills)，即可自动加载内置的 skill：
 
 ```bash
 export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -46,7 +46,7 @@ claude mcp add --transport http langfuse "$LANGFUSE_HOST/api/public/mcp" \
   --header "Authorization: Basic $(printf '%s:%s' "$LANGFUSE_PUBLIC_KEY" "$LANGFUSE_SECRET_KEY" | base64 | tr -d '\n')"
 ```
 
-其他 MCP 客户端参见 [MCP server 设置](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#set-up)。
+其他 MCP 客户端参见 [MCP server 设置](../api-and-data-platform/features/mcp-server.md#设置)。
 
 然后向你的 agent 发出指令：
 
@@ -123,7 +123,7 @@ Migrate the prompts in this codebase to Langfuse.
 
 **Langfuse UI**
 
-在 Langfuse UI 中创建新提示词，或更新已有提示词。你需要选择[提示词类型](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)，创建后无法再更改。
+在 Langfuse UI 中创建新提示词，或更新已有提示词。你需要选择[提示词类型](../prompt-and-skill-management/concepts.md#对话提示词与文本提示词)，创建后无法再更改。
 
 _[视频：创建提示词](https://static.langfuse.com/docs-videos/prompt-create.mp4)：Prompts > “New prompt”。输入名称 order-status-reply，以及包含变量 {{customer_name}} 与 {{order_id}} 的文本提示词；Langfuse 会在编辑器下方列出检测到的变量。保持勾选 “Set the production label” 并点击 “Create prompt”：版本 1 会带着 production 与 latest 标签打开。_
 
@@ -240,7 +240,7 @@ curl -X POST "https://cloud.langfuse.com/api/public/v2/prompts" \
 
 **使用 Langfuse Skill**
 
-1. 安装 [Langfuse Agent Skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill#install)（或连接已内置该 skill 的 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#bundled-skills)）：
+1. 安装 [Langfuse Agent Skill](../api-and-data-platform/features/agent-skill.md#安装)（或连接已内置该 skill 的 [Langfuse MCP server](../api-and-data-platform/features/mcp-server.md#内置-skills)）：
 
 ```bash
 # Cursor plugin
@@ -268,11 +268,11 @@ Migrate the hardcoded prompts in this codebase to Langfuse prompt management.
 
 需要注意的点
 
-- Langfuse 对[变量、提示词引用和消息占位符](https://langfuse.com/docs/prompt-and-skill-management/concepts#dynamic-rendering-of-prompts)使用特定语法。如果你想使用 Langfuse 的动态渲染能力，请务必把提示词改成正确的格式。
+- Langfuse 对[变量、提示词引用和消息占位符](../prompt-and-skill-management/concepts.md#提示词的动态渲染)使用特定语法。如果你想使用 Langfuse 的动态渲染能力，请务必把提示词改成正确的格式。
 
 ### 在代码中使用提示词
 
-在运行时，你可以从 Langfuse 获取提示词。我们建议用 `production` 标签获取有意为生产环境选定的那个版本。关于版本与标签的控制，参见[此处](https://langfuse.com/docs/prompt-management/features/prompt-version-control)。
+在运行时，你可以从 Langfuse 获取提示词。我们建议用 `production` 标签获取有意为生产环境选定的那个版本。关于版本与标签的控制，参见[此处](features/prompt-version-control.md)。
 
 **Python SDK**
 
@@ -283,7 +283,7 @@ from langfuse import get_client
 langfuse = get_client()
 ```
 
-下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)。
+下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](../prompt-and-skill-management/concepts.md#对话提示词与文本提示词)。
 
 **文本提示词**
 
@@ -316,7 +316,7 @@ import { LangfuseClient } from "@langfuse/client";
 const langfuse = new LangfuseClient();
 ```
 
-下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)。
+下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](../prompt-and-skill-management/concepts.md#对话提示词与文本提示词)。
 
 **文本提示词**
 
@@ -380,7 +380,7 @@ from langfuse import get_client
 langfuse = get_client()
 ```
 
-下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)。
+下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](../prompt-and-skill-management/concepts.md#对话提示词与文本提示词)。
 
 **文本提示词**
 
@@ -436,7 +436,7 @@ const langfuse = new LangfuseClient();
 const openai = observeOpenAI(new OpenAI());
 ```
 
-下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)。
+下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](../prompt-and-skill-management/concepts.md#对话提示词与文本提示词)。
 
 **文本提示词**
 
@@ -490,9 +490,9 @@ from langchain_core.prompts import ChatPromptTemplate
 langfuse = Langfuse()
 ```
 
-下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)。
+下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](../prompt-and-skill-management/concepts.md#对话提示词与文本提示词)。
 
-这些示例包含[变量](https://langfuse.com/docs/prompt-management/features/variables)。由于 Langfuse 与 Langchain 处理提示词模板输入变量的方式不同（`{}` 而不是 `{{}}`），我们提供 `prompt.get_langchain_prompt()` 方法，把 Langfuse 提示词转换成可用于 Langchain PromptTemplate 的字符串。你可以向 `prompt.get_langchain_prompt(**kwargs)` 传入可选的关键字参数，以便预编译部分变量，其余变量交给 Langchain 的 PromptTemplate 处理。
+这些示例包含[变量](features/variables.md)。由于 Langfuse 与 Langchain 处理提示词模板输入变量的方式不同（`{}` 而不是 `{{}}`），我们提供 `prompt.get_langchain_prompt()` 方法，把 Langfuse 提示词转换成可用于 Langchain PromptTemplate 的字符串。你可以向 `prompt.get_langchain_prompt(**kwargs)` 传入可选的关键字参数，以便预编译部分变量，其余变量交给 Langchain 的 PromptTemplate 处理。
 
 **文本提示词**
 
@@ -530,9 +530,9 @@ import { ChatPromptTemplate } from "@langchain/core/prompts";
 const langfuse = new LangfuseClient();
 ```
 
-下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)。
+下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](../prompt-and-skill-management/concepts.md#对话提示词与文本提示词)。
 
-这些示例包含[变量](https://langfuse.com/docs/prompt-management/features/variables)。由于 Langfuse 与 Langchain 处理提示词模板输入变量的方式不同（`{}` 而不是 `{{}}`），我们提供 `prompt.get_langchain_prompt()` 方法，把 Langfuse 提示词转换成可用于 Langchain PromptTemplate 的字符串。你可以向 `prompt.get_langchain_prompt(**kwargs)` 传入可选的关键字参数，以便预编译部分变量，其余变量交给 Langchain 的 PromptTemplate 处理。
+这些示例包含[变量](features/variables.md)。由于 Langfuse 与 Langchain 处理提示词模板输入变量的方式不同（`{}` 而不是 `{{}}`），我们提供 `prompt.get_langchain_prompt()` 方法，把 Langfuse 提示词转换成可用于 Langchain PromptTemplate 的字符串。你可以向 `prompt.get_langchain_prompt(**kwargs)` 传入可选的关键字参数，以便预编译部分变量，其余变量交给 Langchain 的 PromptTemplate 处理。
 
 **文本提示词**
 
@@ -582,7 +582,7 @@ import { LangfuseClient } from "@langfuse/client";
 const langfuse = new LangfuseClient();
 ```
 
-下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)。
+下面分别给出文本类型提示词和对话类型提示词的代码示例。关于提示词类型的更多说明，参见[此处](../prompt-and-skill-management/concepts.md#对话提示词与文本提示词)。
 
 **文本提示词**
 
@@ -632,9 +632,9 @@ const result = await generateText({
 });
 ```
 
-看不到最新版本？这可能是缓存行为导致的。详情参见[提示词缓存](https://langfuse.com/docs/prompt-and-skill-management/concepts#prompt-caching)。
+看不到最新版本？这可能是缓存行为导致的。详情参见[提示词缓存](../prompt-and-skill-management/concepts.md#提示词缓存)。
 
-提示词管理不在你应用的关键路径上。SDK 会[在客户端缓存提示词](https://langfuse.com/docs/prompt-management/features/caching)，因此首次获取之后，提示词直接从内存提供，不会带来额外延迟。即使 Langfuse 宕机，你的应用仍会继续使用缓存的提示词。
+提示词管理不在你应用的关键路径上。SDK 会[在客户端缓存提示词](features/caching.md)，因此首次获取之后，提示词直接从内存提供，不会带来额外延迟。即使 Langfuse 宕机，你的应用仍会继续使用缓存的提示词。
 
 如果你需要 100% 可用性，即使新实例启动时缓存为空也不受影响，参见[可用性保障](https://langfuse.com/docs/prompt-management/features/guaranteed-availability)。
 
@@ -651,7 +651,7 @@ const result = await generateText({
 现在你已经用上了第一个提示词，下面几件事可以帮助你充分利用 Langfuse 提示词管理：
 
 - [把提示词关联到追踪](https://langfuse.com/docs/prompt-management/features/link-to-traces)，按提示词版本分析表现
-- [通过实验改进提示词](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)，在数据集上测试提示词版本
-- [使用版本控制与标签](https://langfuse.com/docs/prompt-management/features/prompt-version-control#protected-prompt-labels)，管理跨环境的部署
+- [通过实验改进提示词](../evaluation/experiments/experiments-via-ui.md)，在数据集上测试提示词版本
+- [使用版本控制与标签](features/prompt-version-control.md#受保护的提示词标签)，管理跨环境的部署
 
 想找特定主题？在 _Features_ 下查看相应指南。

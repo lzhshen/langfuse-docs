@@ -14,7 +14,7 @@ category: SDKs
   - **[observe 包装器](#observe-包装器)**
   - **[手动创建观测](#手动创建观测)**
 
-所有方式可以互相组合。你可以在上下文管理器中嵌套由装饰器创建的观测，也可以把手动创建的[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)与[原生集成](https://langfuse.com/integrations)混用。
+所有方式可以互相组合。你可以在上下文管理器中嵌套由装饰器创建的观测，也可以把手动创建的[观测](../data-model.md#观测追踪与会话)与[原生集成](https://langfuse.com/integrations)混用。
 
 ## 自定义埋点
 
@@ -423,12 +423,12 @@ await startActiveObservation("user-request", async (span) => {
 
 你可以给观测添加属性，以便更好地理解应用，并在 Langfuse 中关联观测：
 
-- [`userId`](https://langfuse.com/docs/observability/features/users)
-- [`sessionId`](https://langfuse.com/docs/observability/features/sessions)
-- [`metadata`](https://langfuse.com/docs/observability/features/metadata)
-- [`version`](https://langfuse.com/docs/observability/features/releases-and-versioning)
-- [`tags`](https://langfuse.com/docs/observability/features/tags)
-- [`environment`](https://langfuse.com/docs/observability/features/environments)（Python SDK）
+- [`userId`](../features/users.md)
+- [`sessionId`](../features/sessions.md)
+- [`metadata`](../features/metadata.md)
+- [`version`](../features/releases-and-versioning.md)
+- [`tags`](../features/tags.md)
+- [`environment`](../features/environments.md)（Python SDK）
 - `traceName`（追踪名称）
 
 要更新追踪的输入与输出，请参见[追踪级输入/输出](#更新追踪)。
@@ -552,7 +552,7 @@ await startActiveObservation("api-request", async () => {
 
 追踪的输入/输出会镜像你在**根观测**（追踪中的第一个观测）上设置的内容。要修改追踪的输入或输出，就更新根观测。
 
-[LLM-as-a-Judge](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge) 评估器运行在观测上。如果评估用的载荷与应用实际返回的内容不同，请有意设置你评估的观测的输入/输出。追踪级评估器已弃用，参见 [LLM-as-a-Judge 迁移指南](https://langfuse.com/faq/all/llm-as-a-judge-migration)。
+[LLM-as-a-Judge](../../evaluation/evaluation-methods/llm-as-a-judge.md) 评估器运行在观测上。如果评估用的载荷与应用实际返回的内容不同，请有意设置你评估的观测的输入/输出。追踪级评估器已弃用，参见 [LLM-as-a-Judge 迁移指南](https://langfuse.com/faq/all/llm-as-a-judge-migration)。
 
 **Python SDK**
 
@@ -639,7 +639,7 @@ Langfuse 遵循 [W3C Trace Context 标准](https://www.w3.org/TR/trace-context/)
 
 你无法设置任意的观测 ID，但可以生成确定性的追踪 ID，用来与外部系统关联。
 
-关于跨服务关联追踪的更多信息，参见[追踪 ID 与分布式追踪](https://langfuse.com/docs/observability/features/trace-ids-and-distributed-tracing)。
+关于跨服务关联追踪的更多信息，参见[追踪 ID 与分布式追踪](../features/trace-ids-and-distributed-tracing.md)。
 
 **Python SDK**
 
@@ -704,7 +704,7 @@ await startObservation("run", async (span) => {
 
 **关联到已有追踪**
 
-与已有追踪 ID 的上游服务集成时，请提供 W3C 追踪上下文，让 Langfuse [观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)加入已有的树，而不是新建一棵。
+与已有追踪 ID 的上游服务集成时，请提供 W3C 追踪上下文，让 Langfuse [观测](../data-model.md#观测追踪与会话)加入已有的树，而不是新建一棵。
 
 **Python SDK**
 
@@ -753,7 +753,7 @@ span.end();
 
 ## 客户端生命周期与刷新
 
-由于 Langfuse SDK 是[异步](https://langfuse.com/docs/observability/data-model#background-processing)的，它们会在后台缓冲[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions)。在短生命周期进程（脚本、serverless 函数、worker）中，务必对客户端调用 [`flush()`](https://python.reference.langfuse.com/langfuse#Langfuse.flush) 或 [`shutdown()`](https://python.reference.langfuse.com/langfuse#Langfuse.shutdown)，以免丢数据。
+由于 Langfuse SDK 是[异步](../data-model.md#后台处理)的，它们会在后台缓冲[观测](../data-model.md#观测追踪与会话)。在短生命周期进程（脚本、serverless 函数、worker）中，务必对客户端调用 [`flush()`](https://python.reference.langfuse.com/langfuse#Langfuse.flush) 或 [`shutdown()`](https://python.reference.langfuse.com/langfuse#Langfuse.shutdown)，以免丢数据。
 
 **Python SDK**
 

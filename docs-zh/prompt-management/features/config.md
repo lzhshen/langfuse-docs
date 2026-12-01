@@ -86,7 +86,7 @@ await langfuse.prompt.create({
 });
 ```
 
-你可以在 [Playground](https://langfuse.com/docs/prompt-management/features/playground) 中带着 config 直接测试提示词。
+你可以在 [Playground](playground.md) 中带着 config 直接测试提示词。
 
 ## 使用 config
 

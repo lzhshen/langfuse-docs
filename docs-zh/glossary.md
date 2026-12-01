@@ -29,7 +29,7 @@ Langfuse 中复杂 AI agent 工作流的可视化表示。Agent 图谱展示追�
 
 相关：追踪、观测、Agent、Span
 
-[了解更多](https://langfuse.com/docs/observability/features/agent-graphs)
+[了解更多](observability/features/agent-graphs.md)
 
 ### Agent 访问
 
@@ -39,7 +39,7 @@ Langfuse 中复杂 AI agent 工作流的可视化表示。Agent 图谱展示追�
 
 相关：MCP Server、Public API、SDK、Langfuse CLI
 
-[了解更多](https://langfuse.com/docs/observability/features/agentic-access)
+[了解更多](observability/features/agentic-access.md)
 
 ### AI 工程循环
 
@@ -59,7 +59,7 @@ Langfuse 中复杂 AI agent 工作流的可视化表示。Agent 图谱展示追�
 
 相关：评估器、评分、在线评估
 
-[了解更多](https://langfuse.com/docs/observability/features/alerts)
+[了解更多](observability/features/alerts.md)
 
 ### 标注队列
 
@@ -69,7 +69,7 @@ Langfuse 中复杂 AI agent 工作流的可视化表示。Agent 图谱展示追�
 
 相关：评分、追踪、会话、在线评估
 
-[了解更多](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)
+[了解更多](evaluation/evaluation-methods/annotation-queues.md)
 
 ### API 密钥
 
@@ -79,7 +79,7 @@ Langfuse 中复杂 AI agent 工作流的可视化表示。Agent 图谱展示追�
 
 相关：项目、组织 API 密钥、Public API、SDK
 
-[了解更多](https://langfuse.com/docs/administration/rbac#api-keys)
+[了解更多](administration/rbac.md#api-密钥)
 
 ## B
 
@@ -91,7 +91,7 @@ Langfuse 中复杂 AI agent 工作流的可视化表示。Agent 图谱展示追�
 
 相关：在线评估、规则、评估器、批量评估
 
-[了解更多](https://langfuse.com/docs/evaluation/core-concepts#backfill-evaluator-scores)
+[了解更多](evaluation/core-concepts.md#对历史观测运行评估器)
 
 ### 基线
 
@@ -103,7 +103,7 @@ Langfuse 中复杂 AI agent 工作流的可视化表示。Agent 图谱展示追�
 
 相关：数据集实验、数据集、评分
 
-[了解更多](https://langfuse.com/docs/evaluation/experiments/compare-experiments)
+[了解更多](evaluation/experiments/compare-experiments.md)
 
 ### 批量评估
 
@@ -113,7 +113,7 @@ Langfuse 中复杂 AI agent 工作流的可视化表示。Agent 图谱展示追�
 
 相关：在线评估、回填、评估器、观测
 
-[了解更多](https://langfuse.com/docs/evaluation/core-concepts#batch-evaluation)
+[了解更多](evaluation/core-concepts.md#批量评估)
 
 ### 计费单位
 
@@ -123,7 +123,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：追踪、观测、评分
 
-[了解更多](https://langfuse.com/docs/administration/billable-units)
+[了解更多](administration/billable-units.md)
 
 ### Blob 存储导出
 
@@ -135,7 +135,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：观测、评分、Public API
 
-[了解更多](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)
+[了解更多](api-and-data-platform/features/export-to-blob-storage.md)
 
 ## C
 
@@ -161,7 +161,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：文本提示词、提示词管理、提示词变量
 
-[了解更多](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)
+[了解更多](prompt-and-skill-management/concepts.md#对话提示词与文本提示词)
 
 ### 代码评估器
 
@@ -171,7 +171,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：评估器、LLM-as-a-Judge、评分、规则
 
-[了解更多](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)
+[了解更多](evaluation/evaluation-methods/code-evaluators.md)
 
 ### 自定义仪表盘
 
@@ -181,7 +181,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：评分、Token、Pulse
 
-[了解更多](https://langfuse.com/docs/metrics/features/custom-dashboards)
+[了解更多](metrics/features/custom-dashboards.md)
 
 ## D
 
@@ -193,7 +193,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：数据集条目、数据集实验、离线评估
 
-[了解更多](https://langfuse.com/docs/evaluation/experiments/datasets)
+[了解更多](evaluation/experiments/datasets.md)
 
 ### 数据集实验
 
@@ -205,7 +205,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：数据集、数据集条目、任务、评分
 
-[了解更多](https://langfuse.com/docs/evaluation/experiments/data-model#datasetrun-experiment-run)
+[了解更多](evaluation/experiments/data-model.md#datasetrun实验运行)
 
 ### 数据集条目
 
@@ -215,7 +215,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：数据集、数据集实验、任务
 
-[了解更多](https://langfuse.com/docs/evaluation/experiments/data-model#datasetitem-object)
+[了解更多](evaluation/experiments/data-model.md#datasetitem-对象)
 
 ### 决策模型评估器
 
@@ -227,7 +227,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：评估器、LLM-as-a-Judge、代码评估器、LLM 连接
 
-[了解更多](https://langfuse.com/docs/evaluation/evaluation-methods/decision-models)
+[了解更多](evaluation/evaluation-methods/decision-models.md)
 
 ## E
 
@@ -251,7 +251,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：项目、追踪、标签
 
-[了解更多](https://langfuse.com/docs/observability/features/environments)
+[了解更多](observability/features/environments.md)
 
 ### 评估方法
 
@@ -261,7 +261,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：评分、LLM-as-a-Judge、标注队列、数据集实验
 
-[了解更多](https://langfuse.com/docs/evaluation/core-concepts#evaluation-methods)
+[了解更多](evaluation/core-concepts.md#评估方法)
 
 ### 评估器
 
@@ -297,7 +297,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：追踪、观测、标签、环境
 
-[了解更多](https://langfuse.com/docs/observability/features/filter-search-bar)
+[了解更多](observability/features/filter-search-bar.md)
 
 ### FIPS 模式
 
@@ -317,7 +317,7 @@ Langfuse Cloud 计价的计量单位。单位数是每个计费周期内摄取�
 
 相关：SDK、追踪、埋点
 
-[了解更多](https://langfuse.com/docs/observability/sdk/instrumentation#client-lifecycle--flushing)
+[了解更多](observability/sdk/instrumentation.md#客户端生命周期与刷新)
 
 ## G
 
@@ -355,7 +355,7 @@ Langfuse 的助手，用自然语言探索项目数据与 Langfuse 工作流。�
 
 相关：MCP Server、追踪、观测、会话
 
-[了解更多](https://langfuse.com/docs/api-and-data-platform/features/halo)
+[了解更多](api-and-data-platform/features/halo.md)
 
 ## I
 
@@ -377,7 +377,7 @@ Langfuse 的助手，用自然语言探索项目数据与 Langfuse 工作流。�
 
 相关：SDK、追踪、观测、刷新
 
-[了解更多](https://langfuse.com/docs/observability/sdk/instrumentation)
+[了解更多](observability/sdk/instrumentation.md)
 
 ## L
 
@@ -389,7 +389,7 @@ Langfuse 的助手，用自然语言探索项目数据与 Langfuse 工作流。�
 
 相关：Public API、MCP Server、Agent 访问、SDK
 
-[了解更多](https://langfuse.com/docs/api-and-data-platform/features/cli)
+[了解更多](api-and-data-platform/features/cli.md)
 
 ### LLM 连接
 
@@ -399,7 +399,7 @@ Langfuse 的助手，用自然语言探索项目数据与 Langfuse 工作流。�
 
 相关：Playground、LLM-as-a-Judge、决策模型评估器
 
-[了解更多](https://langfuse.com/docs/administration/llm-connection)
+[了解更多](administration/llm-connection.md)
 
 ### LLM-as-a-Judge
 
@@ -409,7 +409,7 @@ Langfuse 的助手，用自然语言探索项目数据与 Langfuse 工作流。�
 
 相关：评分、评估器、在线评估、离线评估
 
-[了解更多](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)
+[了解更多](evaluation/evaluation-methods/llm-as-a-judge.md)
 
 ### 日志视图
 
@@ -419,7 +419,7 @@ Langfuse 的助手，用自然语言探索项目数据与 Langfuse 工作流。�
 
 相关：Agent 图谱
 
-[了解更多](https://langfuse.com/docs/observability/overview)
+[了解更多](observability/overview.md)
 
 ## M
 
@@ -431,7 +431,7 @@ Model Context Protocol 服务器，让 AI 工具能够与 Langfuse 数据交互�
 
 相关：Public API、SDK、Langfuse CLI
 
-[了解更多](https://langfuse.com/docs/api-and-data-platform/features/mcp-server)
+[了解更多](api-and-data-platform/features/mcp-server.md)
 
 ### Metrics API
 
@@ -441,7 +441,7 @@ Model Context Protocol 服务器，让 AI 工具能够与 Langfuse 数据交互�
 
 相关：自定义仪表盘、Public API、Token
 
-[了解更多](https://langfuse.com/docs/metrics/features/metrics-api)
+[了解更多](metrics/features/metrics-api.md)
 
 ### 模型定义
 
@@ -451,7 +451,7 @@ Model Context Protocol 服务器，让 AI 工具能够与 Langfuse 数据交互�
 
 相关：Token、Generation、自定义仪表盘
 
-[了解更多](https://langfuse.com/docs/observability/features/token-and-cost-tracking)
+[了解更多](observability/features/token-and-cost-tracking.md)
 
 ## O
 
@@ -463,7 +463,7 @@ Model Context Protocol 服务器，让 AI 工具能够与 Langfuse 数据交互�
 
 相关：追踪、Span、Generation、Event
 
-[了解更多](https://langfuse.com/docs/observability/data-model)
+[了解更多](observability/data-model.md)
 
 ### 离线评估
 
@@ -473,7 +473,7 @@ Model Context Protocol 服务器，让 AI 工具能够与 Langfuse 数据交互�
 
 相关：数据集、在线评估、评分、数据集实验
 
-[了解更多](https://langfuse.com/docs/evaluation/core-concepts#the-evaluation-loop)
+[了解更多](evaluation/core-concepts.md#评估循环)
 
 ### 在线评估
 
@@ -483,7 +483,7 @@ Model Context Protocol 服务器，让 AI 工具能够与 Langfuse 数据交互�
 
 相关：追踪、评分、离线评估、LLM-as-a-Judge
 
-[了解更多](https://langfuse.com/docs/evaluation/get-started/online)
+[了解更多](evaluation/get-started/online.md)
 
 ### OpenTelemetry
 
@@ -505,7 +505,7 @@ Langfuse 中包含项目的顶层实体。组织负责管理计费、团队成�
 
 相关：项目、RBAC
 
-[了解更多](https://langfuse.com/docs/administration/rbac)
+[了解更多](administration/rbac.md)
 
 ### 组织 API 密钥
 
@@ -517,7 +517,7 @@ Langfuse 中包含项目的顶层实体。组织负责管理计费、团队成�
 
 相关：API 密钥、组织、RBAC、LLM 连接
 
-[了解更多](https://langfuse.com/docs/administration/scim-and-org-api)
+[了解更多](administration/scim-and-org-api.md)
 
 ## P
 
@@ -529,7 +529,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：对话提示词、文本提示词、LLM 连接
 
-[了解更多](https://langfuse.com/docs/prompt-management/features/playground)
+[了解更多](prompt-management/features/playground.md)
 
 ### 项目
 
@@ -539,7 +539,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：组织、RBAC、API 密钥、环境
 
-[了解更多](https://langfuse.com/docs/administration/rbac)
+[了解更多](administration/rbac.md)
 
 ### 提示词标签
 
@@ -549,7 +549,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：提示词管理、受保护的提示词标签
 
-[了解更多](https://langfuse.com/docs/prompt-management/features/prompt-version-control)
+[了解更多](prompt-management/features/prompt-version-control.md)
 
 ### 提示词管理
 
@@ -559,7 +559,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：对话提示词、文本提示词、提示词变量、Playground
 
-[了解更多](https://langfuse.com/docs/prompt-management/overview)
+[了解更多](prompt-management/overview.md)
 
 ### 提示词变量
 
@@ -569,7 +569,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：提示词管理、对话提示词、文本提示词
 
-[了解更多](https://langfuse.com/docs/prompt-management/features/variables)
+[了解更多](prompt-management/features/variables.md)
 
 ### 受保护的提示词标签
 
@@ -579,7 +579,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：提示词管理、环境
 
-[了解更多](https://langfuse.com/docs/prompt-management/features/prompt-version-control)
+[了解更多](prompt-management/features/prompt-version-control.md)
 
 ### Public API
 
@@ -589,7 +589,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：SDK、API 密钥、MCP Server、Langfuse CLI
 
-[了解更多](https://langfuse.com/docs/api-and-data-platform/features/public-api)
+[了解更多](api-and-data-platform/features/public-api.md)
 
 ### Pulse
 
@@ -599,7 +599,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：观测、自定义仪表盘
 
-[了解更多](https://langfuse.com/docs/observability/features/pulse)
+[了解更多](observability/features/pulse.md)
 
 ## R
 
@@ -613,7 +613,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：组织、项目
 
-[了解更多](https://langfuse.com/docs/administration/rbac)
+[了解更多](administration/rbac.md)
 
 ### 远程实验
 
@@ -623,7 +623,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：数据集、数据集实验、评分
 
-[了解更多](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk#optional-trigger-sdk-experiment-from-ui)
+[了解更多](evaluation/experiments/experiments-via-sdk.md#可选从-ui-触发-sdk-实验)
 
 ### 检索器
 
@@ -645,7 +645,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：评估器、观测、在线评估、评分
 
-[了解更多](https://langfuse.com/docs/evaluation/core-concepts#evaluators-and-rules)
+[了解更多](evaluation/core-concepts.md#评估器与规则)
 
 ## S
 
@@ -657,7 +657,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：评分配置、评估器、LLM-as-a-Judge、标注队列
 
-[了解更多](https://langfuse.com/docs/evaluation/scores/data-model#scores)
+[了解更多](evaluation/scores/data-model.md#评分)
 
 ### 评分配置
 
@@ -667,7 +667,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：评分、LLM-as-a-Judge
 
-[了解更多](https://langfuse.com/docs/evaluation/scores/data-model#score-config)
+[了解更多](evaluation/scores/data-model.md#评分配置)
 
 ### SDK
 
@@ -679,7 +679,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：埋点、刷新、Public API
 
-[了解更多](https://langfuse.com/docs/observability/sdk/overview)
+[了解更多](observability/sdk/overview.md)
 
 ### 会话
 
@@ -689,7 +689,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：追踪、用户追踪
 
-[了解更多](https://langfuse.com/docs/observability/features/sessions)
+[了解更多](observability/features/sessions.md)
 
 ### Span
 
@@ -713,7 +713,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：追踪、环境
 
-[了解更多](https://langfuse.com/docs/observability/features/tags)
+[了解更多](observability/features/tags.md)
 
 ### 任务
 
@@ -723,7 +723,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：数据集、数据集条目、数据集实验
 
-[了解更多](https://langfuse.com/docs/evaluation/experiments/data-model#task)
+[了解更多](evaluation/experiments/data-model.md#任务)
 
 ### 文本提示词
 
@@ -735,7 +735,7 @@ LLM Playground，你可以直接在 Langfuse 中测试、迭代并对比不同�
 
 相关：对话提示词、提示词管理、提示词变量
 
-[了解更多](https://langfuse.com/docs/prompt-and-skill-management/concepts#text-vs-chat-prompts)
+[了解更多](prompt-and-skill-management/concepts.md#对话提示词与文本提示词)
 
 ### Token
 
@@ -745,7 +745,7 @@ LLM 处理文本的基本单位。根据模型的分词器不同，token 可以�
 
 相关：Generation、自定义仪表盘
 
-[了解更多](https://langfuse.com/docs/observability/features/token-and-cost-tracking)
+[了解更多](observability/features/token-and-cost-tracking.md)
 
 ### 工具
 
@@ -767,7 +767,7 @@ LLM 应用中的一次请求或操作。追踪包含整体输入、输出与元�
 
 相关：观测、会话、Span、Generation
 
-[了解更多](https://langfuse.com/docs/observability/data-model)
+[了解更多](observability/data-model.md)
 
 ### 追踪（Tracing）
 
@@ -777,7 +777,7 @@ LLM 应用中的一次请求或操作。追踪包含整体输入、输出与元�
 
 相关：追踪、埋点、SDK
 
-[了解更多](https://langfuse.com/docs/observability/overview)
+[了解更多](observability/overview.md)
 
 ## U
 
@@ -789,4 +789,4 @@ LLM 应用中的一次请求或操作。追踪包含整体输入、输出与元�
 
 相关：追踪、会话
 
-[了解更多](https://langfuse.com/docs/observability/features/users)
+[了解更多](observability/features/users.md)

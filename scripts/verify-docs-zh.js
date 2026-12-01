@@ -8,6 +8,10 @@
   contents, link targets, image targets, inline code spans, tables, and JSX tag
   order. This script compares both files on those axes and fails loudly.
 
+  Links to other docs pages are compared by the page they point at, not by
+  spelling: docs-zh uses relative links between translated files, and an
+  anchor must follow the heading it pointed at (see scripts/lib/docs-zh-links.js).
+
   Usage:
     node scripts/verify-docs-zh.js                 # check every translated file
     node scripts/verify-docs-zh.js docs-zh/a.md …  # check specific files
@@ -17,7 +21,12 @@
 
 const fs = require("fs");
 const path = require("path");
-const { createRequire } = require("module");
+const {
+  canonicalLink,
+  pageForTarget,
+  sourceAnchorIndex,
+  translatedSlugAt,
+} = require("./lib/docs-zh-links.js");
 
 const ROOT = process.cwd();
 // docs-zh/ mirrors the /docs URL space: docs-zh/observability/overview.md is
@@ -91,16 +100,14 @@ function splitFrontmatter(text) {
 }
 
 /** Structural fingerprint of a Markdown page. */
-function fingerprint(raw) {
+function fingerprint(raw, rel) {
   const text = normalize(raw);
   const { keys, body } = splitFrontmatter(text);
   const parts = segments(body);
 
   const headings = [];
-  const headingTexts = [];
   const fences = [];
   const links = [];
-  const anchors = [];
   const images = [];
   const inlineCode = [];
   const jsxTags = [];
@@ -119,10 +126,7 @@ function fingerprint(raw) {
     let tableCols = null;
     for (const line of lines) {
       const heading = line.match(/^(#{1,6})\s+(.*)$/);
-      if (heading) {
-        headings.push(heading[1].length);
-        headingTexts.push(heading[2]);
-      }
+      if (heading) headings.push(heading[1].length);
 
       if (/^\s*\|.*\|\s*$/.test(line)) {
         const cols = line
@@ -143,10 +147,11 @@ function fingerprint(raw) {
       for (const m of line.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g))
         images.push(m[1]);
       for (const m of line.matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]+)/g)) {
-        // In-page anchors are validated against the translated headings, not
-        // compared verbatim: translating a heading changes its slug.
-        if (m[1].startsWith("#")) anchors.push(m[1]);
-        else links.push(m[1]);
+        // In-page anchors and links between docs pages are compared by the
+        // page they point at plus the heading they target, not verbatim:
+        // translating a heading changes its slug, and a link to another
+        // translated page becomes a relative path.
+        links.push({ href: m[1], ...canonicalLink(m[1], rel) });
       }
       const withoutLinks = line
         .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
@@ -161,10 +166,8 @@ function fingerprint(raw) {
   return {
     keys,
     headings,
-    headingTexts,
     fences,
     links,
-    anchors,
     images,
     inlineCode,
     jsxTags,
@@ -180,20 +183,6 @@ function firstDiff(a, b) {
     }
   }
   return null;
-}
-
-/**
- * GitHub/fumadocs heading slugs for a list of heading texts. Translating a
- * heading changes its slug, so in-page anchors are checked against these.
- */
-function slugsFor(headingTexts) {
-  const GithubSlugger = createRequire(
-    require.resolve("fumadocs-core/package.json"),
-  )("github-slugger").default;
-  const slugger = new GithubSlugger();
-  return headingTexts.map((text) =>
-    slugger.slug(text.replace(/\s*\[#[a-z0-9-]+\]\s*$/, "").trim()),
-  );
 }
 
 /** Prose lines that stayed entirely English. */
@@ -268,8 +257,8 @@ function checkOne(rel, { quiet = false } = {}) {
 
   const english = fs.readFileSync(englishPath, "utf8");
   const chinese = fs.readFileSync(chinesePath, "utf8");
-  const a = fingerprint(english);
-  const b = fingerprint(chinese);
+  const a = fingerprint(english, rel);
+  const b = fingerprint(chinese, rel);
 
   if (a.keys.join(",") !== b.keys.join(",")) {
     problems.push(
@@ -297,42 +286,61 @@ function checkOne(rel, { quiet = false } = {}) {
     );
     if (bodyDiff) problems.push(`code block contents changed: ${bodyDiff}`);
   }
-  const linkDiff = firstDiff(a.links, b.links);
+  const linkDiff = firstDiff(
+    a.links.map((l) => l.target),
+    b.links.map((l) => l.target),
+  );
   if (linkDiff) problems.push(`link targets: ${linkDiff}`);
-  if (a.anchors.length !== b.anchors.length) {
-    problems.push(
-      `in-page anchors: source=${a.anchors.length} translation=${b.anchors.length}`,
-    );
-  } else {
-    // Each in-page anchor must be remapped to the slug of the heading it
-    // pointed at in the source, in the same order. A translated heading
-    // changes its slug, so keeping the English anchor breaks the link.
-    const sourceSlugs = slugsFor(a.headingTexts);
-    const translationSlugs = slugsFor(b.headingTexts);
-    const resolved = a.anchors.map((anchor, index) => {
-      const sourceHeading = sourceSlugs.indexOf(anchor.slice(1));
-      const target = b.anchors[index];
-      const translatedHeading = translationSlugs.indexOf(target.slice(1));
-      return { anchor, target, sourceHeading, translatedHeading };
-    });
-    for (const item of resolved) {
-      if (item.sourceHeading === -1) {
-        // Anchors that target UI (for example a sidebar folder id) have no
-        // heading to track. They must be preserved verbatim.
-        if (item.target !== item.anchor) {
-          problems.push(
-            `anchor ${item.anchor} points outside headings and must stay unchanged, found ${item.target}`,
-          );
-        }
-      } else if (item.translatedHeading === -1) {
+  for (const link of b.links) {
+    // A relative link must name a file that exists in the translation tree,
+    // otherwise the rewrite points at nothing.
+    if (/^[a-z][a-z0-9+.-]*:/i.test(link.href) || link.href.startsWith("/"))
+      continue;
+    const page = pageForTarget(link.target);
+    if (!page) {
+      problems.push(`link ${link.href} resolves outside docs-zh`);
+      continue;
+    }
+    if (!fs.existsSync(path.join(OUT_DIR, page))) {
+      problems.push(`link ${link.href} points at missing page ${page}`);
+    }
+  }
+  for (let i = 0; i < Math.min(a.links.length, b.links.length); i += 1) {
+    const sourceLink = a.links[i];
+    const link = b.links[i];
+    if (sourceLink.target !== link.target) continue;
+    const page = pageForTarget(link.target);
+    if (!page || !fs.existsSync(path.join(OUT_DIR, page))) continue;
+    // A link to a translated page must be written as a relative link between
+    // the translated files, not as an absolute langfuse.com/docs URL.
+    if (/^https?:\/\//.test(link.href)) {
+      problems.push(
+        `link ${link.href} points at translated page ${page} but must be a relative link`,
+      );
+      continue;
+    }
+    // Each link must keep pointing at the same page and at the heading it
+    // pointed at in the source. Translating a heading changes its slug, so
+    // the fragment follows the translation; an anchor with no matching
+    // heading in the source (a stale link, or an id that only the UI owns)
+    // has nothing to follow and must stay verbatim.
+    const sourceHeading = sourceLink.fragment
+      ? sourceAnchorIndex(page, sourceLink.fragment)
+      : null;
+    if (sourceLink.fragment && sourceHeading === -1) {
+      if (link.fragment !== sourceLink.fragment) {
         problems.push(
-          `anchor ${item.target} matches no translated heading (should point at heading #${item.sourceHeading})`,
-        );
-      } else if (item.sourceHeading !== item.translatedHeading) {
-        problems.push(
-          `anchor ${item.target} points at heading #${item.translatedHeading}, but the source anchor ${item.anchor} points at heading #${item.sourceHeading}`,
+          `link ${link.href}: anchor #${sourceLink.fragment} matches no heading on ${page} and must stay unchanged, found #${link.fragment}`,
         );
       }
+      continue;
+    }
+    const expected =
+      sourceHeading === null ? null : translatedSlugAt(page, sourceHeading);
+    if (link.fragment !== expected) {
+      problems.push(
+        `link ${link.href}: expected ${expected === null ? "no fragment" : `#${expected}`} for ${page}${sourceLink.fragment ? `#${sourceLink.fragment}` : ""}, found ${link.fragment === null ? "no fragment" : `#${link.fragment}`}`,
+      );
     }
   }
   const imageDiff = firstDiff(a.images, b.images);

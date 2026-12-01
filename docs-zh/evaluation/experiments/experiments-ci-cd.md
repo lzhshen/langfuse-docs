@@ -9,9 +9,9 @@ description: 在 CI 中运行 Langfuse 实验，在上线前拦住变更。
 
 流程如下：
 
-1. 创建一个 [Langfuse 数据集](https://langfuse.com/docs/evaluation/experiments/datasets)，放入你的测试用例。
-2. 用 [Python 或 JS/TS SDK](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk) 编写实验，用数据集测试你的应用。
-3. 添加[评估器](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk#evaluators)，为任务输出打分。
+1. 创建一个 [Langfuse 数据集](datasets.md)，放入你的测试用例。
+2. 用 [Python 或 JS/TS SDK](experiments-via-sdk.md) 编写实验，用数据集测试你的应用。
+3. 添加[评估器](experiments-via-sdk.md#评估器)，为任务输出打分。
 4. 当评分违反阈值时抛出 `RegressionError`。
 5. 创建一个 GitHub Actions 工作流，用 [langfuse/experiment-action](https://github.com/langfuse/experiment-action) 运行该脚本。
 
@@ -146,7 +146,7 @@ export async function experiment(context: RunnerContext) {
 | ------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `langfuse_public_key`          | 是       | SDK 客户端使用的 Langfuse 公钥。将其存为 [GitHub secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)。                                                           |
 | `langfuse_secret_key`          | 是       | SDK 客户端使用的 Langfuse 私钥。将其存为 [GitHub secret](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)。                                                           |
-| `langfuse_base_url`            | 否       | Langfuse 主机地址。默认值为 `https://cloud.langfuse.com`；如果你使用其他 Langfuse 实例，见[区域与自托管 URL](https://langfuse.com/docs/api-and-data-platform/features/public-api#public-api)。                        |
+| `langfuse_base_url`            | 否       | Langfuse 主机地址。默认值为 `https://cloud.langfuse.com`；如果你使用其他 Langfuse 实例，见[区域与自托管 URL](../../api-and-data-platform/features/public-api.md#公共-api)。                                           |
 | `experiment_path`              | 是       | 实验脚本文件、包含实验脚本的目录或 glob 模式的路径。支持 Python、TypeScript 和 JavaScript。                                                                                                                           |
 | `dataset_name`                 | 否       | 由 action 加载并通过 `RunnerContext` 提供给 SDK 的 Langfuse 数据集。若省略，脚本必须自行提供数据。                                                                                                                    |
 | `dataset_version`              | 否       | 可选的时间戳，用于固定数据集版本，让 CI 运行可复现。默认使用最新的数据集版本。                                                                                                                                        |
@@ -358,7 +358,7 @@ async function avgAccuracy({
 
 聚合阈值可能漏掉新近失败的用例。例如，一个候选实现修复了两个用例、弄坏了一个，平均分反而更高，但被弄坏的那个用例可能是发布阻断项。
 
-在代码仓库中保留一个经过评审的基线产物。从一次完整运行生成它，在[对比实验](https://langfuse.com/docs/evaluation/experiments/compare-experiments)中评审其输出，并通过正常的代码评审来批准变更。保存数据集版本、评估器版本、源运行标识，以及每个用例的通过或失败判定。绝不要自动从被测的候选实现生成已批准的产物。
+在代码仓库中保留一个经过评审的基线产物。从一次完整运行生成它，在[对比实验](compare-experiments.md)中评审其输出，并通过正常的代码评审来批准变更。保存数据集版本、评估器版本、源运行标识，以及每个用例的通过或失败判定。绝不要自动从被测的候选实现生成已批准的产物。
 
 ```json title="experiments/approved-baseline.json"
 {

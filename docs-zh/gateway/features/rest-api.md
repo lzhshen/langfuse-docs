@@ -32,7 +32,7 @@ description: Langfuse AI Gateway 的基础 URL、认证与端点，包括 models
 
 ## 认证
 
-每个端点都需要一个[网关 API 密钥](https://langfuse.com/docs/gateway/features/api-keys)：
+每个端点都需要一个[网关 API 密钥](api-keys.md)：
 
 - **OpenAI 路由：** `Authorization: Bearer <gateway key>`
 - **Anthropic 路由：** `x-api-key: <gateway key>`，或一个 Bearer token。如果两者都发送，它们的值必须相同。
@@ -51,7 +51,7 @@ description: Langfuse AI Gateway 的基础 URL、认证与端点，包括 models
 | `POST /anthropic/v1/messages`              | [创建消息](https://platform.claude.com/docs/en/api/messages/create)                                                |
 | `POST /anthropic/v1/messages/count_tokens` | [统计 token 数](https://platform.claude.com/docs/en/api/messages/count_tokens)                                     |
 
-models 端点返回你的密钥可以调用的模型，其 ID 形如 `<connection>:<model>`（参见[模型 ID](https://langfuse.com/docs/gateway/features/models#model-ids)）。网关不在不同格式之间做转换，所以每个端点都需要一个支持其 API 格式的提供商连接。
+models 端点返回你的密钥可以调用的模型，其 ID 形如 `<connection>:<model>`（参见[模型 ID](models.md#模型-id)）。网关不在不同格式之间做转换，所以每个端点都需要一个支持其 API 格式的提供商连接。
 
 其他路径返回 `404`，包括 websockets 和 realtime API。请求体必须
 未压缩：`Content-Encoding` 不是 `identity` 时，请求会以 `415`

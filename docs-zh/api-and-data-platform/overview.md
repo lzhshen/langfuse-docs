@@ -30,32 +30,32 @@ graph LR
 
 根据你想构建的内容选择数据访问路径：
 
-| Goal                                                                                                | Recommended path                                                                                                                         |
-| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 在终端或编码 agent 中使用 Langfuse                                                                  | [CLI](https://langfuse.com/docs/api-and-data-platform/features/cli)                                                                      |
-| 接入无法执行 shell 命令的 AI 工具                                                                   | [MCP Server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server)                                                        |
-| 在 Langfuse UI 中浏览项目数据并执行操作                                                             | [Halo](https://langfuse.com/docs/api-and-data-platform/features/halo)                                                                    |
-| 查询聚合的成本、用量、延迟、数据量或评分指标                                                        | [Metrics API v2](https://langfuse.com/docs/metrics/features/metrics-api#v2)                                                              |
-| 获取实验运行、实验条目与评估评分                                                                    | [Experiments API](https://langfuse.com/docs/api-and-data-platform/features/public-api#experiments)                                       |
-| 获取行级[观测](https://langfuse.com/docs/observability/data-model#observations-traces-and-sessions) | [Observations API v2](https://langfuse.com/docs/api-and-data-platform/features/public-api#v2)                                            |
-| 在 Python 或 JS/TS 中调用 API                                                                       | [通过 SDK 查询](https://langfuse.com/docs/api-and-data-platform/features/query-via-sdk)                                                  |
-| 按计划导出大量数据                                                                                  | [Blob Storage 导出](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)                                     |
-| 下载一次性的筛选导出                                                                                | [从 UI 导出](https://langfuse.com/docs/api-and-data-platform/features/export-from-ui)                                                    |
-| 管理提示词、数据集、项目与其他资源                                                                  | [Public API](https://langfuse.com/docs/api-and-data-platform/features/public-api)                                                        |
-| 从机器可读的规格生成客户端或查看 schema                                                             | [OpenAPI 规格](https://cloud.langfuse.com/generated/api/openapi.yml)（自托管 v4.36.0+：`/api/openapi.yaml`，交互式参考位于 `/api/docs`） |
+| Goal                                                          | Recommended path                                                                                                                         |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 在终端或编码 agent 中使用 Langfuse                            | [CLI](features/cli.md)                                                                                                                   |
+| 接入无法执行 shell 命令的 AI 工具                             | [MCP Server](features/mcp-server.md)                                                                                                     |
+| 在 Langfuse UI 中浏览项目数据并执行操作                       | [Halo](features/halo.md)                                                                                                                 |
+| 查询聚合的成本、用量、延迟、数据量或评分指标                  | [Metrics API v2](../metrics/features/metrics-api.md#metrics-api-v2)                                                                      |
+| 获取实验运行、实验条目与评估评分                              | [Experiments API](features/public-api.md#experiments-api)                                                                                |
+| 获取行级[观测](../observability/data-model.md#观测追踪与会话) | [Observations API v2](features/public-api.md#observations-api-v2)                                                                        |
+| 在 Python 或 JS/TS 中调用 API                                 | [通过 SDK 查询](features/query-via-sdk.md)                                                                                               |
+| 按计划导出大量数据                                            | [Blob Storage 导出](features/export-to-blob-storage.md)                                                                                  |
+| 下载一次性的筛选导出                                          | [从 UI 导出](features/export-from-ui.md)                                                                                                 |
+| 管理提示词、数据集、项目与其他资源                            | [Public API](features/public-api.md)                                                                                                     |
+| 从机器可读的规格生成客户端或查看 schema                       | [OpenAPI 规格](https://cloud.langfuse.com/generated/api/openapi.yml)（自托管 v4.36.0+：`/api/openapi.yaml`，交互式参考位于 `/api/docs`） |
 
 ## 功能
 
 - [Langfuse for Agents](https://langfuse.com/agents)
-- [CLI](https://langfuse.com/docs/api-and-data-platform/features/cli)
-- [MCP Server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server)
-- [Halo](https://langfuse.com/docs/api-and-data-platform/features/halo)
-- [Public API](https://langfuse.com/docs/api-and-data-platform/features/public-api)
-- [通过 SDK 查询](https://langfuse.com/docs/api-and-data-platform/features/query-via-sdk)
-- [Observations API](https://langfuse.com/docs/api-and-data-platform/features/public-api#v2)
-- [Experiments API](https://langfuse.com/docs/api-and-data-platform/features/public-api#experiments)
-- [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api)
-- [从 UI 导出](https://langfuse.com/docs/api-and-data-platform/features/export-from-ui)
-- [导出到 Blob Storage](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)
+- [CLI](features/cli.md)
+- [MCP Server](features/mcp-server.md)
+- [Halo](features/halo.md)
+- [Public API](features/public-api.md)
+- [通过 SDK 查询](features/query-via-sdk.md)
+- [Observations API](features/public-api.md#observations-api-v2)
+- [Experiments API](features/public-api.md#experiments-api)
+- [Metrics API](../metrics/features/metrics-api.md)
+- [从 UI 导出](features/export-from-ui.md)
+- [导出到 Blob Storage](features/export-to-blob-storage.md)
 - [导出到 PostHog](https://langfuse.com/integrations/analytics/posthog)
 - [导出到 Mixpanel](https://langfuse.com/integrations/analytics/mixpanel)

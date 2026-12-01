@@ -5,7 +5,7 @@ description: 了解计费单元如何计算，并监控整个组织与单个项�
 
 # 计费单元
 
-Langfuse 的[定价](https://langfuse.com/pricing)基于每个计费周期的计费单元数量。每条[追踪或观测](https://langfuse.com/docs/observability/data-model#observations-and-traces)、每个[评分](https://langfuse.com/docs/evaluation/scores/data-model#scores)或每份 [Topics 分面摘要](https://langfuse.com/docs/observability/features/topics#models-and-costs)都计为一个单元。
+Langfuse 的[定价](https://langfuse.com/pricing)基于每个计费周期的计费单元数量。每条[追踪或观测](../observability/data-model.md#观测与追踪)、每个[评分](../evaluation/scores/data-model.md#评分)或每份 [Topics 分面摘要](https://langfuse.com/docs/observability/features/topics#models-and-costs)都计为一个单元。
 
 `Units` = `Count of Traces` + `Count of Observations` + `Count of Scores` + `Count of Facet Summaries`
 
@@ -38,7 +38,7 @@ Langfuse 的[定价](https://langfuse.com/pricing)基于每个计费周期的计
 
 ### 查看单个项目内的用量
 
-打开你有权限访问的项目，进入 **Dashboards**，选择 **Langfuse Usage Management**，它是 Langfuse 的[精选仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)之一。该视图只统计该项目的单元数量。
+打开你有权限访问的项目，进入 **Dashboards**，选择 **Langfuse Usage Management**，它是 Langfuse 的[精选仪表盘](../metrics/features/custom-dashboards.md)之一。该视图只统计该项目的单元数量。
 
 要估算一个月内的用量，选择最近 30 天，并把 **Total Trace Count**、**Total Observation Count** 与 **Total Score Count** 相加（包含数值型与分类型评分组件）。如果该项目使用了 Topics，还要加上同一时间段内组织用量明细中的分面摘要。
 
@@ -50,7 +50,7 @@ Langfuse 的[定价](https://langfuse.com/pricing)基于每个计费周期的计
 
 </Steps>
 
-在 Langfuse Cloud 上，你还可以配置[支出提醒](https://langfuse.com/docs/administration/spend-alerts)，当组织的账单超过金额阈值时接收邮件通知。
+在 Langfuse Cloud 上，你还可以配置[支出提醒](spend-alerts.md)，当组织的账单超过金额阈值时接收邮件通知。
 
 ## 常见问题
 

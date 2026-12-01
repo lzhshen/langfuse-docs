@@ -139,4 +139,4 @@ const scoringTraceId = await createTraceId(externalId);
 
 设置 parentSpanContext 会让新建的 span 脱离当前活动 span 上下文，因为它不再从上下文中的当前活动 span 继承。
 
-更多细节见 [Langfuse SDK 埋点文档](https://langfuse.com/docs/observability/sdk/instrumentation#trace-ids)。
+更多细节见 [Langfuse SDK 埋点文档](../sdk/instrumentation.md#追踪与观测-id)。

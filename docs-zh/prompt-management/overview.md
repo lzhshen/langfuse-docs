@@ -22,18 +22,18 @@ description: 在 Langfuse（开源）中管理与版本化你的提示词。获�
 
 ### 没有延迟，也没有可用性风险
 
-**Langfuse 提示词管理不会给你的应用增加延迟**。提示词由 SDK 缓存在客户端，因此获取提示词就像从内存读取一样快。详见[缓存文档](https://langfuse.com/docs/prompt-management/features/caching)。
+**Langfuse 提示词管理不会给你的应用增加延迟**。提示词由 SDK 缓存在客户端，因此获取提示词就像从内存读取一样快。详见[缓存文档](features/caching.md)。
 
 ## 快速开始
 
-先从[添加你的第一个提示词](https://langfuse.com/docs/prompt-management/get-started)到 Langfuse 开始，再把它接入你的应用。你可以在 UI 中从零创建提示词，也可以从应用中导入已有提示词。
+先从[添加你的第一个提示词](get-started.md)到 Langfuse 开始，再把它接入你的应用。你可以在 UI 中从零创建提示词，也可以从应用中导入已有提示词。
 
-花点时间了解核心概念：[提示词类型、版本控制、标签与配置](https://langfuse.com/docs/prompt-and-skill-management/concepts)。
+花点时间了解核心概念：[提示词类型、版本控制、标签与配置](../prompt-and-skill-management/concepts.md)。
 
 当提示词已经在 Langfuse 中并在应用里使用时，你可以做以下几件事，充分发挥 Langfuse 提示词管理的价值：
 
 - [把提示词关联到追踪](https://langfuse.com/docs/prompt-management/features/link-to-traces)，按提示词版本分析表现
-- [使用版本控制与标签](https://langfuse.com/docs/prompt-management/features/prompt-version-control)，管理跨环境的部署
+- [使用版本控制与标签](features/prompt-version-control.md)，管理跨环境的部署
 
 想找特定主题？在 _Features_ 下查看相应指南。
 

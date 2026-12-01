@@ -291,7 +291,7 @@ Collector 侧掩码发生在遥测离开应用之后。把 Collector 部署在�
 
 ## 相关资源
 
-- [数据保留](https://langfuse.com/docs/administration/data-retention) - 在配置的保留期之后自动删除追踪、观测、评分与媒体资源。
-- [数据删除](https://langfuse.com/docs/administration/data-deletion) - 手动删除单条或批量的追踪。
+- [数据保留](../../administration/data-retention.md) - 在配置的保留期之后自动删除追踪、观测、评分与媒体资源。
+- [数据删除](../../administration/data-deletion.md) - 手动删除单条或批量的追踪。
 
 ## GitHub 讨论

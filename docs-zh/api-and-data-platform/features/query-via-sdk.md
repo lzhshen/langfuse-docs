@@ -76,7 +76,7 @@ observations = langfuse.api.observations.get_many(
 
 ### 指标
 
-完整的查询 schema、支持的维度、过滤条件与示例，见 [Metrics API v2 文档](https://langfuse.com/docs/metrics/features/metrics-api#v2)。
+完整的查询 schema、支持的维度、过滤条件与示例，见 [Metrics API v2 文档](../../metrics/features/metrics-api.md#metrics-api-v2)。
 
 ```python
 query = """
@@ -128,7 +128,7 @@ scores = langfuse.api.scores.get_many(score_ids="ScoreId")
 
 提示词：
 
-获取提示词请参考[提示词管理文档](https://langfuse.com/docs/prompt-management/get-started)。
+获取提示词请参考[提示词管理文档](../../prompt-management/get-started.md)。
 
 数据集：
 
@@ -151,7 +151,7 @@ observations = await langfuse.async_api.observations.get_many(
 metrics = await langfuse.async_api.metrics.metrics(query = query)
 ```
 
-行级观测的过滤、字段选择与游标分页，见 [Observations API v2 文档](https://langfuse.com/docs/api-and-data-platform/features/public-api#v2)。
+行级观测的过滤、字段选择与游标分页，见 [Observations API v2 文档](public-api.md#observations-api-v2)。
 
 **JS/TS SDK**
 
@@ -180,11 +180,11 @@ const observations = await langfuse.api.observations.getMany({
 
 用 `traceId` 获取属于单条追踪的观测。需要时，用响应中的 `parentObservationId` 重建观测树。
 
-行级观测的过滤、字段选择与游标分页，见 [Observations API v2 文档](https://langfuse.com/docs/api-and-data-platform/features/public-api#v2)。
+行级观测的过滤、字段选择与游标分页，见 [Observations API v2 文档](public-api.md#observations-api-v2)。
 
 ### 指标
 
-完整的查询 schema、支持的维度、过滤条件与示例，见 [Metrics API v2 文档](https://langfuse.com/docs/metrics/features/metrics-api#v2)。
+完整的查询 schema、支持的维度、过滤条件与示例，见 [Metrics API v2 文档](../../metrics/features/metrics-api.md#metrics-api-v2)。
 
 ```ts
 const query = {
@@ -239,7 +239,7 @@ const scores = await langfuse.api.scores.getMany();
 
 提示词：
 
-获取提示词请参考[提示词管理文档](https://langfuse.com/docs/prompt-management/get-started)。
+获取提示词请参考[提示词管理文档](../../prompt-management/get-started.md)。
 
 数据集：
 
@@ -254,8 +254,8 @@ const scores = await langfuse.api.scores.getMany();
 
 ## 相关资源
 
-- 要把现有的追踪或观测读取迁移到 v2，见 [Observations API v2](https://langfuse.com/docs/api-and-data-platform/features/public-api#v2)。
+- 要把现有的追踪或观测读取迁移到 v2，见 [Observations API v2](public-api.md#observations-api-v2)。
 - 要把现有的评分读取迁移到 v3，见[已弃用 API 的迁移](https://langfuse.com/faq/all/deprecated-api-migration#scores)。
-- 要把现有的指标查询迁移到 v2，见 [Metrics API v2](https://langfuse.com/docs/metrics/features/metrics-api#v2)。
-- 大规模数据导出（例如，用于微调或分析的全部追踪）建议使用 [Blob Storage 导出](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)，按计划自动把数据同步到 S3、GCS 或 Azure，而不是在 API 上不断翻页。
-- 要在 Langfuse UI 中手动导出筛选后的数据，见[从 UI 导出](https://langfuse.com/docs/api-and-data-platform/features/export-from-ui)。
+- 要把现有的指标查询迁移到 v2，见 [Metrics API v2](../../metrics/features/metrics-api.md#metrics-api-v2)。
+- 大规模数据导出（例如，用于微调或分析的全部追踪）建议使用 [Blob Storage 导出](export-to-blob-storage.md)，按计划自动把数据同步到 S3、GCS 或 Azure，而不是在 API 上不断翻页。
+- 要在 Langfuse UI 中手动导出筛选后的数据，见[从 UI 导出](export-from-ui.md)。

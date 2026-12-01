@@ -147,7 +147,7 @@ Azure 集成使用存储账号名和账号密钥认证。账号密钥授予对�
 | Enterprise  | 可用               |
 | Self Hosted | Enterprise Edition |
 
-对 Amazon S3，Langfuse 可以扮演你 AWS 账号中的 IAM 角色，而不用保存访问密钥。Langfuse 通过自身的跨账号角色扮演你的角色，并传入该集成独有的外部 ID。访问密钥仍然受支持，并且是默认方式。[外部媒体存储](https://langfuse.com/docs/observability/features/multi-modality#external-s3-media-iam-role) 也提供同样的选项。
+对 Amazon S3，Langfuse 可以扮演你 AWS 账号中的 IAM 角色，而不用保存访问密钥。Langfuse 通过自身的跨账号角色扮演你的角色，并传入该集成独有的外部 ID。访问密钥仍然受支持，并且是默认方式。[外部媒体存储](../../observability/features/multi-modality.md#使用访问密钥或-iam-角色认证) 也提供同样的选项。
 
 要通过[公共 API](#通过-api-配置)配置导出，把 `authType` 设为 `ROLE_ARN` 并提供 `roleArn`。响应中会包含 `crossAccountRoleArn` 和 `externalId`，把它们加入你角色的信任策略。
 
@@ -283,7 +283,7 @@ Langfuse Cloud 上，剩余的旧版导出会在 2026 年 11 月 16 日（2026-1
 
 这只会为后续窗口写入 `observations/` 和 `observations_v2/`；不会回填更早的导出。让两个使用方同时运行，直到新的一个验证通过，然后继续第 2 步。
 
-不要把两种观测布局加载到同一个生产数据集。如果该选项不可用，请查看[导出兼容性矩阵](https://langfuse.com/docs/compatibility#filter-exports)。
+不要把两种观测布局加载到同一个生产数据集。如果该选项不可用，请查看[导出兼容性矩阵](../../compatibility.md#filter-exports)。
 
 **切换检查**
 
@@ -372,33 +372,33 @@ Langfuse Cloud 上，剩余的旧版导出会在 2026 年 11 月 16 日（2026-1
 
 <span id="scores" />
 
-评分总是被导出。前十六个字段始终包含；其余字段仅在选择其[评分字段组](#字段选择)时出现。数据类型为 `NUMERIC`、`BOOLEAN`、`CATEGORICAL` 或 `TEXT` 的评分会被导出；[修正](https://langfuse.com/docs/observability/features/corrections)（数据类型 `CORRECTION`）不会被导出。
+评分总是被导出。前十六个字段始终包含；其余字段仅在选择其[评分字段组](#字段选择)时出现。数据类型为 `NUMERIC`、`BOOLEAN`、`CATEGORICAL` 或 `TEXT` 的评分会被导出；[修正](../../observability/features/corrections.md)（数据类型 `CORRECTION`）不会被导出。
 
-| 字段                 | 类型                     | 说明                                                                                                            |
-| -------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `id`                 | string                   | 唯一的评分标识符。                                                                                              |
-| `timestamp`          | string (timestamp)       | 评分创建时间。                                                                                                  |
-| `project_id`         | string                   | Langfuse 项目标识符。                                                                                           |
-| `environment`        | string                   | 环境标签。                                                                                                      |
-| `trace_id`           | string 或 null           | 关联的 trace 标识符。                                                                                           |
-| `observation_id`     | string 或 null           | 关联的观测标识符。                                                                                              |
-| `session_id`         | string 或 null           | 关联的会话标识符。                                                                                              |
-| `dataset_run_id`     | string 或 null           | 关联的数据集实验标识符。                                                                                        |
-| `name`               | string                   | 评分名称。                                                                                                      |
-| `value`              | number                   | 数值；`TEXT` 类型的评分使用 `0`。                                                                               |
-| `source`             | string                   | `API`、`ANNOTATION` 或 `EVAL`。                                                                                 |
-| `comment`            | string 或 null           | 可选的评论或评估器推理。                                                                                        |
-| `data_type`          | string                   | `NUMERIC`、`BOOLEAN`、`CATEGORICAL` 或 `TEXT`。                                                                 |
-| `string_value`       | string 或 null           | 类别标签或文本值；数值评分时为 null。                                                                           |
-| `created_at`         | string (timestamp)       | 行的创建时间。                                                                                                  |
-| `updated_at`         | string (timestamp)       | 行的最后更新时间。                                                                                              |
-| `metadata`           | object (string → string) | 用户提供的评分元数据。组：`score_metadata`。                                                                    |
-| `author_user_id`     | string 或 null           | 创建该评分的 Langfuse 用户，例如在标注中。组：`score_provenance`。                                              |
-| `config_id`          | string 或 null           | [评分配置](https://langfuse.com/docs/evaluation/scores/data-model#score-config)标识符。组：`score_provenance`。 |
-| `queue_id`           | string 或 null           | 标注队列标识符。组：`score_provenance`。                                                                        |
-| `evaluator_id`       | string                   | 评估器标识符；非评估器创建的评分为空。组：`score_provenance`。                                                  |
-| `evaluation_rule_id` | string                   | 评估规则标识符；非评估器创建的评分为空。组：`score_provenance`。                                                |
-| `execution_trace_id` | string 或 null           | 生成该评分的 LLM-as-a-Judge 执行的 trace。组：`score_provenance`。                                              |
+| 字段                 | 类型                     | 说明                                                                                       |
+| -------------------- | ------------------------ | ------------------------------------------------------------------------------------------ |
+| `id`                 | string                   | 唯一的评分标识符。                                                                         |
+| `timestamp`          | string (timestamp)       | 评分创建时间。                                                                             |
+| `project_id`         | string                   | Langfuse 项目标识符。                                                                      |
+| `environment`        | string                   | 环境标签。                                                                                 |
+| `trace_id`           | string 或 null           | 关联的 trace 标识符。                                                                      |
+| `observation_id`     | string 或 null           | 关联的观测标识符。                                                                         |
+| `session_id`         | string 或 null           | 关联的会话标识符。                                                                         |
+| `dataset_run_id`     | string 或 null           | 关联的数据集实验标识符。                                                                   |
+| `name`               | string                   | 评分名称。                                                                                 |
+| `value`              | number                   | 数值；`TEXT` 类型的评分使用 `0`。                                                          |
+| `source`             | string                   | `API`、`ANNOTATION` 或 `EVAL`。                                                            |
+| `comment`            | string 或 null           | 可选的评论或评估器推理。                                                                   |
+| `data_type`          | string                   | `NUMERIC`、`BOOLEAN`、`CATEGORICAL` 或 `TEXT`。                                            |
+| `string_value`       | string 或 null           | 类别标签或文本值；数值评分时为 null。                                                      |
+| `created_at`         | string (timestamp)       | 行的创建时间。                                                                             |
+| `updated_at`         | string (timestamp)       | 行的最后更新时间。                                                                         |
+| `metadata`           | object (string → string) | 用户提供的评分元数据。组：`score_metadata`。                                               |
+| `author_user_id`     | string 或 null           | 创建该评分的 Langfuse 用户，例如在标注中。组：`score_provenance`。                         |
+| `config_id`          | string 或 null           | [评分配置](../../evaluation/scores/data-model.md#评分配置)标识符。组：`score_provenance`。 |
+| `queue_id`           | string 或 null           | 标注队列标识符。组：`score_provenance`。                                                   |
+| `evaluator_id`       | string                   | 评估器标识符；非评估器创建的评分为空。组：`score_provenance`。                             |
+| `evaluation_rule_id` | string                   | 评估规则标识符；非评估器创建的评分为空。组：`score_provenance`。                           |
+| `execution_trace_id` | string 或 null           | 生成该评分的 LLM-as-a-Judge 执行的 trace。组：`score_provenance`。                         |
 
 </details>
 

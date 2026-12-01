@@ -21,7 +21,7 @@ v4](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4) �
 
 搜索栏与现有的筛选侧边栏、时间范围选择器并列运行。由于搜索栏和侧边栏是同一份筛选状态的两个编辑器，你输入的任何内容都会显示为侧边栏筛选条件，反之亦然。输入字段名，自动补全会建议运算符与观测到的取值；按 Enter 生效。
 
-把表格收窄到你想要的行之后，你可以不离开页面就[把同一条查询画成图表](https://langfuse.com/docs/observability/features/events-table-charts)，表格上方的 [Pulse](https://langfuse.com/docs/observability/features/pulse) 条带还会把同一条筛选后的查询按时间绘制为离群值。
+把表格收窄到你想要的行之后，你可以不离开页面就[把同一条查询画成图表](events-table-charts.md)，表格上方的 [Pulse](pulse.md) 条带还会把同一条筛选后的查询按时间绘制为离群值。
 
 ## 查询语法
 
@@ -80,7 +80,7 @@ v4](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4) �
 refund failed
 ```
 
-用 `input:` 或 `output:` 把它限定到单个载荷（例如 `output:"refund failed"`）。匹配不区分大小写且按词进行：词项匹配完整单词——`error` 匹配 `error` 但不匹配 `errors`——多词词项按连续短语匹配。搜索栏使用的全文搜索与 [全文搜索](https://langfuse.com/docs/observability/features/full-text-search) 中介绍的 v4 ClickHouse 全文搜索相同。
+用 `input:` 或 `output:` 把它限定到单个载荷（例如 `output:"refund failed"`）。匹配不区分大小写且按词进行：词项匹配完整单词——`error` 匹配 `error` 但不匹配 `errors`——多词词项按连续短语匹配。搜索栏使用的全文搜索与 [全文搜索](full-text-search.md) 中介绍的 v4 ClickHouse 全文搜索相同。
 
 ## 字段别名
 
@@ -108,7 +108,7 @@ refund failed
 
 Ask AI 处于 beta 阶段且**默认关闭**，需由组织所有者或管理员
 [启用](https://langfuse.com/security/ai-features)。在自托管部署上，它使用与
-[Halo](https://langfuse.com/docs/api-and-data-platform/features/halo) 相同的实例级 Langfuse AI 模型，见[自托管 Halo
+[Halo](../../api-and-data-platform/features/halo.md) 相同的实例级 Langfuse AI 模型，见[自托管 Halo
 配置](https://langfuse.com/self-hosting/configuration/halo)。
 
 Ask AI 是**项目感知**的：请求会携带一份客户端侧的紧凑快照，包含表格中已加载的列、取值与 metadata 键，因此自然语言会映射到你项目的真实 schema，而不是泛泛的猜测。例如「membership-support 队列中的企业客户」会解析成你的追踪实际使用的 `metadata.*` 键。

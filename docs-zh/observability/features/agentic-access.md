@@ -10,11 +10,11 @@ AI agent 可以直接在 Langfuse 中调查生产环境的行为。agent 访问�
 
 ## 选择接入方式
 
-| Agent 能力                          | 推荐的接入方式                                                                                                                                                                                                                                 |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 能安装工具并运行 shell 命令         | 安装 [Langfuse Agent Skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill)。它会教 agent 掌握 Langfuse 工作流，并使用 [Langfuse CLI](https://langfuse.com/docs/api-and-data-platform/features/cli) 查询和更新项目数据。 |
-| 不能安装工具或运行 shell 命令       | 连接 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server)，把 Langfuse 操作暴露为工具和[内置 skill](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#bundled-skills)。                |
-| 作为脚本或 CI/CD 流水线的一部分运行 | 直接使用 [Langfuse CLI](https://langfuse.com/docs/api-and-data-platform/features/cli)，或调用 [Public API](https://langfuse.com/docs/api-and-data-platform/features/public-api)。                                                              |
+| Agent 能力                          | 推荐的接入方式                                                                                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 能安装工具并运行 shell 命令         | 安装 [Langfuse Agent Skill](../../api-and-data-platform/features/agent-skill.md)。它会教 agent 掌握 Langfuse 工作流，并使用 [Langfuse CLI](../../api-and-data-platform/features/cli.md) 查询和更新项目数据。 |
+| 不能安装工具或运行 shell 命令       | 连接 [Langfuse MCP server](../../api-and-data-platform/features/mcp-server.md)，把 Langfuse 操作暴露为工具和[内置 skill](../../api-and-data-platform/features/mcp-server.md#内置-skills)。                   |
+| 作为脚本或 CI/CD 流水线的一部分运行 | 直接使用 [Langfuse CLI](../../api-and-data-platform/features/cli.md)，或调用 [Public API](../../api-and-data-platform/features/public-api.md)。                                                              |
 
 ## 示例工作流
 
@@ -27,7 +27,7 @@ AI agent 可以直接在 Langfuse 中调查生产环境的行为。agent 访问�
 
 ## 跨 Langfuse 使用
 
-agent 还可以在 Langfuse 中[管理提示词](https://langfuse.com/docs/prompt-management/features/agentic-access)，并[运行评估工作流](https://langfuse.com/docs/evaluation/more/agentic-access)。
+agent 还可以在 Langfuse 中[管理提示词](../../prompt-management/features/agentic-access.md)，并[运行评估工作流](../../evaluation/more/agentic-access.md)。
 
 ## 相关指南与博客文章
 

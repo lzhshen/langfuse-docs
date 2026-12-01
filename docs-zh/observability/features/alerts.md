@@ -30,7 +30,7 @@ description: 为 LLM 应用的指标设置基于阈值的告警，并在阈值�
 
 项目的 **Member**、**Admin** 和 **Owner** 可以创建告警，配置告警的指标、过滤器和阈值，并挂载同一项目中已有的告警自动化规则作为通知渠道。Member 无需 Admin 协助即可把已有的告警自动化规则挂载到告警上。
 
-创建、编辑或删除通知自动化规则本身需要 **Admin** 或 **Owner** 权限。平台团队可以预先配置这些自动化规则，随后拥有 Member 角色的产品团队就能自行创建告警并选择已有的渠道。角色权限详见[访问控制（RBAC）](https://langfuse.com/docs/administration/rbac)。
+创建、编辑或删除通知自动化规则本身需要 **Admin** 或 **Owner** 权限。平台团队可以预先配置这些自动化规则，随后拥有 Member 角色的产品团队就能自行创建告警并选择已有的渠道。角色权限详见[访问控制（RBAC）](../../administration/rbac.md)。
 
 ## 创建告警
 
@@ -195,12 +195,12 @@ Member、Admin 和 Owner 都可以挂载已有的告警自动化规则，而无�
 负载保留了旧的 `monitor` 命名（`type`、`monitorId`、`permalink`），
 以便现有集成继续正常工作。
 
-签名校验与提示词 webhook 完全一致，HMAC 验证代码见 [Webhooks](https://langfuse.com/docs/prompt-management/features/webhooks-slack-integrations)。
+签名校验与提示词 webhook 完全一致，HMAC 验证代码见 [Webhooks](../../prompt-management/features/webhooks-slack-integrations.md)。
 
 ## 从评估器创建告警
 
 可以直接在评估器页面创建评分告警和成本告警。Langfuse 会预填指标和过滤器，排除评估器的测试运行，并显示已与该评估器关联的告警。
 
-支持哪些告警类型、默认值以及评估器工作流，见[监控评估器结果](https://langfuse.com/docs/evaluation/core-concepts#monitor-evaluator-results)。
+支持哪些告警类型、默认值以及评估器工作流，见[监控评估器结果](../../evaluation/core-concepts.md#监控评估器结果)。
 
 ## GitHub 讨论区

@@ -6,7 +6,7 @@ sidebarTitle: 数据模型
 
 # 实验数据模型
 
-本页介绍 Langfuse 中与实验相关对象的数据模型。想了解这些对象如何协同工作，见[概念](https://langfuse.com/docs/evaluation/core-concepts)页面。评分与评分配置对象的说明见[评分数据模型](https://langfuse.com/docs/evaluation/scores/data-model)。
+本页介绍 Langfuse 中与实验相关对象的数据模型。想了解这些对象如何协同工作，见[概念](../core-concepts.md)页面。评分与评分配置对象的说明见[评分数据模型](../scores/data-model.md)。
 
 详细参考请见
 
@@ -18,13 +18,13 @@ sidebarTitle: 数据模型
 
 你可以通过以下方式之一在 Langfuse 中创建实验运行：
 
-| 方式                                                                                                          | 适用场景                                                               |
-| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)                     | Python 或 JS/TS 实验运行器                                             |
-| [通过 UI 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)                       | 从数据集页面运行提示词或模型实验                                       |
-| [通过 OpenTelemetry 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-opentelemetry) | 直接使用 OTEL 数据摄取：其他语言、自定义 OTLP 管道，或重新摄取实验追踪 |
+| 方式                                                            | 适用场景                                                               |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [通过 SDK 运行实验](experiments-via-sdk.md)                     | Python 或 JS/TS 实验运行器                                             |
+| [通过 UI 运行实验](experiments-via-ui.md)                       | 从数据集页面运行提示词或模型实验                                       |
+| [通过 OpenTelemetry 运行实验](experiments-via-opentelemetry.md) | 直接使用 OTEL 数据摄取：其他语言、自定义 OTLP 管道，或重新摄取实验追踪 |
 
-要在实验运行、条目和评分产生之后**读取**它们，请使用 [Experiments API](https://langfuse.com/docs/api-and-data-platform/features/public-api#experiments)。目前没有用于创建新实验运行的公开 REST 端点；旧的 `POST /api/public/dataset-run-items` 路径已弃用。
+要在实验运行、条目和评分产生之后**读取**它们，请使用 [Experiments API](../../api-and-data-platform/features/public-api.md#experiments-api)。目前没有用于创建新实验运行的公开 REST 端点；旧的 `POST /api/public/dataset-run-items` 路径已弃用。
 
 ## 对象
 
@@ -226,13 +226,13 @@ direction LR
     Trace "1" --> "n" Score
 ```
 
-关于这些对象在概念上如何协同工作，见[概念页面](https://langfuse.com/docs/evaluation/core-concepts)。
-关于追踪与观测的更多细节，见[可观测性核心概念页面](https://langfuse.com/docs/observability/data-model)。
-关于评分与评分配置对象的更多细节，见[评分数据模型](https://langfuse.com/docs/evaluation/scores/data-model)。
+关于这些对象在概念上如何协同工作，见[概念页面](../core-concepts.md)。
+关于追踪与观测的更多细节，见[可观测性核心概念页面](../../observability/data-model.md)。
+关于评分与评分配置对象的更多细节，见[评分数据模型](../scores/data-model.md)。
 
 ## 函数定义
 
-通过 SDK 运行实验时，你需要定义**任务**函数和**评估器**函数。这些是用户定义的函数，实验运行器会为每个数据集条目调用它们。想了解实验在概念上如何工作，见[概念页面](https://langfuse.com/docs/evaluation/core-concepts)。
+通过 SDK 运行实验时，你需要定义**任务**函数和**评估器**函数。这些是用户定义的函数，实验运行器会为每个数据集条目调用它们。想了解实验在概念上如何工作，见[概念页面](../core-concepts.md)。
 
 ### 任务
 
@@ -261,8 +261,8 @@ direction LR
 - [Python SDK：`RunEvaluatorFunction`](https://python.reference.langfuse.com/langfuse/experiment#RunEvaluatorFunction)
 - [JS/TS SDK：`RunEvaluator`](https://js.reference.langfuse.com/types/_langfuse_client.RunEvaluator.html)
 
-任务与评估器的详细用法示例见[通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)。不使用 SDK 摄取实验追踪的说明见[通过 OpenTelemetry 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-opentelemetry)。
+任务与评估器的详细用法示例见[通过 SDK 运行实验](experiments-via-sdk.md)。不使用 SDK 摄取实验追踪的说明见[通过 OpenTelemetry 运行实验](experiments-via-opentelemetry.md)。
 
 ## 本地数据集
 
-在 Langfuse v4 与当前 SDK 中，[本地数据上的实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)会出现在 **Experiments** 下，不需要托管数据集。每次任务执行还会创建一个用于调试的追踪。参见[对比实验](https://langfuse.com/docs/evaluation/experiments/compare-experiments)。
+在 Langfuse v4 与当前 SDK 中，[本地数据上的实验](experiments-via-sdk.md)会出现在 **Experiments** 下，不需要托管数据集。每次任务执行还会创建一个用于调试的追踪。参见[对比实验](compare-experiments.md)。

@@ -7,10 +7,10 @@ description: 通过附加实验与条目属性，把 OpenTelemetry 追踪归组�
 
 给 [OpenTelemetry](https://langfuse.com/integrations/native/opentelemetry) span 附加实验元数据，让 Langfuse 把这些追踪归组为一次实验运行。
 
-**使用 Python 或 TypeScript？** 请使用[通过 SDK 运行实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk)。
+**使用 Python 或 TypeScript？** 请使用[通过 SDK 运行实验](experiments-via-sdk.md)。
 Langfuse SDK 会自动设置这些属性。
 
-数据集、实验运行、条目、追踪与评分之间的关系，参见[实验数据模型](https://langfuse.com/docs/evaluation/experiments/data-model)。
+数据集、实验运行、条目、追踪与评分之间的关系，参见[实验数据模型](data-model.md)。
 
 ## 摄取实验 span
 
@@ -18,4 +18,4 @@ Langfuse SDK 会自动设置这些属性。
 
 - [使用 OpenTelemetry 摄取实验 span](https://langfuse.com/integrations/native/opentelemetry/experiments)
 
-追踪到达后，使用 [Experiments API](https://langfuse.com/docs/api-and-data-platform/features/public-api#experiments) 列出运行并获取条目。
+追踪到达后，使用 [Experiments API](../../api-and-data-platform/features/public-api.md#experiments-api) 列出运行并获取条目。

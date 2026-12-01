@@ -32,7 +32,7 @@ sidebarTitle: 用户反馈
 | 不需要用户付出精力   | 信号含义模糊     |
 | 反映真实的使用情况   | 需要对信号做解读 |
 
-两种反馈在 Langfuse 中都表现为[评分](https://langfuse.com/docs/evaluation/core-concepts)。你可以按评分筛选追踪、构建[标注队列](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)，或把反馈用作自动化评估的标准答案。
+两种反馈在 Langfuse 中都表现为[评分](../../evaluation/core-concepts.md)。你可以按评分筛选追踪、构建[标注队列](../../evaluation/evaluation-methods/annotation-queues.md)，或把反馈用作自动化评估的标准答案。
 
 ## 快速开始
 
@@ -59,7 +59,7 @@ export const POST = observe(async (req: Request) => {
 
 ### 2. 在前端收集反馈
 
-用 Langfuse Browser SDK 把反馈作为评分发送出去。使用带 [Scores 写入权限](https://langfuse.com/docs/administration/rbac#api-key-permissions)的专用密钥，让它只能提交评分。
+用 Langfuse Browser SDK 把反馈作为评分发送出去。使用带 [Scores 写入权限](../../administration/rbac.md#项目-api-密钥权限)的专用密钥，让它只能提交评分。
 
 ```typescript
 import { LangfuseBrowserClient } from "@langfuse/browser";
@@ -126,7 +126,7 @@ else:
 
 ![LLM-as-a-Judge 评估语气](https://langfuse.com/images/docs/observability/llm-as-a-judge-feedback.png)
 
-实现方式与示例见 [LLM-as-a-Judge 评估器](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)。
+实现方式与示例见 [LLM-as-a-Judge 评估器](../../evaluation/evaluation-methods/llm-as-a-judge.md)。
 
 ## 示例应用
 

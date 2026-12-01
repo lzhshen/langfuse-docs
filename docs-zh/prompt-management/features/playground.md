@@ -21,7 +21,7 @@ _[视频：在 Playground 中并排对比提示词](https://static.langfuse.com/
 
 ### 在 Playground 中打开你的提示词
 
-你可以在 Playground 中打开用 [Langfuse Prompt Management](https://langfuse.com/docs/prompt-management/get-started) 创建的提示词。
+你可以在 Playground 中打开用 [Langfuse Prompt Management](../get-started.md) 创建的提示词。
 
 _[视频：在 Playground 中打开提示词](https://static.langfuse.com/docs-videos/playground-open-prompt.mp4)：Prompts > movie-critic，版本 3。点击“Playground” > “Fresh playground”，在 Variables 面板中填写变量 criticlevel（expert）和 movie（Dune: Part Two），然后点击“Submit”，在 Output 中得到模型的回答。_
 
@@ -67,14 +67,14 @@ _[视频：在 Playground 中调用工具](https://static.langfuse.com/docs-vide
 
 ### 使用你喜欢的模型
 
-在 Langfuse 项目设置中为想用的模型添加 API 密钥，即可使用你喜欢的模型。了解如何[配置 LLM 连接](https://langfuse.com/docs/administration/llm-connection)。
+在 Langfuse 项目设置中为想用的模型添加 API 密钥，即可使用你喜欢的模型。了解如何[配置 LLM 连接](../../administration/llm-connection.md)。
 
 ![Playground 的模型高级设置，包含 temperature、输出 token 上限、Top P 以及额外的提供商选项](https://langfuse.com/images/docs/playground-model-selection.png)
 
-此外，许多 LLM 提供商允许在调用模型时传入额外参数。在模型选择下拉菜单中打开“Additional Options”后，你就可以在 Playground 中传入这些参数。更多信息请阅读[关于额外提供商选项的文档](https://langfuse.com/docs/administration/llm-connection#advanced-configurations)。
+此外，许多 LLM 提供商允许在调用模型时传入额外参数。在模型选择下拉菜单中打开“Additional Options”后，你就可以在 Playground 中传入这些参数。更多信息请阅读[关于额外提供商选项的文档](../../administration/llm-connection.md#高级配置)。
 
 ## 相关资源
 
-- 要在数据集上对提示词与模型变体做结构化回归测试，请使用[实验](https://langfuse.com/docs/evaluation/core-concepts#experiments)。
+- 要在数据集上对提示词与模型变体做结构化回归测试，请使用[实验](../../evaluation/core-concepts.md#实验)。
 
 ## GitHub 讨论

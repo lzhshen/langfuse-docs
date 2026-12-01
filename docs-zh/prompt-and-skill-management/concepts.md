@@ -7,9 +7,9 @@ description: Langfuse 提示词与 Skill 管理的核心概念，包括运行时
 
 # 概念
 
-本页讨论提示词与 skill 管理的概念和最佳实践。如果你还没看过[概述](https://langfuse.com/docs/prompt-and-skill-management/overview)页面，先读一读，了解何时使用提示词与 skill。
+本页讨论提示词与 skill 管理的概念和最佳实践。如果你还没看过[概述](overview.md)页面，先读一读，了解何时使用提示词与 skill。
 
-准备好开始了？查看指南，创建第一个[提示词](https://langfuse.com/docs/prompt-management/get-started)或 [skill](https://langfuse.com/docs/skill-management/get-started)。
+准备好开始了？查看指南，创建第一个[提示词](../prompt-management/get-started.md)或 [skill](../skill-management/get-started.md)。
 
 ## 提示词与 skill 一览
 
@@ -44,7 +44,7 @@ description: Langfuse 提示词与 Skill 管理的核心概念，包括运行时
 - `latest`：始终指向最新版本
 - `Custom labels`：为 staging、测试、租户或 A/B 测试创建标签
 
-进一步了解[提示词](https://langfuse.com/docs/prompt-management/features/prompt-version-control)与 [skill](https://langfuse.com/docs/skill-management/version-control)的版本控制与标签。
+进一步了解[提示词](../prompt-management/features/prompt-version-control.md)与 [skill](../skill-management/version-control.md)的版本控制与标签。
 
 ```mermaid
 graph LR
@@ -97,7 +97,7 @@ graph LR
 
 ### 提示词对象
 
-Langfuse 把提示词看作两部分组合：给 LLM 的指令（可以是单个字符串，也可以是消息数组），以及可选的、影响行为的[额外配置](https://langfuse.com/docs/prompt-management/features/config)。
+Langfuse 把提示词看作两部分组合：给 LLM 的指令（可以是单个字符串，也可以是消息数组），以及可选的、影响行为的[额外配置](../prompt-management/features/config.md)。
 
 提示词对象所有字段与方法的详细信息，参见 [SDK 参考文档](https://langfuse-js-git-main-langfuse.vercel.app/interfaces/_langfuse_core.Prompt.Chat.html)。
 
@@ -146,8 +146,8 @@ Langfuse 支持两种提示词类型。`type` 字段决定格式，创建后不�
 
 | 类型                                                                                    | 使用场景                                   |
 | --------------------------------------------------------------------------------------- | ------------------------------------------ |
-| [变量](https://langfuse.com/docs/prompt-management/features/variables)                  | 把动态文本插入消息                         |
-| [提示词引用](https://langfuse.com/docs/prompt-management/features/composability)        | 在其他提示词中复用提示词，避免重复通用指令 |
+| [变量](../prompt-management/features/variables.md)                                      | 把动态文本插入消息                         |
+| [提示词引用](../prompt-management/features/composability.md)                            | 在其他提示词中复用提示词，避免重复通用指令 |
 | [消息占位符](https://langfuse.com/docs/prompt-management/features/message-placeholders) | 插入消息数组（例如聊天历史）               |
 
 ### 提示词缓存
@@ -159,7 +159,7 @@ Langfuse 提示词管理使用缓存的提示词，主要有两个原因
 
 这意味着你在更新提示词后的最初几条追踪可能仍在使用旧版本。如果即时更新对你的场景很关键，可以关闭缓存，或配置更短的 TTL（time-to-live）。
 
-关于缓存的工作方式和配置方法，参见[缓存文档](https://langfuse.com/docs/prompt-management/features/caching)。
+关于缓存的工作方式和配置方法，参见[缓存文档](../prompt-management/features/caching.md)。
 
 ## Skill 的工作方式
 
@@ -196,6 +196,6 @@ agent 可以分阶段加载 skill：
 
 ### 清单与文件
 
-API 返回一个**清单**，包含 skill 的名称、描述、版本和文件列表。每个文件都有路径和内容哈希。路径标识 skill 内的某个文件；哈希标识它的内容。你可以只获取需要的文件，并复用已经缓存的内容。参见 [API 加载](https://langfuse.com/docs/skill-management/get-started#api-fetch)。
+API 返回一个**清单**，包含 skill 的名称、描述、版本和文件列表。每个文件都有路径和内容哈希。路径标识 skill 内的某个文件；哈希标识它的内容。你可以只获取需要的文件，并复用已经缓存的内容。参见 [API 加载](../skill-management/get-started.md#通过-api-获取)。
 
 在一次运行中保持选定的版本固定，这样指令和配套文件都来自同一个修订版本。

@@ -6,9 +6,9 @@ description: 使用决策模型对观测提出有类型的问题，并写入结�
 
 # 决策模型评估器
 
-决策模型针对观测回答**有类型的问题**，而不是生成自由文本。每个 Choice、Score 或 Yes / no 问题都会写入一条[评分](https://langfuse.com/docs/evaluation/scores/overview)。
+决策模型针对观测回答**有类型的问题**，而不是生成自由文本。每个 Choice、Score 或 Yes / no 问题都会写入一条[评分](../scores/overview.md)。
 
-它们的运行成本通常低于 [LLM-as-a-Judge](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge)，所以当你不需要书面推理时就该用它们。需要推理时请改用 LLM 裁判，需要确定性检查时请改用[代码评估器](https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators)。
+它们的运行成本通常低于 [LLM-as-a-Judge](llm-as-a-judge.md)，所以当你不需要书面推理时就该用它们。需要推理时请改用 LLM 裁判，需要确定性检查时请改用[代码评估器](code-evaluators.md)。
 
 <span id="how-jev-as-a-judge-works" />
 <span id="why-use-jev-as-a-judge" />
@@ -53,8 +53,8 @@ description: 使用决策模型对观测提出有类型的问题，并写入结�
 
 保存后，你可以：
 
-- 用选择测试样本时使用的筛选条件创建一个[规则](https://langfuse.com/docs/evaluation/core-concepts#evaluators-and-rules)，或者把评估器挂到已有规则上，对传入的观测运行。
-- 不建规则直接继续。你仍然可以用该评估器做[批量评估](https://langfuse.com/docs/evaluation/core-concepts#batch-evaluation)或[提示词实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)。
+- 用选择测试样本时使用的筛选条件创建一个[规则](../core-concepts.md#评估器与规则)，或者把评估器挂到已有规则上，对传入的观测运行。
+- 不建规则直接继续。你仍然可以用该评估器做[批量评估](../core-concepts.md#批量评估)或[提示词实验](../experiments/experiments-via-ui.md)。
 
 </Steps>
 
@@ -67,7 +67,7 @@ description: 使用决策模型对观测提出有类型的问题，并写入结�
 
 ## 连接提供商
 
-如果还没有连接，请在 **Settings → LLM Connections** 下添加一个 [LLM 连接](https://langfuse.com/docs/administration/llm-connection)。创建评估器时选择该连接和一个决策模型。
+如果还没有连接，请在 **Settings → LLM Connections** 下添加一个 [LLM 连接](../../administration/llm-connection.md)。创建评估器时选择该连接和一个决策模型。
 
 ### 各提供商的指引
 
@@ -86,7 +86,7 @@ description: 使用决策模型对观测提出有类型的问题，并写入结�
 
 ### 可以在实验和批量评估中使用决策模型评估器吗？
 
-可以。它们通过规则对传入的观测运行，通过[批量评估](https://langfuse.com/docs/evaluation/core-concepts#batch-evaluation)对历史观测运行，也可以在[实验](https://langfuse.com/docs/evaluation/experiments/experiments-via-ui)上运行。把问题所需的实验字段映射到提供商输入中。
+可以。它们通过规则对传入的观测运行，通过[批量评估](../core-concepts.md#批量评估)对历史观测运行，也可以在[实验](../experiments/experiments-via-ui.md)上运行。把问题所需的实验字段映射到提供商输入中。
 
 ### 可以通过 API 创建决策模型评估器吗？
 
@@ -111,7 +111,7 @@ description: 使用决策模型对观测提出有类型的问题，并写入结�
 | Choice 选项数量      | 2 到 255 个，取值必须唯一。        |
 | 评分等级数量         | 2 到 10 个有序等级。               |
 
-输入和问题会通过所选连接发送。请审阅你的提供商条款，并在需要时使用[脱敏](https://langfuse.com/docs/observability/features/masking)。输入大小限制和拒绝行为取决于提供商，参见[各提供商的指引](#各提供商的指引)。请让输入聚焦于做出该判断所需的数据。
+输入和问题会通过所选连接发送。请审阅你的提供商条款，并在需要时使用[脱敏](../../observability/features/masking.md)。输入大小限制和拒绝行为取决于提供商，参见[各提供商的指引](#各提供商的指引)。请让输入聚焦于做出该判断所需的数据。
 
 [再问一个问题](https://langfuse.com/docs/ask-ai)
 

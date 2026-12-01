@@ -56,7 +56,7 @@ description: 查看 Langfuse AI Gateway 可以调用哪些模型、如何按提�
 
 ## 按 API 密钥限制模型
 
-你可以把每个 [网关 API 密钥](https://langfuse.com/docs/gateway/features/api-keys)限制在部分模型上。创建密钥时在 **Restrict models** 下添加模型模式，或之后在 **AI Gateway → Gateway keys** 中选择 **Edit key** 来修改。
+你可以把每个 [网关 API 密钥](api-keys.md)限制在部分模型上。创建密钥时在 **Restrict models** 下添加模型模式，或之后在 **AI Gateway → Gateway keys** 中选择 **Edit key** 来修改。
 
 模式只是在管理员[为某个连接启用](#管理模型)的范围内进一步收窄，从不会把模型打开。没有模式的密钥可以调用所有已启用的模型，包括之后才启用的模型。模式匹配[模型 ID](#模型-id) `<connection>:<model>`，不区分大小写。`*` 匹配任意字符，开头的 `-` 表示排除匹配的模型：
 

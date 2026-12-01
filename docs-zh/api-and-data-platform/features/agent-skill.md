@@ -6,7 +6,7 @@ description: 安装 Langfuse Agent Skill，让你的编码 agent 在编辑器中
 
 # Langfuse Agent Skill
 
-Langfuse Agent Skill 帮助 AI 编码 agent 高效使用 Langfuse。它遵循开放的 [Agent Skills](https://github.com/anthropics/skills) 标准，可与 Claude Code、Cursor、Windsurf 及其他兼容的 agent 配合使用。该 skill 在 [GitHub](https://github.com/langfuse/skills) 上开源，并随 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#bundled-skills) 一起提供。
+Langfuse Agent Skill 帮助 AI 编码 agent 高效使用 Langfuse。它遵循开放的 [Agent Skills](https://github.com/anthropics/skills) 标准，可与 Claude Code、Cursor、Windsurf 及其他兼容的 agent 配合使用。该 skill 在 [GitHub](https://github.com/langfuse/skills) 上开源，并随 [Langfuse MCP server](mcp-server.md#内置-skills) 一起提供。
 
 ## 为什么使用它
 
@@ -42,7 +42,7 @@ Langfuse Agent Skill 帮助 AI 编码 agent 高效使用 Langfuse。它遵循开
 
 _**需要**一个支持 [MCP skills](https://modelcontextprotocol.io/extensions/skills/overview) 的 MCP 客户端（例如 Claude Code 2.1.331 或更高版本），以及一对项目级 API 密钥。_
 
-连接 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#bundled-skills)，即可自动加载内置的 skill：
+连接 [Langfuse MCP server](mcp-server.md#内置-skills)，即可自动加载内置的 skill：
 
 ```bash
 export LANGFUSE_PUBLIC_KEY="pk-lf-..."
@@ -58,7 +58,7 @@ claude mcp add --transport http langfuse "$LANGFUSE_HOST/api/public/mcp" \
   --header "Authorization: Basic $(printf '%s:%s' "$LANGFUSE_PUBLIC_KEY" "$LANGFUSE_SECRET_KEY" | base64 | tr -d '\n')"
 ```
 
-其他 MCP 客户端请参阅 [MCP server 设置](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#set-up)。
+其他 MCP 客户端请参阅 [MCP server 设置](mcp-server.md#设置)。
 
 **Cursor 插件**
 
@@ -113,8 +113,8 @@ ln -s /path/to/langfuse-skills/skills/langfuse /path/to/<agent-skill-root>/skill
 
 - [Langfuse for Agents](https://langfuse.com/agents) — 面向编码 agent 的 skill、CLI 与 MCP server 概述
 - [Langfuse Skills on GitHub](https://github.com/langfuse/skills)
-- [Langfuse CLI](https://langfuse.com/docs/api-and-data-platform/features/cli) — 该 skill 底层使用的 CLI
-- [MCP Server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server) — 面向 agent 的协议化访问方式，内置 Langfuse skills
+- [Langfuse CLI](cli.md) — 该 skill 底层使用的 CLI
+- [MCP Server](mcp-server.md) — 面向 agent 的协议化访问方式，内置 Langfuse skills
 - [Making Agents fall in love with Langfuse](https://langfuse.com/blog/2026-02-13-will-you-be-my-cli) — 该 skill、CLI 与 agent 平台背后的完整故事
 - [Using Agent Skills to Improve your Prompts](https://langfuse.com/blog/2026-02-16-prompt-improvement-claude-skills)
 - [Evaluating AI Agent Skills](https://langfuse.com/blog/2026-02-26-evaluate-ai-agent-skills)

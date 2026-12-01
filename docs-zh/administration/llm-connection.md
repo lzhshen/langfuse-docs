@@ -8,7 +8,7 @@ sidebarTitle: LLM 连接
 
 LLM 连接用于在 Langfuse Playground 中调用模型，也用于 LLM-as-a-Judge 评估和 [Topics](https://langfuse.com/docs/observability/features/topics)。
 
-它们不影响已摄取追踪的 token 价格，因为成本由[模型定义](https://langfuse.com/docs/observability/features/token-and-cost-tracking#infer)推断得出；如果 Langfuse 没有为某个模型提供定义，可以[添加自定义模型定义](https://langfuse.com/docs/observability/features/token-and-cost-tracking#custom-model-definitions)，并可选地配置[价格分层](https://langfuse.com/docs/observability/features/token-and-cost-tracking#pricing-tiers)。
+它们不影响已摄取追踪的 token 价格，因为成本由[模型定义](../observability/features/token-and-cost-tracking.md#模型定义与价格)推断得出；如果 Langfuse 没有为某个模型提供定义，可以[添加自定义模型定义](../observability/features/token-and-cost-tracking.md#添加自定义模型定义)，并可选地配置[价格分层](../observability/features/token-and-cost-tracking.md#价格档位)。
 
 ## 设置
 
@@ -25,7 +25,7 @@ _[视频：添加 LLM 连接](https://static.langfuse.com/docs-videos/2026-03-06
 
 **通过 API**
 
-你可以使用 [API](https://langfuse.com/docs/api-and-data-platform/features/public-api)，配合项目级 API 密钥管理项目连接：
+你可以使用 [API](../api-and-data-platform/features/public-api.md)，配合项目级 API 密钥管理项目连接：
 
 ```bash
 GET /api/public/llm-connections
@@ -45,7 +45,7 @@ DELETE /api/public/llm-connections/{id}
 | Enterprise  | 可用   |
 | Self Hosted | 企业版 |
 
-使用[组织级 API 密钥](https://langfuse.com/docs/administration/scim-and-org-api)管理组织连接：
+使用[组织级 API 密钥](scim-and-org-api.md)管理组织连接：
 
 ```bash
 GET /api/public/organizations/llm-connections
@@ -93,7 +93,7 @@ Bedrock 连接使用 AWS 访问密钥、[Amazon Bedrock API 密钥](https://docs
 | Enterprise  | 可用   |
 | Self Hosted | 企业版 |
 
-Langfuse 可以在你的 AWS 账户中代入 IAM 角色，而不必保存 AWS 凭据。Langfuse 通过自己的跨账户角色代入你的角色，并传递一个对该连接唯一的外部 ID。把 **Authentication Method** 设为 **IAM role** 并输入你的角色 ARN。随后 Langfuse UI 会显示外部 ID，以及需要添加到该角色的信任策略和权限策略。IAM 角色连接只能在 UI 中创建，无法通过[公开 API](https://langfuse.com/docs/api-and-data-platform/features/public-api)创建。
+Langfuse 可以在你的 AWS 账户中代入 IAM 角色，而不必保存 AWS 凭据。Langfuse 通过自己的跨账户角色代入你的角色，并传递一个对该连接唯一的外部 ID。把 **Authentication Method** 设为 **IAM role** 并输入你的角色 ARN。随后 Langfuse UI 会显示外部 ID，以及需要添加到该角色的信任策略和权限策略。IAM 角色连接只能在 UI 中创建，无法通过[公开 API](../api-and-data-platform/features/public-api.md)创建。
 
 在自托管部署中，运维人员必须先把
 [`LANGFUSE_CROSS_ACCOUNT_ROLE_ARN`](https://langfuse.com/self-hosting/configuration#cross-account-role)
@@ -105,8 +105,8 @@ Langfuse 可以在你的 AWS 账户中代入 IAM 角色，而不必保存 AWS �
 ### 额外的提供商选项
 
 提供商选项**不在 Project Settings > LLM Connections 页面中设置**，
-而是在 [Playground](https://langfuse.com/docs/prompt-management/features/playground) 中选择 LLM 连接时，或在
-[LLM-as-a-Judge](https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge) 评估器的
+而是在 [Playground](../prompt-management/features/playground.md) 中选择 LLM 连接时，或在
+[LLM-as-a-Judge](../evaluation/evaluation-methods/llm-as-a-judge.md) 评估器的
 配置过程中设置。
 
 通过已创建的 LLM 连接发起的 LLM 调用可以用一小组参数配置，例如 `temperature`、`top_p` 和 `max_tokens`。

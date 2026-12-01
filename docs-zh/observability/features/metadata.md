@@ -6,7 +6,7 @@ sidebarTitle: 元数据
 
 # 元数据
 
-观测（见 [Langfuse 数据模型](https://langfuse.com/docs/observability/data-model)）可以用元数据来丰富，帮助你更好地理解自己的应用，并在 Langfuse 中关联各个观测。
+观测（见 [Langfuse 数据模型](../data-model.md)）可以用元数据来丰富，帮助你更好地理解自己的应用，并在 Langfuse 中关联各个观测。
 
 你可以在 Langfuse UI 和 API 中按元数据键进行筛选。
 
@@ -21,13 +21,13 @@ sidebarTitle: 元数据
 | 适用场景 | 名称和取值明确的属性，包括标识符和请求上下文     | 对多个分类的归属                   |
 | 设计考量 | 一个字段可能有很多不同取值，使某些聚合变得昂贵   | 标签可能重叠，使拆分和总计更难解读 |
 
-当专用字段与你记录的信息相符时，请使用这些字段，例如[环境](https://langfuse.com/docs/observability/features/environments)、[用户 ID](https://langfuse.com/docs/observability/features/users) 和[会话 ID](https://langfuse.com/docs/observability/features/sessions)。
+当专用字段与你记录的信息相符时，请使用这些字段，例如[环境](environments.md)、[用户 ID](users.md) 和[会话 ID](sessions.md)。
 
 ### 筛选与分组不是一回事
 
 筛选回答的是「显示客户 123 的观测」。分组回答的是「显示每个客户的成本」。一个字段可能适合用于筛选，却不一定能作为仪表盘的分组维度使用，或者用起来效率不高。
 
-在专门为报表选择字段之前，请先查看[自定义仪表盘](https://langfuse.com/docs/metrics/features/custom-dashboards)和 [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api) 支持的维度。支持元数据筛选，并不意味着支持按任意元数据做拆分。
+在专门为报表选择字段之前，请先查看[自定义仪表盘](../../metrics/features/custom-dashboards.md)和 [Metrics API](../../metrics/features/metrics-api.md) 支持的维度。支持元数据筛选，并不意味着支持按任意元数据做拆分。
 
 ### 为不同取值和重叠分类做好规划
 
@@ -37,7 +37,7 @@ sidebarTitle: 元数据
 
 ## 元数据取值
 
-在 Langfuse v4.59.0 及更高版本上使用 Python SDK v5 和 JS/TS SDK v6 时，嵌套对象会变成可筛选的点分路径，例如 `a.b`。如果两个键映射到同一个点分路径，则以第一个值为准。元数据值以字符串存储。在 UI 和 [Observations API](https://langfuse.com/docs/api-and-data-platform/features/public-api#observations-filters) 中，数值比较（`=`、`>`、`<`、`>=`、`<=`）对能解析为数字的值有效。布尔值按文本筛选。
+在 Langfuse v4.59.0 及更高版本上使用 Python SDK v5 和 JS/TS SDK v6 时，嵌套对象会变成可筛选的点分路径，例如 `a.b`。如果两个键映射到同一个点分路径，则以第一个值为准。元数据值以字符串存储。在 UI 和 [Observations API](../../api-and-data-platform/features/public-api.md#查询参数与过滤器) 中，数值比较（`=`、`>`、`<`、`>=`、`<=`）对能解析为数字的值有效。布尔值按文本筛选。
 
 ## 传播的元数据
 

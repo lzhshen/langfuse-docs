@@ -9,13 +9,13 @@ Langfuse 文档 MCP server 把 Langfuse 文档提供给 AI agent。
 
 核心用例：用 Cursor（或其他 AI 编码 agent）把 Langfuse 追踪自动集成到你的代码库中，详细步骤与示例提示词见[快速开始](https://langfuse.com/docs/get-started)。
 
-本文介绍的是 Langfuse 文档 MCP server，无需登录。[Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server) 则是另一个 server，服务于你项目中的评估、提示词与追踪。
+本文介绍的是 Langfuse 文档 MCP server，无需登录。[Langfuse MCP server](api-and-data-platform/features/mcp-server.md) 则是另一个 server，服务于你项目中的评估、提示词与追踪。
 
 ## 与 Agent Skill 搭配使用
 
-如果 agent 在 MCP server 之外还安装了 [Langfuse Agent Skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill)，效果会更好。
+如果 agent 在 MCP server 之外还安装了 [Langfuse Agent Skill](api-and-data-platform/features/agent-skill.md)，效果会更好。
 
-它可以从 [GitHub](https://github.com/langfuse/skills) 安装，可以通过 [Langfuse MCP server](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#bundled-skills) 获取打包版本，也可以按 [Agent Skill 安装说明](https://langfuse.com/docs/api-and-data-platform/features/agent-skill#install) 操作。
+它可以从 [GitHub](https://github.com/langfuse/skills) 安装，可以通过 [Langfuse MCP server](api-and-data-platform/features/mcp-server.md#内置-skills) 获取打包版本，也可以按 [Agent Skill 安装说明](api-and-data-platform/features/agent-skill.md#安装) 操作。
 
 ## 安装
 
@@ -187,7 +187,7 @@ Langfuse 使用 `streamableHttp` 协议与 MCP server 通信，大多数客户�
 
 - MCP server 的实现：[route.ts](https://github.com/langfuse/langfuse-docs/blob/main/app/api/mcp/route.ts)
 - [MCP Reference](https://mcp.reference.langfuse.com)：MCP server、配置片段、工具、schema 与请求的参考
-- [Langfuse Agent Skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill)：教编码 agent 如何使用文档 MCP server 的操作手册
+- [Langfuse Agent Skill](api-and-data-platform/features/agent-skill.md)：教编码 agent 如何使用文档 MCP server 的操作手册
 - 由 MCP server 驱动的 [Agentic Onboarding](https://langfuse.com/docs/get-started)
 - [Ask AI](https://langfuse.com/docs/ask-ai)：基于 Langfuse 文档的 RAG 对话，为你的问题提供答案
 - [langfuse.com/llms.txt](https://langfuse.com/llms.txt)：包含页面标题与详细子文件链接的简明概述（[llms-docs.txt](https://langfuse.com/llms-docs.txt)、[llms-integrations.txt](https://langfuse.com/llms-integrations.txt)、[llms-self-hosting.txt](https://langfuse.com/llms-self-hosting.txt)）
@@ -204,7 +204,7 @@ curl "https://langfuse.com/api/search-docs?query=Langfuse+Docs+MCP+Server"
 
 ## 提交反馈
 
-当你没有连接到 Langfuse 项目时，用 `submitFeedback` 发送经用户批准的反馈。如果有可用的项目，优先使用需要身份验证的[提交反馈](https://langfuse.com/docs/api-and-data-platform/features/mcp-server#feedback)方式。
+当你没有连接到 Langfuse 项目时，用 `submitFeedback` 发送经用户批准的反馈。如果有可用的项目，优先使用需要身份验证的[提交反馈](api-and-data-platform/features/mcp-server.md#反馈)方式。
 
 ## WebMCP
 
