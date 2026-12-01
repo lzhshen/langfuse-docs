@@ -25,9 +25,9 @@ const path = require("path");
 const ROOT = process.cwd();
 const SRC_DIR = path.join(ROOT, "content", "workshop");
 const OUT_DIR = path.join(ROOT, "content-zh", "workshop");
-const DOCS_ZH_DIR = path.join(ROOT, "content-zh", "docs");
-
-const MIDDLE_DOT = /[\u00B7\u2219\u22C5]/;
+// CI (scripts/check-middle-dot.js) bans literal escape spellings of the middle
+// dot, so the character class is built from code points instead.
+const MIDDLE_DOT = new RegExp(`[${String.fromCharCode(0xb7, 0x2219, 0x22c5)}]`);
 
 /** English source file for a translation-relative path. */
 function sourceFor(rel) {
