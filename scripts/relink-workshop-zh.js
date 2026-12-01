@@ -135,7 +135,9 @@ let rewritten = 0;
 
 for (const rel of files) {
   const file = path.join(OUT_DIR, rel);
-  const lines = fs.readFileSync(file, "utf8").split("\n");
+  const raw = fs.readFileSync(file, "utf8");
+  const eol = raw.includes("\r\n") ? "\r\n" : "\n";
+  const lines = raw.replace(/\r\n/g, "\n").split("\n");
   let fenced = false;
   let dirty = false;
 
@@ -168,7 +170,7 @@ for (const rel of files) {
 
   if (dirty) {
     changedFiles += 1;
-    if (WRITE) fs.writeFileSync(file, next.join("\n"), "utf8");
+    if (WRITE) fs.writeFileSync(file, next.join(eol), "utf8");
   }
 }
 

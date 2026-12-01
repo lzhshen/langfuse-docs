@@ -36,6 +36,11 @@ function sourceFor(rel) {
   return path.join(SRC_DIR, rel);
 }
 
+/** Read UTF-8 and drop CRLF so line-based parsing works on any checkout. */
+function readText(file) {
+  return fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+}
+
 function listMarkdown(dir, base = dir) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -237,8 +242,8 @@ function check(rel) {
   if (!fs.existsSync(englishPath))
     return { problems: [`${rel}: no English source`], warnings };
 
-  const englishText = fs.readFileSync(englishPath, "utf8");
-  const chineseText = fs.readFileSync(chinesePath, "utf8");
+  const englishText = readText(englishPath);
+  const chineseText = readText(chinesePath);
   const a = fingerprint(englishText, rel);
   const b = fingerprint(chineseText, rel);
 
