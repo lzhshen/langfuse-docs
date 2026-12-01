@@ -1,11 +1,11 @@
 ---
 title: 翻译术语表与规则
-description: docs-zh 目录所有译文的统一术语与结构约束，翻译前必读。
+description: content-zh/docs 目录所有译文的统一术语与结构约束，翻译前必读。
 ---
 
 # 翻译术语表与规则
 
-本文件是 `docs-zh/` 全部译文的唯一契约。每一篇译文都必须与源文件（`public/md-src/docs/` 下同名 `.md`）逐行对应，只翻译自然语言。
+本文件是 `content-zh/docs/` 全部译文的唯一契约。每一篇译文都必须与源文件（`public/md-src/docs/` 下同名 `.md`）逐行对应，只翻译自然语言。
 
 ## 一、必须保留原样的内容
 
@@ -132,5 +132,5 @@ slug 按 GitHub/fumadocs 规则生成：小写拉丁字母保留，中文原样�
 ## 五、试点与全量
 
 1. 先翻译 8 篇试点，确认文风与术语后再全量 132 篇。
-2. 每篇译文由独立 subagent 完成，产出 `docs-zh/` 下与源文件相同的相对路径。
+2. 每篇译文由独立 subagent 完成，产出 `content-zh/docs/` 下与源文件相同的相对路径。
 3. 完成后运行 `node scripts/verify-docs-zh.js`，结构校验必须零错误。

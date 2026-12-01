@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  Structural verification for docs-zh/** against the English snapshot in
+  Structural verification for content-zh/docs/** against the English snapshot in
   public/md-src/**.
 
   A translation may rewrite prose, but it must not change the page's skeleton:
@@ -9,12 +9,12 @@
   order. This script compares both files on those axes and fails loudly.
 
   Links to other docs pages are compared by the page they point at, not by
-  spelling: docs-zh uses relative links between translated files, and an
+  spelling: content-zh/docs uses relative links between translated files, and an
   anchor must follow the heading it pointed at (see scripts/lib/docs-zh-links.js).
 
   Usage:
     node scripts/verify-docs-zh.js                 # check every translated file
-    node scripts/verify-docs-zh.js docs-zh/a.md …  # check specific files
+    node scripts/verify-docs-zh.js content-zh/docs/a.md …  # check specific files
 
   Exit code 1 on any problem.
 */
@@ -29,13 +29,13 @@ const {
 } = require("./lib/docs-zh-links.js");
 
 const ROOT = process.cwd();
-// docs-zh/ mirrors the /docs URL space: docs-zh/observability/overview.md is
-// the translation of public/md-src/docs/observability/overview.md, and
-// docs-zh/index.md is the translation of the /docs landing page,
+// content-zh/docs/ mirrors the /docs URL space: content-zh/docs/observability/overview.md
+// is the translation of public/md-src/docs/observability/overview.md, and
+// content-zh/docs/index.md is the translation of the /docs landing page,
 // public/md-src/docs.md.
 const SRC_DIR = path.join(ROOT, "public", "md-src", "docs");
 const LANDING_SOURCE = path.join(ROOT, "public", "md-src", "docs.md");
-const OUT_DIR = path.join(ROOT, "docs-zh");
+const OUT_DIR = path.join(ROOT, "content-zh", "docs");
 
 /** Map an output-relative path to its English source file. */
 function sourceFor(rel) {
@@ -298,7 +298,7 @@ function checkOne(rel, { quiet = false } = {}) {
       continue;
     const page = pageForTarget(link.target);
     if (!page) {
-      problems.push(`link ${link.href} resolves outside docs-zh`);
+      problems.push(`link ${link.href} resolves outside content-zh/docs`);
       continue;
     }
     if (!fs.existsSync(path.join(OUT_DIR, page))) {

@@ -1,12 +1,12 @@
 /**
- * Shared link machinery for the docs-zh translation tree.
+ * Shared link machinery for the content-zh/docs translation tree.
  *
- * docs-zh deliberately links between translated pages with relative file
+ * content-zh/docs deliberately links between translated pages with relative file
  * links instead of absolute https://langfuse.com/docs/... URLs, so that the
  * translation can be read and navigated as a plain folder. This module owns
  * the one canonical mapping both directions use:
  *
- *   absolute document URL  <->  relative link between docs-zh files
+ *   absolute document URL  <->  relative link between content-zh/docs files
  *   English heading anchor  ->  slug of the same heading in the translation
  *
  * Anchor resolution needs both layers of the site: public/md-src/docs holds
@@ -23,7 +23,7 @@ const { createRequire } = require("module");
 const ROOT = process.cwd();
 const SRC_DIR = path.join(ROOT, "public", "md-src", "docs");
 const MDX_DIR = path.join(ROOT, "content", "docs");
-const OUT_DIR = path.join(ROOT, "docs-zh");
+const OUT_DIR = path.join(ROOT, "content-zh", "docs");
 
 const DOCS_URL = "https://langfuse.com/docs";
 const EXPLICIT_ID = /\s*\[#([a-z0-9-]+)\]\s*$/;
@@ -144,11 +144,11 @@ function translatedSlugs(rel) {
 }
 
 /**
- * Canonical form of a link in a docs-zh page, so absolute document URLs and
+ * Canonical form of a link in a content-zh/docs page, so absolute document URLs and
  * relative links between translated files compare equal.
  *
  * @param {string} url
- * @param {string} rel page the link appears on, relative to docs-zh
+ * @param {string} rel page the link appears on, relative to content-zh/docs
  * @returns {{target: string, fragment: string | null}}
  */
 function canonicalLink(url, rel) {

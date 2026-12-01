@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
-  Rewrite links in docs-zh/** that point at a translated page
+  Rewrite links in content-zh/docs/** that point at a translated page
   (`https://langfuse.com/docs/<path>`) into relative links between the
   translated files.
 
-  A link is rewritten only when its target has a file under docs-zh/. Links to
+  A link is rewritten only when its target has a file under content-zh/docs/. Links to
   pages outside the translation tree keep their URL. Anchors follow the heading
   they pointed at, so a cross-page link that named an English heading continues
   to land on the same heading after translation.
@@ -44,7 +44,7 @@ function maskInlineCode(line) {
   return line.replace(/`[^`]*`/g, (match) => " ".repeat(match.length));
 }
 
-/** Relative path from `rel` to `target` within docs-zh. */
+/** Relative path from `rel` to `target` within content-zh/docs. */
 function relativeTo(rel, target) {
   return path.posix.relative(path.posix.dirname(rel), target);
 }
