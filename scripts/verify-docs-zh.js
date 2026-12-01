@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 /*
-  Structural verification for content-zh/docs/** against the English snapshot in
-  public/md-src/**.
+  Structural verification for content-zh/{docs,academy}/** against the English
+  snapshot in public/md-src/**.
 
   A translation may rewrite prose, but it must not change the page's skeleton:
   heading levels, fenced code blocks and their info strings, fenced code
   contents, link targets, image targets, inline code spans, tables, and JSX tag
   order. This script compares both files on those axes and fails loudly.
 
-  Links to other docs pages are compared by the page they point at, not by
-  spelling: content-zh/docs uses relative links between translated files, and an
-  anchor must follow the heading it pointed at (see scripts/lib/docs-zh-links.js).
+  Links to other pages are compared by the page they point at, not by spelling:
+  the translation uses relative links between translated files (and may cross
+  between the docs and academy trees), and an anchor must follow the heading it
+  pointed at (see scripts/lib/docs-zh-links.js).
 
   Usage:
     node scripts/verify-docs-zh.js                 # check every translated file
-    node scripts/verify-docs-zh.js content-zh/docs/a.md …  # check specific files
+    node scripts/verify-docs-zh.js content-zh/academy/a.md …  # check specific files
 
   Exit code 1 on any problem.
 */
@@ -22,29 +23,23 @@
 const fs = require("fs");
 const path = require("path");
 const {
+  ROOT,
+  TREES,
+  TREE_IDS,
+  canonicalImage,
   canonicalLink,
+  listMarkdownFiles,
+  outputFile,
   pageForTarget,
   sourceAnchorIndex,
+  sourceFile,
   translatedSlugAt,
 } = require("./lib/docs-zh-links.js");
 
-const ROOT = process.cwd();
-// content-zh/docs/ mirrors the /docs URL space: content-zh/docs/observability/overview.md
-// is the translation of public/md-src/docs/observability/overview.md, and
-// content-zh/docs/index.md is the translation of the /docs landing page,
-// public/md-src/docs.md.
-const SRC_DIR = path.join(ROOT, "public", "md-src", "docs");
-const LANDING_SOURCE = path.join(ROOT, "public", "md-src", "docs.md");
-const OUT_DIR = path.join(ROOT, "content-zh", "docs");
-
-/** Map an output-relative path to its English source file. */
-function sourceFor(rel) {
-  return rel === "index.md" ? LANDING_SOURCE : path.join(SRC_DIR, rel);
-}
-
-// Artifacts of the md-src conversion: a `<div className="…">` whose class
-// string is split across lines leaves the tail of the attribute behind.
-const ARTIFACT_LINE = /^[a-z0-9[\]&>.:\- ]*"\>$|^\s*h2\]:mt-6 \[&>h2\]:mb-4">$/;
+// content-zh/docs mirrors the /docs URL space and content-zh/academy mirrors
+// /academy: content-zh/academy/tracing.md is the translation of
+// public/md-src/academy/tracing.md, and content-zh/academy/index.md is the
+// translation of the /academy landing page, public/md-src/academy.md.
 const AGENT_FOOTER = "<!-- agent-instructions -->";
 
 /** Split into fenced / unfenced segments, preserving the fence markers. */
@@ -70,6 +65,10 @@ function segments(text) {
   }
   return out;
 }
+
+// Artifacts of the md-src conversion: a `<div className="…">` whose class
+// string is split across lines leaves the tail of the attribute behind.
+const ARTIFACT_LINE = /^[a-z0-9[\]&>.:\- ]*"\>$|^\s*h2\]:mt-6 \[&>h2\]:mb-4">$/;
 
 /** Remove the agent footer and known conversion artifacts. */
 function normalize(text) {
@@ -100,7 +99,7 @@ function splitFrontmatter(text) {
 }
 
 /** Structural fingerprint of a Markdown page. */
-function fingerprint(raw, rel) {
+function fingerprint(raw, rel, treeId) {
   const text = normalize(raw);
   const { keys, body } = splitFrontmatter(text);
   const parts = segments(body);
@@ -126,7 +125,10 @@ function fingerprint(raw, rel) {
     let tableCols = null;
     for (const line of lines) {
       const heading = line.match(/^(#{1,6})\s+(.*)$/);
-      if (heading) headings.push(heading[1].length);
+      if (heading) {
+        headings.push(heading[1].length);
+        continue;
+      }
 
       if (/^\s*\|.*\|\s*$/.test(line)) {
         const cols = line
@@ -144,15 +146,8 @@ function fingerprint(raw, rel) {
 
       for (const m of line.matchAll(/<([A-Za-z][A-Za-z0-9.]*)/g))
         jsxTags.push(m[1]);
-      for (const m of line.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g))
-        images.push(m[1]);
-      for (const m of line.matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]+)/g)) {
-        // In-page anchors and links between docs pages are compared by the
-        // page they point at plus the heading they target, not verbatim:
-        // translating a heading changes its slug, and a link to another
-        // translated page becomes a relative path.
-        links.push({ href: m[1], ...canonicalLink(m[1], rel) });
-      }
+      // Inline code is per line: a backtick span never wraps, and pairing
+      // across lines would join two unrelated spans.
       const withoutLinks = line
         .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
         .replace(/\[[^\]]*\]\([^)]*\)/g, " ")
@@ -161,6 +156,23 @@ function fingerprint(raw, rel) {
         inlineCode.push(m[1].trim());
     }
     if (tableCols) tables.push(tableCols);
+
+    // Links and inline code are collected from the whole prose block, not per
+    // line: a source link label may wrap across lines while the translation
+    // keeps it on one, which would otherwise shift every later index.
+    const block = lines.join("\n");
+    for (const m of block.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g))
+      // An image is compared by the file it shows, not by spelling: the
+      // translation points at the local file under public/ so a Markdown
+      // preview renders it without a site.
+      images.push({ href: m[1], ...canonicalImage(m[1], rel, treeId) });
+    for (const m of block.matchAll(/(?<!!)\[[^\]]*\]\(([^)\s]+)/g)) {
+      // In-page anchors and links between translated pages are compared by
+      // the page they point at plus the heading they target, not verbatim:
+      // translating a heading changes its slug, and a link to another
+      // translated page becomes a relative path.
+      links.push({ href: m[1], ...canonicalLink(m[1], rel, treeId) });
+    }
   }
 
   return {
@@ -219,46 +231,47 @@ function untranslatedLines(raw) {
       const words = stripped.split(/\s+/).filter((w) => /[A-Za-z]/.test(w));
       if (words.length < 8) continue;
       if (/[\u4e00-\u9fff]/.test(stripped)) continue;
+      // A bibliography entry is a list item that holds nothing but the
+      // publication title and its link. Titles of external works stay in
+      // English, so such a line is not untranslated prose.
+      const citationOnly = line
+        .replace(/^\s*(?:\d+\.|[-*])\s+/, "")
+        .replace(/!?\[[^\]]*\]\([^)]*\)/g, "")
+        .replace(/<[^>]*>/g, "")
+        .replace(/[`*_~()[\]{}.,;:!?「」、。，]/g, "")
+        .trim();
+      if (!citationOnly) continue;
       offenders.push(stripped.slice(0, 110));
     }
   }
   return offenders;
 }
 
-function listMarkdown(dir, base = dir) {
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...listMarkdown(full, base));
-    else if (entry.name.endsWith(".md") && !entry.name.startsWith("_")) {
-      out.push(path.relative(base, full).split(path.sep).join("/"));
-    }
-  }
-  return out;
-}
-
 // CI (scripts/check-middle-dot.js) bans literal escape spellings of the middle
 // dot, so the character class is built from code points instead.
 const MIDDLE_DOT = new RegExp(`[${String.fromCharCode(0xb7, 0x2219, 0x22c5)}]`);
 
-function checkOne(rel, { quiet = false } = {}) {
-  const englishPath = sourceFor(rel);
-  const chinesePath = path.join(OUT_DIR, rel);
+function checkOne(treeId, rel, { quiet = false } = {}) {
+  const englishPath = sourceFile(treeId, rel);
+  const chinesePath = outputFile(treeId, rel);
+  const label = `${treeId}/${rel}`;
   const problems = [];
 
   if (!fs.existsSync(chinesePath)) {
     return [
-      `${rel}: missing translation (expected ${path.relative(ROOT, chinesePath)})`,
+      `${label}: missing translation (expected ${path.relative(ROOT, chinesePath)})`,
     ];
   }
   if (!fs.existsSync(englishPath)) {
-    return [`${rel}: no English source at ${path.relative(ROOT, englishPath)}`];
+    return [
+      `${label}: no English source at ${path.relative(ROOT, englishPath)}`,
+    ];
   }
 
   const english = fs.readFileSync(englishPath, "utf8");
   const chinese = fs.readFileSync(chinesePath, "utf8");
-  const a = fingerprint(english, rel);
-  const b = fingerprint(chinese, rel);
+  const a = fingerprint(english, rel, treeId);
+  const b = fingerprint(chinese, rel, treeId);
 
   if (a.keys.join(",") !== b.keys.join(",")) {
     problems.push(
@@ -298,11 +311,13 @@ function checkOne(rel, { quiet = false } = {}) {
       continue;
     const page = pageForTarget(link.target);
     if (!page) {
-      problems.push(`link ${link.href} resolves outside content-zh/docs`);
+      problems.push(`link ${link.href} resolves outside content-zh`);
       continue;
     }
-    if (!fs.existsSync(path.join(OUT_DIR, page))) {
-      problems.push(`link ${link.href} points at missing page ${page}`);
+    if (!fs.existsSync(outputFile(page.tree, page.rel))) {
+      problems.push(
+        `link ${link.href} points at missing page ${page.tree}/${page.rel}`,
+      );
     }
   }
   for (let i = 0; i < Math.min(a.links.length, b.links.length); i += 1) {
@@ -310,12 +325,12 @@ function checkOne(rel, { quiet = false } = {}) {
     const link = b.links[i];
     if (sourceLink.target !== link.target) continue;
     const page = pageForTarget(link.target);
-    if (!page || !fs.existsSync(path.join(OUT_DIR, page))) continue;
+    if (!page || !fs.existsSync(outputFile(page.tree, page.rel))) continue;
     // A link to a translated page must be written as a relative link between
-    // the translated files, not as an absolute langfuse.com/docs URL.
+    // the translated files, not as an absolute langfuse.com URL.
     if (/^https?:\/\//.test(link.href)) {
       problems.push(
-        `link ${link.href} points at translated page ${page} but must be a relative link`,
+        `link ${link.href} points at translated page ${page.tree}/${page.rel} but must be a relative link`,
       );
       continue;
     }
@@ -325,25 +340,30 @@ function checkOne(rel, { quiet = false } = {}) {
     // heading in the source (a stale link, or an id that only the UI owns)
     // has nothing to follow and must stay verbatim.
     const sourceHeading = sourceLink.fragment
-      ? sourceAnchorIndex(page, sourceLink.fragment)
+      ? sourceAnchorIndex(page.tree, page.rel, sourceLink.fragment)
       : null;
     if (sourceLink.fragment && sourceHeading === -1) {
       if (link.fragment !== sourceLink.fragment) {
         problems.push(
-          `link ${link.href}: anchor #${sourceLink.fragment} matches no heading on ${page} and must stay unchanged, found #${link.fragment}`,
+          `link ${link.href}: anchor #${sourceLink.fragment} matches no heading on ${page.rel} and must stay unchanged, found #${link.fragment}`,
         );
       }
       continue;
     }
     const expected =
-      sourceHeading === null ? null : translatedSlugAt(page, sourceHeading);
+      sourceHeading === null
+        ? null
+        : translatedSlugAt(page.tree, page.rel, sourceHeading);
     if (link.fragment !== expected) {
       problems.push(
-        `link ${link.href}: expected ${expected === null ? "no fragment" : `#${expected}`} for ${page}${sourceLink.fragment ? `#${sourceLink.fragment}` : ""}, found ${link.fragment === null ? "no fragment" : `#${link.fragment}`}`,
+        `link ${link.href}: expected ${expected === null ? "no fragment" : `#${expected}`} for ${link.target}${sourceLink.fragment ? `#${sourceLink.fragment}` : ""}, found ${link.fragment === null ? "no fragment" : `#${link.fragment}`}`,
       );
     }
   }
-  const imageDiff = firstDiff(a.images, b.images);
+  const imageDiff = firstDiff(
+    a.images.map((i) => i.target),
+    b.images.map((i) => i.target),
+  );
   if (imageDiff) problems.push(`image targets: ${imageDiff}`);
   const codeDiff = firstDiff(a.inlineCode, b.inlineCode);
   if (codeDiff) problems.push(`inline code: ${codeDiff}`);
@@ -375,20 +395,52 @@ function checkOne(rel, { quiet = false } = {}) {
   for (const line of untranslatedLines(chinese).slice(0, 5)) {
     problems.push(`untranslated prose: ${line}`);
   }
-  if (!quiet) console.log(`${problems.length ? "FAIL" : "ok  "} ${rel}`);
+  if (!quiet) console.log(`${problems.length ? "FAIL" : "ok  "} ${label}`);
   return problems;
+}
+
+/** Tree a CLI path belongs to, plus its page path. */
+function targetForPath(arg) {
+  const abs = path.resolve(ROOT, arg);
+  const asRels = (dir, base) =>
+    listMarkdownFiles(dir).map((rel) => ({ treeId: base, rel }));
+  for (const id of TREE_IDS) {
+    const dir = TREES[id].outDir;
+    if (abs === dir) return asRels(dir, id);
+    if (abs.startsWith(dir + path.sep)) {
+      const rel = path.relative(dir, abs).split(path.sep).join("/");
+      if (fs.existsSync(abs) && fs.statSync(abs).isDirectory())
+        return asRels(abs, id);
+      return { treeId: id, rel };
+    }
+  }
+  return null;
 }
 
 function main() {
   const args = process.argv.slice(2);
   const targets = args.length
-    ? args.map((a) =>
-        path.relative(OUT_DIR, path.resolve(ROOT, a)).split(path.sep).join("/"),
-      )
-    : listMarkdown(OUT_DIR);
+    ? args.flatMap((arg) => {
+        const target = targetForPath(arg);
+        if (!target) {
+          console.error(
+            `${arg}: not inside content-zh/${TREE_IDS.join(" or content-zh/")}`,
+          );
+          process.exit(1);
+        }
+        return Array.isArray(target) ? target : [target];
+      })
+    : TREE_IDS.flatMap((id) =>
+        fs.existsSync(TREES[id].outDir)
+          ? listMarkdownFiles(TREES[id].outDir).map((rel) => ({
+              treeId: id,
+              rel,
+            }))
+          : [],
+      );
 
   const all = [];
-  for (const rel of targets) all.push(...checkOne(rel));
+  for (const { treeId, rel } of targets) all.push(...checkOne(treeId, rel));
 
   if (all.length) {
     console.error(`\n${all.length} problem(s):`);
@@ -409,5 +461,4 @@ module.exports = {
   normalize,
   splitFrontmatter,
   segments,
-  sourceFor,
 };

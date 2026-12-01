@@ -8,7 +8,7 @@ description: 在 Langfuse（开源）中管理与版本化你的提示词。获�
 
 提示词管理是一种系统性方法，用于为你的 LLM 应用存储、版本化和获取提示词。你不必在应用代码中硬编码提示词，而是集中在 Langfuse 中管理它们。
 
-![提示词管理界面，展示版本历史、production 标签、结构化指令、变量以及可复用的提示词引用](https://langfuse.com/images/docs/prompt-management.png)
+![提示词管理界面，展示版本历史、production 标签、结构化指令、变量以及可复用的提示词引用](../../../public/images/docs/prompt-management.png)
 
 [**观看这段演示**](https://langfuse.com/watch-demo)，了解 Langfuse 提示词管理以及如何把它接入你的应用。
 

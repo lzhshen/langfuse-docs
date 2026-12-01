@@ -10,7 +10,7 @@ sidebarTitle: 数据集
 
 _Langfuse 数据集视图_
 
-![数据集](https://langfuse.com/images/docs/datasets-overview.png)
+![数据集](../../../../public/images/docs/datasets-overview.png)
 
 ## 为什么使用数据集？
 
@@ -18,7 +18,7 @@ _Langfuse 数据集视图_
 - 与团队协作创建并收集数据集条目
 - 为测试数据提供唯一可信来源
 
-关于如何确定数据集范围、挑选贴近真实的输入，以及编写你真正可以据此评估的预期输出，请阅读 [在 Langfuse Academy 中设计数据集](https://langfuse.com/academy/datasets/designing-great-datasets)。
+关于如何确定数据集范围、挑选贴近真实的输入，以及编写你真正可以据此评估的预期输出，请阅读 [在 Langfuse Academy 中设计数据集](../../../academy/datasets/designing-great-datasets.md)。
 
 ## 快速开始
 
@@ -71,7 +71,7 @@ await langfuse.api.datasets.create({
 1. **导航到** `Your Project` > `Datasets`
 2. **点击** `+ New dataset` 创建新的数据集。
 
-![创建数据集](https://langfuse.com/images/docs/create_dataset.png)
+![创建数据集](../../../../public/images/docs/create_dataset.png)
 
 ### 上传或创建新的数据集条目
 
@@ -364,7 +364,7 @@ const datasetLatest = await langfuse.dataset.get("my-dataset");
 
 导航到 **Datasets** → **选择一个数据集** → **Items 标签页** → 切换 **Version view**，即可查看所有数据集版本。
 
-![数据集版本视图](https://langfuse.com/images/docs/dataset-versioned-items.png)
+![数据集版本视图](../../../../public/images/docs/dataset-versioned-items.png)
 
 ### 在带版本的数据集上运行实验
 
@@ -433,7 +433,7 @@ const result = await versionedDataset.runExperiment({
 5. 实验将针对数据集在该特定时间点的状态运行
 6. 如果未选择版本，实验将针对最新版本运行
 
-![数据集版本选择](https://langfuse.com/images/docs/dataset-versioned-items.png)
+![数据集版本选择](../../../../public/images/docs/dataset-versioned-items.png)
 
 这种方式通过以下能力确保可复现性：
 
@@ -616,7 +616,7 @@ await langfuse.dataset.createItem({
 
 在 UI 中，点击条目 id 即可编辑条目。要归档或删除条目，点击条目旁的三个点，选择 `Archive` 或 `Delete`。
 
-![删除条目](https://langfuse.com/images/docs/dataset-delete-items.png)
+![删除条目](../../../../public/images/docs/dataset-delete-items.png)
 
 ## 数据集实验
 

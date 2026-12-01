@@ -20,7 +20,7 @@ skill 是交给 agent 的一套指令。它和提示词类似，但可以包含�
 
 现在你可以在 Langfuse 中存储 agent skill 并为其建立版本。每个 skill 都包含一个 `SKILL.md` 文件，其中是任务指令，以及可选的配套文件，例如参考文档或脚本。
 
-![Skills 列表，包含四个客服 skill，以及描述和版本标签。](https://langfuse.com/images/changelog/2026-11-03-skill-management-list.png)
+![Skills 列表，包含四个客服 skill，以及描述和版本标签。](../../../public/images/changelog/2026-11-03-skill-management-list.png)
 
 ## 发布并为 skill 建立版本
 

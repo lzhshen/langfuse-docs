@@ -151,11 +151,11 @@ LLM-as-a-Judge 评估器可以运行在**观测**（单个操作）或**实验**
 
 进入评估器页面并点击 **New evaluator**。在模板库中选择 **LLM-as-a-Judge** 以从空白提示词开始，或者选择一个 Langfuse 提供的模板。模板会预填一个新的评估器，你可以随意编辑而不改动原模板。
 
-![评估器页面，带 New evaluator 按钮](https://langfuse.com/images/docs/evaluation/create-evaluator.png)
+![评估器页面，带 New evaluator 按钮](../../../../public/images/docs/evaluation/create-evaluator.png)
 
 ### 定义评估器
 
-评估器定义了数据如何被评分：它的[裁判提示词](https://langfuse.com/academy/evaluate/writing-evaluators#writing-a-good-llm-as-a-judge)、模型、评分定义以及默认变量映射。[规则](../core-concepts.md#评估器与规则)则挑出它要运行的传入观测。
+评估器定义了数据如何被评分：它的[裁判提示词](../../../academy/evaluate/writing-evaluators.md#编写好的-llm-as-a-judge)、模型、评分定义以及默认变量映射。[规则](../core-concepts.md#评估器与规则)则挑出它要运行的传入观测。
 
 1. 选择要使用的模型。使用[项目默认模型](#项目默认模型)，或者为该评估器设置专用模型。
 2. 编写或编辑评估提示词，用 `{{variables}}` 表示裁判需要的数据，例如 `{{input}}`、`{{output}}` 或 `{{ground_truth}}`。
@@ -169,7 +169,7 @@ LLM-as-a-Judge 评估器可以运行在**观测**（单个操作）或**实验**
 
 在右侧筛选有代表性的样本观测，选中一个并运行评估器。查看评分与推理，然后反复调整模型、提示词、评分定义或映射，直到结果符合需要。
 
-![用样本观测测试 LLM-as-a-Judge 评估器](https://langfuse.com/images/docs/evaluation/test-llm-evaluator.png)
+![用样本观测测试 LLM-as-a-Judge 评估器](../../../../public/images/docs/evaluation/test-llm-evaluator.png)
 
 ### 保存评估器
 
@@ -284,7 +284,7 @@ LLM-as-a-Judge 评估器由 Langfuse 的 **worker** 执行：它从队列中取�
 你可以在追踪表中筛选环境 `langfuse-llm-as-a-judge`，从而显示 LLM-as-a-Judge 的执行追踪：
 
 ![追踪表筛选到 langfuse-llm-as-a-judge
-  环境](https://langfuse.com/images/docs/evaluation/llm-as-a-judge-debug-traces.png)
+  环境](../../../../public/images/docs/evaluation/llm-as-a-judge-debug-traces.png)
 
 <Details>
 <Summary>LLM-as-a-Judge 执行状态</Summary>
@@ -346,9 +346,9 @@ LLM-as-a-Judge 是一种评估方法，用一个大型语言模型（「裁判�
 
 ## 相关资源
 
-- [Langfuse Academy：评估](https://langfuse.com/academy/evaluate)讲述 LLM-as-a-judge 如何与人工审核、代码评估器配合使用。
-- [编写好的评估器](https://langfuse.com/academy/evaluate/writing-evaluators)说明如何设计你可以信赖的裁判提示词。
-- [选择评估什么](https://langfuse.com/academy/evaluate/choosing-what-to-evaluate)帮你判断哪些质量检查值得自动化。
+- [Langfuse Academy：评估](../../../academy/evaluate.md)讲述 LLM-as-a-judge 如何与人工审核、代码评估器配合使用。
+- [编写好的评估器](../../../academy/evaluate/writing-evaluators.md)说明如何设计你可以信赖的裁判提示词。
+- [选择评估什么](../../../academy/evaluate/choosing-what-to-evaluate.md)帮你判断哪些质量检查值得自动化。
 - [校准你的 LLM-as-a-judge](https://langfuse.com/guides/llm-as-a-judge-calibration-skill)检查你的裁判是否与你自己标注用例的方式一致。
 - [评分分析](../scores/score-analytics.md#人工标注与-ai-标注的一致性)衡量裁判评分与人工标注评分之间的一致程度，例如用 Cohen's Kappa 和混淆矩阵。
 

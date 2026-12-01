@@ -24,7 +24,7 @@ description: 为 LLM 应用的指标设置基于阈值的告警，并在阈值�
 
 你可以通过 Slack 接收通知，在 [PagerDuty](https://langfuse.com/integrations/other/pagerduty) 中呼叫值班团队，触发 GitHub Actions，或调用自己的 Webhook。
 
-![告警列表，显示每条告警的严重程度、名称和标签](https://langfuse.com/images/docs/monitors-list.png)
+![告警列表，显示每条告警的严重程度、名称和标签](../../../../public/images/docs/monitors-list.png)
 
 ## 权限
 

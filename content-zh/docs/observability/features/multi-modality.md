@@ -23,15 +23,15 @@ _示例_
 
 **图片**
 
-      ![Langfuse UI 中的追踪](https://langfuse.com/images/docs/multi-modal-trace-image.png)
+      ![Langfuse UI 中的追踪](../../../../public/images/docs/multi-modal-trace-image.png)
 
 **音频**
 
-      ![Langfuse UI 中的追踪](https://langfuse.com/images/docs/multi-modal-trace-audio.png)
+      ![Langfuse UI 中的追踪](../../../../public/images/docs/multi-modal-trace-audio.png)
 
 **附件**
 
-      ![Langfuse UI 中的追踪](https://langfuse.com/images/docs/multi-modal-trace-attachment.png)
+      ![Langfuse UI 中的追踪](../../../../public/images/docs/multi-modal-trace-attachment.png)
 
 ## 可用性
 

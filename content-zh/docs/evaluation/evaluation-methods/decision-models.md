@@ -13,7 +13,7 @@ description: 使用决策模型对观测提出有类型的问题，并写入结�
 <span id="how-jev-as-a-judge-works" />
 <span id="why-use-jev-as-a-judge" />
 
-![带 Score 问题、映射输入和实时测试结果的决策模型评估器](https://langfuse.com/images/docs/evaluation/configure-decision-model-evaluator.png)
+![带 Score 问题、映射输入和实时测试结果的决策模型评估器](../../../../public/images/docs/evaluation/configure-decision-model-evaluator.png)
 
 ## 分步设置
 
@@ -23,7 +23,7 @@ description: 使用决策模型对观测提出有类型的问题，并写入结�
 
 打开 [Evaluators 页面](https://cloud.langfuse.com/project/~/evals)，点击 **New evaluator**。选择 **New decision model evaluator**，然后选择一个连接和模型。如果还没有连接，请在 **Settings → LLM Connections** 下添加。
 
-![模板库中的新决策模型评估器，包含一个 Yes / no 问题](https://langfuse.com/images/docs/evaluation/create-decision-model-evaluator.png)
+![模板库中的新决策模型评估器，包含一个 Yes / no 问题](../../../../public/images/docs/evaluation/create-decision-model-evaluator.png)
 
 ### 定义问题
 
@@ -119,7 +119,7 @@ description: 使用决策模型对观测提出有类型的问题，并写入结�
 
 - [在 Langfuse 中捕捉对话信号](https://langfuse.com/blog/2026-09-23-catching-conversation-signals-in-langfuse)：用 User Conversation Signal 模板为线上生产聊天评分。
 - [使用 TypeSafe 的 Jev 做评估](https://langfuse.com/blog/2026-09-18-using-typesafes-jev-for-evals)：Jev 适合什么场景，以及 Jev-as-a-judge 的完整演示。
-- [编写好的评估器](https://langfuse.com/academy/evaluate/writing-evaluators)：如何定义站得住脚的评估标准。
+- [编写好的评估器](../../../academy/evaluate/writing-evaluators.md)：如何定义站得住脚的评估标准。
 - [TypeSafe 文档](https://docs.typesafe.ai/introduction)：问题原语、模型版本和已知限制。
 
 ## GitHub 讨论

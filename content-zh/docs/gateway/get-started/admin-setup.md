@@ -25,13 +25,13 @@ _**自托管 Langfuse？** 网关是一个独立服务，与 Langfuse 一起运�
 - **项目**，即网关记录 generation 的地方
 - [数据摄取模式](../features/tracing.md#摄取模式)：`FULL`（输入与输出）或 `USAGE`（仅用量与成本，也是默认值）。自托管部署还提供 `NONE`（只路由，不记录）。
 
-  ![网关设置页面，第一步是在 Full 与 Usage 两种数据摄取模式之间选择，以及选择用来记录的项目](https://langfuse.com/images/docs/ai-gateway/setup-ingestion-mode.png)
+  ![网关设置页面，第一步是在 Full 与 Usage 两种数据摄取模式之间选择，以及选择用来记录的项目](../../../../public/images/docs/ai-gateway/setup-ingestion-mode.png)
 
 ### 添加提供商连接
 
 在同一页面上，选择 **Add connection**，为你想要使用的模型提供商添加 [API 密钥](../concepts.md#密钥与连接)。连接的 **name** 会成为其[模型 ID](../features/models.md#模型-id) 的前缀。
 
-![添加连接对话框，包含提供商、名称和密钥字段](https://langfuse.com/images/docs/ai-gateway/setup-add-provider-credential.png)
+![添加连接对话框，包含提供商、名称和密钥字段](../../../../public/images/docs/ai-gateway/setup-add-provider-credential.png)
 
 关于可以添加哪些提供商，以及如何把连接指向你自己的端点，参见[支持的提供商](../features/models.md#支持的提供商)与[自定义基础 URL](../features/models.md#自定义-base-url)。
 

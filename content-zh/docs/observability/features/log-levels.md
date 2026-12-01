@@ -10,7 +10,7 @@ sidebarTitle: 日志级别
 
 除了级别，你还可以加上 `statusMessage`，提供额外的上下文。
 
-![追踪的日志级别与 statusMessage](https://langfuse.com/images/docs/trace-log-level.png)
+![追踪的日志级别与 statusMessage](../../../../public/images/docs/trace-log-level.png)
 
 **Python SDK**
 

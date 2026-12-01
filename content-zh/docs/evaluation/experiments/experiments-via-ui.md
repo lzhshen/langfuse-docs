@@ -154,17 +154,17 @@ Question: {{question}}
 - **进入** `Your Project` > `Datasets`
 - **点击**你要为其启动实验的数据集
 
-  ![带有 capital-cities 基准的数据集列表](https://langfuse.com/images/docs/navigate-to-dataset.png)
+  ![带有 capital-cities 基准的数据集列表](../../../../public/images/docs/navigate-to-dataset.png)
 
 ### 打开设置页面
 
 **点击** `Run experiment` 打开设置页面
 
-![数据集 Experiments 标签页与 Run experiment 按钮](https://langfuse.com/images/docs/trigger-process.png)
+![数据集 Experiments 标签页与 Run experiment 按钮](../../../../public/images/docs/trigger-process.png)
 
 **点击** `Configure`，它位于 `via User Interface` 下。
 
-![选中 via User Interface 的 Run Experiment 对话框](https://langfuse.com/images/docs/trigger-process-2.png)
+![选中 via User Interface 的 Run Experiment 对话框](../../../../public/images/docs/trigger-process-2.png)
 
 ### 配置实验
 
@@ -181,7 +181,7 @@ Question: {{question}}
 6. **可选地选择**你要使用的评估器
 7. **点击** `Create` 触发实验
 
-![UI 实验的提示词与模型配置](https://langfuse.com/images/docs/configure_dataset_run.png)
+![UI 实验的提示词与模型配置](../../../../public/images/docs/configure_dataset_run.png)
 
 **结构化输出**确保 LLM 响应符合特定的 JSON
 schema。当你需要为评估或下游处理获得一致、可解析的输出时，这很有用。你在

@@ -14,7 +14,7 @@ description: 将应用版本与基线对比，检查单个回归，并在 Langfu
 
 打开[实验](https://cloud.langfuse.com/project/~/experiments)，选中要对比的运行，然后打开对比视图。把已评审的发布运行选作基线。
 
-![在实验表中选中三个实验运行，对比按钮可用](https://langfuse.com/images/docs/experiment-comparison-selection.png)
+![在实验表中选中三个实验运行，对比按钮可用](../../../../public/images/docs/experiment-comparison-selection.png)
 
 做发布决策时，基线和候选要使用相同的数据集版本和评估器定义。在实验元数据中记录应用的 commit、提示词或模型版本，以及评估器版本。数据集版本固定了测试数据，但不会让模型输出变得确定。
 
@@ -41,7 +41,7 @@ _[视频：对比两个实验](https://static.langfuse.com/docs-videos/compare-e
 
 打开失败条目的追踪。检查应用输出，以及产生该输出的中间检索、模型调用或工具。例如，退款时限回答错误，可能来自检索到的过时政策文本，也可能来自模型忽略了正确的政策。
 
-![对比表旁打开的实验条目追踪，显示输入、输出、评分和标注控件](https://langfuse.com/images/docs/experiment-comparison-peek-view.png)
+![对比表旁打开的实验条目追踪，显示输入、输出、评分和标注控件](../../../../public/images/docs/experiment-comparison-peek-view.png)
 
 把应用失败与评估器误判区分开。好的改述可能通不过字符串检查；流畅的回答也可能包含没有依据的说法。用[人工评分](../evaluation-methods/scores-via-ui.md)记录评审结果和失败原因。评审需要跨团队共享时，使用[标注队列](../evaluation-methods/annotation-queues.md)。
 

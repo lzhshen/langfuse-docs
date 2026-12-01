@@ -10,7 +10,7 @@ Langfuse 会追踪应用中每次 LLM 调用的用量与成本，让你可以按
 
 ![Langfuse 中的成本追踪仪表盘，展示按模型划分的成本、成本随时间的变化，
   以及按成本排名的前几位用户和
-  用例](https://langfuse.com/images/docs/cost-tracking-dashboard.png)
+  用例](../../../../public/images/docs/cost-tracking-dashboard.png)
 
 对大多数用户来说，成本追踪开箱即用。Langfuse 内置了 OpenAI、Anthropic 和 Google 热门模型的价格，多数[集成](https://langfuse.com/integrations)会自动捕获用量与成本，因此大多数情况下你无需做任何配置。
 
@@ -30,7 +30,7 @@ Langfuse 会追踪应用中每次 LLM 调用的用量与成本，让你可以按
 - **成本明细（Cost details）**：各用量类型的美元成本
 
   ![Langfuse 界面中的模型成本
-拆分](https://langfuse.com/images/docs/costs-and-usage-example.png)
+拆分](../../../../public/images/docs/costs-and-usage-example.png)
 
 两者都记录在[类型](https://langfuse.com/docs/observability/features/observation-types)为 `generation` 和 `embedding` 的观测上。用量必须摄取，而成本可以有两种来源：
 
@@ -64,7 +64,7 @@ Langfuse 内置了**一份预定义的热门模型列表**，包括 **OpenAI、A
 你可以在 **Project Settings > Models** 中管理价格，为单个项目添加[自定义模型定义](#添加自定义模型定义)，或添加[组织范围的模型定义](#组织级模型定义)，也可以通过 [GitHub](https://langfuse.com/issue) 申请官方支持新模型。
 
 ![Langfuse 项目设置中的模型定义表格，展示匹配
-  模式和各单位的价格](https://langfuse.com/images/docs/model-definitions-settings.jpg)
+  模式和各单位的价格](../../../../public/images/docs/model-definitions-settings.jpg)
 
 ### 默认价格何时更新
 

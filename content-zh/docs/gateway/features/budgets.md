@@ -12,7 +12,7 @@ description: 设置预算，为每个网关密钥、每个用户以及整个组�
 
 你可以在 **AI Gateway → Budgets** 下管理预算。
 
-![预算页面，包含组织预算、随时间变化的支出，以及一张列出网关密钥及其各自预算下支出的表格](https://langfuse.com/images/docs/ai-gateway/budgets.png)
+![预算页面，包含组织预算、随时间变化的支出，以及一张列出网关密钥及其各自预算下支出的表格](../../../../public/images/docs/ai-gateway/budgets.png)
 
 ## 预算类型
 

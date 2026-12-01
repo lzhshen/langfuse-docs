@@ -14,6 +14,8 @@ description: Langfuse（开源）帮助你追踪与分析 LLM 应用。了解追
 
 Langfuse 将应用的数据组织为三个核心概念：观测、追踪与会话。
 
+![会话包含追踪，追踪包含观测](../../../public/images/academy/academy-trace-hierarchy.png)
+
 ### 观测与追踪
 
 `Observations` 是你应用中的一个个独立步骤：LLM 调用、工具调用、检索步骤等。它们可以嵌套，以反映应用的结构，并且 Langfuse 支持多种 LLM 专用的[观测类型](https://langfuse.com/docs/observability/features/observation-types)，例如 _generations_ 和 _events_。（Langfuse 把 span 称作观测；`span` 本身也是一种特定的观测类型。）
@@ -39,7 +41,7 @@ classDiagram
 
 Langfuse UI 中的示例会话
 
-![会话视图](https://langfuse.com/images/docs/session.png)
+![会话视图](../../../public/images/docs/session.png)
 
 对于有多轮对话或工作流的应用，建议使用会话。请参考[会话](features/sessions.md)文档，为你的追踪添加会话。
 

@@ -45,7 +45,7 @@ export LANGFUSE_GATEWAY_HOST="https://gateway.cloud.langfuse.com"
 
 打开 **AI Gateway → Connections & Models → Models**，在 **Connection** 筛选器中选择一个连接。列表会显示每个模型去掉连接前缀后的名称、它支持的路由，以及是否已启用。调用模型时，把连接名作为前缀加上。
 
-![Connections & Models 页面的 Models 标签，已筛选到一个连接，列出带复制按钮的模型名称、它们支持的路由，以及每个模型的 Enabled 开关](https://langfuse.com/images/docs/ai-gateway/models-list.png)
+![Connections & Models 页面的 Models 标签，已筛选到一个连接，列出带复制按钮的模型名称、它们支持的路由，以及每个模型的 Enabled 开关](../../../../public/images/docs/ai-gateway/models-list.png)
 
 如果页面显示 "No connections yet"，说明你的组织还没有添加
 连接。请联系你的管理员。

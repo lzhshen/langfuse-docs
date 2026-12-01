@@ -10,7 +10,7 @@ description: 查看 Langfuse AI Gateway 可以调用哪些模型、如何按提�
 
 作为管理员，你可以管理允许使用哪些模型。本页说明模型列表从哪来、管理员如何选择模型，以及应当发送哪个模型 ID。
 
-![AI Gateway 的 Connections & Models 页面，Models 标签下是可搜索的模型列表，已按一个连接筛选，还有 API 格式筛选和每个模型的 Enabled 开关](https://langfuse.com/images/docs/ai-gateway/models-manage.png)
+![AI Gateway 的 Connections & Models 页面，Models 标签下是可搜索的模型列表，已按一个连接筛选，还有 API 格式筛选和每个模型的 Enabled 开关](../../../../public/images/docs/ai-gateway/models-manage.png)
 
 ## 支持的提供商
 

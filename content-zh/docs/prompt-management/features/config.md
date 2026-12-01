@@ -14,7 +14,7 @@ Langfuse 中的提示词 `config` 是附加在每个提示词上的**可选任�
 
 由于 config 是**与提示词一起版本化**的，你可以在一个地方管理所有参数。这样切换模型、更新 schema 或调整行为时都无需改动应用代码。
 
-![提示词 config](https://langfuse.com/images/docs/prompt-management-config.png)
+![提示词 config](../../../../public/images/docs/prompt-management-config.png)
 
 ## 设置 config
 

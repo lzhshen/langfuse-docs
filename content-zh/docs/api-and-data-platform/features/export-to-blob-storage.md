@@ -29,7 +29,7 @@ sidebarTitle: 导出到 Blob 存储
 3. 选择文件格式、调度频率、导出模式和字段组。
 4. 启用该集成并保存。首次运行会在稍后开始。
 
-![Blob 存储集成配置](https://langfuse.com/images/docs/blob-storage.png)
+![Blob 存储集成配置](../../../../public/images/docs/blob-storage.png)
 
 <span id="export-modes" />
 

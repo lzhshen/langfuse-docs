@@ -31,9 +31,9 @@ Langfuse 的[数据模型](data-model.md)有三个分组层级：观测（一个
 
 一条追踪在 Langfuse UI 中显示为追踪树和 [agent 图](features/agent-graphs.md)：
 
-![追踪树](https://langfuse.com/images/docs/faq/good-trace-tree.png)
+![追踪树](../../../public/images/docs/faq/good-trace-tree.png)
 
-![agent 图](https://langfuse.com/images/docs/faq/good-trace-agent-graph.png)
+![agent 图](../../../public/images/docs/faq/good-trace-agent-graph.png)
 
 ## 查看追踪树
 
@@ -64,11 +64,11 @@ Langfuse 的[数据模型](data-model.md)有三个分组层级：观测（一个
 
 **一个 generation 包住整个循环。** 你只能看到聚合后的成本与最终输出。
 
-![被折叠成一个 generation 的 agent 循环](https://langfuse.com/images/docs/faq/good-trace-agent-collapsed-generation.png)
+![被折叠成一个 generation 的 agent 循环](../../../public/images/docs/faq/good-trace-agent-collapsed-generation.png)
 
 **每次模型调用各自一个 generation。** 你能看到每一步之后的思考、token 和成本。
 
-![交错着 generation 的 agent 循环](https://langfuse.com/images/docs/faq/good-trace-agent-interleaved-generations.png)
+![交错着 generation 的 agent 循环](../../../public/images/docs/faq/good-trace-agent-interleaved-generations.png)
 
 ### 是否捕获了思考过程？
 
@@ -78,7 +78,7 @@ Langfuse 的[数据模型](data-model.md)有三个分组层级：观测（一个
 
 树中的观测并非都对理解应用做了什么有用。HTTP [观测](data-model.md#观测追踪与会话)、数据库查询和框架内部实现常常只增加杂乱信息，给不出有意义的洞察。如果你看到这类观测污染了追踪树，可以把它们[过滤掉](https://langfuse.com/faq/all/unwanted-http-database-spans)。
 
-![追踪树中的噪声观测](https://langfuse.com/images/docs/faq/good-trace-noisy-spans.png)
+![追踪树中的噪声观测](../../../public/images/docs/faq/good-trace-noisy-spans.png)
 
 ## 选择好的名称
 
@@ -104,7 +104,7 @@ Langfuse 的[数据模型](data-model.md)有三个分组层级：观测（一个
 
 对你**查看最多的观测**，要多花些心思配置。你很可能在追踪页和会话页上创建预筛选视图。你在这里筛选出的观测，就是被看得最多的那些。对它们问一句：**要快速评估一条追踪或会话，我需要一眼看到什么？**
 
-![带输入输出的追踪表](https://langfuse.com/images/docs/faq/good-trace-tracing-table-io.png)
+![带输入输出的追踪表](../../../public/images/docs/faq/good-trace-tracing-table-io.png)
 
 `GENERATION` 观测常见的输入/输出：
 
@@ -144,7 +144,7 @@ Langfuse 的[数据模型](data-model.md)有三个分组层级：观测（一个
 
 你可以在 Langfuse UI 的 `GENERATION` 观测上看到这些属性。
 
-![Langfuse 中的 generation 属性](https://langfuse.com/images/docs/faq/good-trace-generation-attributes.png)
+![Langfuse 中的 generation 属性](../../../public/images/docs/faq/good-trace-generation-attributes.png)
 
 ### 为筛选与报表选择属性
 
@@ -184,7 +184,7 @@ Langfuse 的[数据模型](data-model.md)有三个分组层级：观测（一个
 
 如果你的应用是单请求、单响应，调用之间没有连续性，多半不需要会话。
 
-![Langfuse 中的会话视图](https://langfuse.com/images/docs/faq/good-trace-sessions-view.png)
+![Langfuse 中的会话视图](../../../public/images/docs/faq/good-trace-sessions-view.png)
 
 #### 如何用会话 ID 埋点追踪
 

@@ -28,7 +28,7 @@ Langfuse 的[定价](https://langfuse.com/pricing)基于每个计费周期的计
 | Langfuse Cloud | **Billing** | Owner          |
 | 自托管         | **Usage**   | Owner 或 Admin |
 
-![组织用量明细，按项目堆叠展示每日单元数量，带有按项目和按类型切换、日期范围选择器以及 CSV 下载](https://langfuse.com/images/changelog/2026-10-06-organization-usage-breakdown.png)
+![组织用量明细，按项目堆叠展示每日单元数量，带有按项目和按类型切换、日期范围选择器以及 CSV 下载](../../../public/images/changelog/2026-10-06-organization-usage-breakdown.png)
 
 - **选择时间范围。** 预设范围从 **Past 1 day** 到 **Past 1 year**，会按小时、天、周或月自动分桶。所有分桶都使用 UTC。
 - **选择分组方式。** 选择 **By project** 找出造成峰值的项目，或选择 **By type** 对比追踪、观测、评分与分面摘要。
@@ -42,7 +42,7 @@ Langfuse 的[定价](https://langfuse.com/pricing)基于每个计费周期的计
 
 要估算一个月内的用量，选择最近 30 天，并把 **Total Trace Count**、**Total Observation Count** 与 **Total Score Count** 相加（包含数值型与分类型评分组件）。如果该项目使用了 Topics，还要加上同一时间段内组织用量明细中的分面摘要。
 
-![Langfuse Usage Management 仪表盘，展示追踪、观测与评分的总数](https://langfuse.com/images/docs/self-hosted-usage-management-dashboard.png)
+![Langfuse Usage Management 仪表盘，展示追踪、观测与评分的总数](../../../public/images/docs/self-hosted-usage-management-dashboard.png)
 
 例如，一个没有分面摘要的项目会按如下方式统计单元数量：
 

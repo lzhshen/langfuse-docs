@@ -132,7 +132,7 @@ Langfuse 可以在你的 AWS 账户中代入 IAM 角色，而不必保存 AWS �
 
 在 OpenAI gpt-5 调用上强制把 reasoning effort 设为 `minimal` 的示例：
 
-![追踪详情](https://langfuse.com/images/docs/llm-connection-provider-options.png)
+![追踪详情](../../../public/images/docs/llm-connection-provider-options.png)
 
 为 Google 模型（Google AI Studio 和 Google Vertex AI）控制思考过程的提供商选项示例：
 

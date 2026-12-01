@@ -50,11 +50,11 @@ flowchart LR
 _Langfuse 界面中的 release_
 
 ![追踪表中的 release
-  属性](https://langfuse.com/images/docs/release-attribute.png)
+  属性](../../../../public/images/docs/release-attribute.png)
 
 _Langfuse 界面中的 version 参数_
 
-![单个 generation 上的 version](https://langfuse.com/images/docs/version-attribute.png)
+![单个 generation 上的 version](../../../../public/images/docs/version-attribute.png)
 
 ## 设置发布
 

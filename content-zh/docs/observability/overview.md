@@ -12,7 +12,7 @@ description: "面向 LLM 应用的开源应用追踪与可观测性。捕获追�
 
 下面是 Langfuse UI 中的一个追踪示例：
 
-![Langfuse UI 中的追踪示例，展示了多步骤 agent 工作流中的嵌套观测、时序、输入、输出与元数据。](https://langfuse.com/images/docs/tracing-overview.png)
+![Langfuse UI 中的追踪示例，展示了多步骤 agent 工作流中的嵌套观测、时序、输入、输出与元数据。](../../../public/images/docs/tracing-overview.png)
 
 [**观看这段演示**](https://langfuse.com/watch-demo)，了解 Langfuse 可观测性以及如何将它集成到你的应用中。
 
@@ -25,7 +25,7 @@ description: "面向 LLM 应用的开源应用追踪与可观测性。捕获追�
 
 ## 使用你的追踪
 
-追踪数据进来之后，下一步是理解它们，并用你学到的东西改进你的 agent。阅读 [Langfuse Academy 中的监控章节](https://langfuse.com/academy/monitoring)，学习如何充分利用你的追踪。
+追踪数据进来之后，下一步是理解它们，并用你学到的东西改进你的 agent。阅读 [Langfuse Academy 中的监控章节](../../academy/monitoring.md)，学习如何充分利用你的追踪。
 
 如果需要针对具体功能的实现指导，可以从下面这些最常见的功能开始：
 

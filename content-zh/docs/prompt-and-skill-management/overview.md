@@ -12,11 +12,11 @@ description: 在 Langfuse（开源）中管理并版本化提示词与 agent ski
 
 **提示词**
 
-![Prompt Management 展示了版本历史、生产标签、结构化指令、变量和可复用的提示词引用](https://langfuse.com/images/docs/prompt-management.png)
+![Prompt Management 展示了版本历史、生产标签、结构化指令、变量和可复用的提示词引用](../../../public/images/docs/prompt-management.png)
 
 **Skill**
 
-![Skill Management 展示了 skill 的版本历史、生产标签、SKILL.md 指令和配套的参考文件](https://langfuse.com/images/changelog/2026-11-03-skill-management-editor.png)
+![Skill Management 展示了 skill 的版本历史、生产标签、SKILL.md 指令和配套的参考文件](../../../public/images/changelog/2026-11-03-skill-management-editor.png)
 
 [**观看这段演示**](https://langfuse.com/watch-demo)，了解 Langfuse 提示词管理以及如何把它集成到你的应用中。
 

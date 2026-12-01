@@ -33,7 +33,7 @@ description: 网关 API 密钥让客户端通过认证访问 Langfuse AI Gateway
 6. 可选地设置[**预算**](budgets.md)。
 7. 选择 **Create key** 并复制密钥串。它只显示一次。
 
-![创建网关密钥对话框，包含 Issued as 选项、名称、过期时间和元数据字段](https://langfuse.com/images/docs/ai-gateway/create-key.png)
+![创建网关密钥对话框，包含 Issued as 选项、名称、过期时间和元数据字段](../../../../public/images/docs/ai-gateway/create-key.png)
 
 创建、编辑和撤销密钥都会记录到[审计日志](../../administration/audit-logs.md)。
 

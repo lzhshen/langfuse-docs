@@ -9,7 +9,7 @@ sidebarTitle: Playground
 
 直接在 Langfuse Prompt Playground 中测试并迭代你的提示词。调整提示词与模型参数，观察不同模型如何响应这些输入变化。这样你就能快速迭代提示词，为你的 LLM 应用优化出最佳结果，而无需在工具之间切换，也无需写任何代码。
 
-![Langfuse Playground 并排对比两个已执行的支持类提示词变体，模型输出已完成](https://langfuse.com/images/docs/playground-overview.png)
+![Langfuse Playground 并排对比两个已执行的支持类提示词变体，模型输出已完成](../../../../public/images/docs/playground-overview.png)
 
 ## 核心功能
 
@@ -63,13 +63,13 @@ _[视频：在 Playground 中调用工具](https://static.langfuse.com/docs-vide
 
 你可以在 Playground 中添加提示词变量，模拟提示词的不同输入。
 
-![Playground 变量面板，包含一个支持类提示词的 context 与 customer-question 值](https://langfuse.com/images/docs/playground-variables.png)
+![Playground 变量面板，包含一个支持类提示词的 context 与 customer-question 值](../../../../public/images/docs/playground-variables.png)
 
 ### 使用你喜欢的模型
 
 在 Langfuse 项目设置中为想用的模型添加 API 密钥，即可使用你喜欢的模型。了解如何[配置 LLM 连接](../../administration/llm-connection.md)。
 
-![Playground 的模型高级设置，包含 temperature、输出 token 上限、Top P 以及额外的提供商选项](https://langfuse.com/images/docs/playground-model-selection.png)
+![Playground 的模型高级设置，包含 temperature、输出 token 上限、Top P 以及额外的提供商选项](../../../../public/images/docs/playground-model-selection.png)
 
 此外，许多 LLM 提供商允许在调用模型时传入额外参数。在模型选择下拉菜单中打开“Additional Options”后，你就可以在 Playground 中传入这些参数。更多信息请阅读[关于额外提供商选项的文档](../../administration/llm-connection.md#高级配置)。
 

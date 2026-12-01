@@ -6,7 +6,7 @@ description: 在 Langfuse 数据集上运行你的第一个离线评估，并比
 
 # 用数据集做评估
 
-本指南带你建立数据集、在其上运行实验，并评估结果。这适合在把改动部署到生产之前做评估。如果你还不清楚要评估什么，[选择评估什么](https://langfuse.com/academy/evaluate/choosing-what-to-evaluate)会给你更多帮助。关于数据集与实验如何配合，见[数据集](https://langfuse.com/academy/datasets)和[实验](https://langfuse.com/academy/experiments)。
+本指南带你建立数据集、在其上运行实验，并评估结果。这适合在把改动部署到生产之前做评估。如果你还不清楚要评估什么，[选择评估什么](../../../academy/evaluate/choosing-what-to-evaluate.md)会给你更多帮助。关于数据集与实验如何配合，见[数据集](../../../academy/datasets.md)和[实验](../../../academy/experiments.md)。
 
 **从 Langfuse 开始** [注册](https://langfuse.com/cloud)
 
@@ -311,7 +311,7 @@ npx tsx seed-dataset.ts
 
 在 Langfuse UI 中打开 [**Datasets**](https://cloud.langfuse.com/project/~/datasets)，点击 `+ New dataset`。如果你想在下一步不改脚本就运行示例实验，把它命名为 `san-francisco-sites`。
 
-![新建数据集按钮](https://langfuse.com/images/docs/create_dataset.png)
+![新建数据集按钮](../../../../public/images/docs/create_dataset.png)
 
 你可以逐个添加条目、导入 CSV，或从已有追踪中添加用例。在旧金山的示例中，每个条目的 `input` 是一个问题，而 `expected output` 是景点名称。条目数量和输入结构都可以按你的用例自由选择。
 
@@ -520,5 +520,5 @@ Answer the question about a site in San Francisco. Return only the site's offici
 - 不写任务函数，用[通过 UI 运行实验](../experiments/experiments-via-ui.md)来比较提示词和模型。
 - 探索完整的[实验运行器 SDK](../experiments/experiments-via-sdk.md)，包括异步评估器、并发和运行级指标。
 - 把[实验接入 CI/CD](../experiments/experiments-ci-cd.md)，在部署前捕获回归。
-- [编写可信赖的评估器](https://langfuse.com/academy/evaluate/writing-evaluators)。
+- [编写可信赖的评估器](../../../academy/evaluate/writing-evaluators.md)。
 - 为你的应用在[代码评估器](../evaluation-methods/code-evaluators.md)、[LLM-as-a-Judge](../evaluation-methods/llm-as-a-judge.md)和人工审阅之间做选择。

@@ -32,7 +32,7 @@ sidebarTitle: 数据删除
 要删除单条追踪，打开它的详情页，点击 `Delete` 按钮。
 确认你要删除该追踪。
 
-![删除单条追踪](https://langfuse.com/images/docs/delete-single-trace.png)
+![删除单条追踪](../../../public/images/docs/delete-single-trace.png)
 
 **API**
 
@@ -48,7 +48,7 @@ DELETE /api/public/traces/{traceId}​
 
 要批量删除追踪，在追踪列表中选中它们，然后点 `Delete`（位于 `Actions` 下拉菜单中）。
 
-![批量删除追踪](https://langfuse.com/images/docs/delete-trace-batch.png)
+![批量删除追踪](../../../public/images/docs/delete-trace-batch.png)
 
 **API**
 
@@ -210,7 +210,7 @@ print(f"Submitted {submitted} traces for deletion.")
 选中当前页的全部条目，再在顶部栏切换为全部条目。
 然后选择 `Delete`（在 `Actions` 下拉菜单中）。
 
-![按查询删除追踪](https://langfuse.com/images/docs/delete-filtered-traces.png)
+![按查询删除追踪](../../../public/images/docs/delete-filtered-traces.png)
 
 ### 限制
 
@@ -259,7 +259,7 @@ Langfuse 中的大多数删除是即时完成的，但追踪数据的删除不�
 
 如果你是某个组织的唯一所有者，必须先添加另一位所有者，或者[删除该组织](#删除组织)，然后才能删除自己的账号。
 
-![删除用户账号](https://langfuse.com/images/docs/delete-account-settings.png)
+![删除用户账号](../../../public/images/docs/delete-account-settings.png)
 
 删除账号会移除该用户记录，以及该用户的组织和项目成员关系、会话和已关联的登录方式。共享资源上对该用户的引用（例如提示词、API 密钥或评估器上的「created by」）会被置空。组织、项目及其中的数据（追踪、观测、评分、数据集、提示词）不会被删除；如有需要请单独删除。
 

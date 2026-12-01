@@ -22,7 +22,7 @@ description: 当组织的支出超过预设金额阈值时接收通知，更好�
 
 想排查哪些项目或单元类型推动了你的用量，请参阅[监控组织用量](billable-units.md#对比各项目的用量)。
 
-![在 Langfuse 中配置支出提醒](https://langfuse.com/images/docs/spend-alerts.png)
+![在 Langfuse 中配置支出提醒](../../../public/images/docs/spend-alerts.png)
 
 ## 工作原理
 

@@ -25,7 +25,7 @@ MCP 通过 `_meta` 字段约定支持上下文传播。把 OpenTelemetry 上下�
 3. 在服务端侧提取并恢复该上下文
 4. 服务端的所有操作都继承客户端的追踪上下文
 
-![MCP Tracing 截图](https://langfuse.com/images/docs/mcp-server-trace.png)
+![MCP Tracing 截图](../../../../public/images/docs/mcp-server-trace.png)
 
 [Langfuse 中的示例追踪链接](https://cloud.langfuse.com/project/cloramnkj0002jz088vzn1ja4/traces/a7706e389c0f8d7f2f71d8d187bdf22c?timestamp=2025-10-15T12%3A32%3A49.362Z&observation=a4a1419ad946722c)
 

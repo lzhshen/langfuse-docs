@@ -10,17 +10,19 @@ description: 使用 Langfuse，你可以在一个地方汇总所有 LLM 评估�
 
 **从 Langfuse 开始** [注册](https://langfuse.com/cloud)
 
-![Langfuse 实验对比，展示带评分的实验结果，以及一个包含输入和输出的实验条目追踪。](https://langfuse.com/images/docs/experiment-comparison-peek-view.png)
+![Langfuse 实验对比，展示带评分的实验结果，以及一个包含输入和输出的实验条目追踪。](../../../public/images/docs/experiment-comparison-peek-view.png)
 
-评估贯穿 [AI 工程循环](https://langfuse.com/academy/ai-engineering-loop)的大部分环节：你为生产环境中的线上追踪打分，把有意思的示例变成数据集，运行实验以对比改动，再用人工或自动评估器评判结果。它既发生在**在线**场景，针对线上生产追踪；也发生在**离线**场景，即发布改动之前。
+评估贯穿 [AI 工程循环](../../academy/ai-engineering-loop.md)的大部分环节：你为生产环境中的线上追踪打分，把有意思的示例变成数据集，运行实验以对比改动，再用人工或自动评估器评判结果。它既发生在**在线**场景，针对线上生产追踪；也发生在**离线**场景，即发布改动之前。
+
+![AI 工程循环](../../../public/images/academy/academy-loop-default.png)
 
 AI 工程循环：
 
-- [追踪](https://langfuse.com/academy/tracing)：追踪、会话、agent、提示词
-- [监控](https://langfuse.com/academy/monitoring)：仪表盘、LLM-as-judge、反馈
-- [构建数据集](https://langfuse.com/academy/datasets)：数据集、把功能当作测试
-- [实验](https://langfuse.com/academy/experiments)：提示词、模型、代码变体
-- [评估](https://langfuse.com/academy/evaluate)：评判器、自定义评估、标注
+- [追踪](../../academy/tracing.md)：追踪、会话、agent、提示词
+- [监控](../../academy/monitoring.md)：仪表盘、LLM-as-judge、反馈
+- [构建数据集](../../academy/datasets.md)：数据集、把功能当作测试
+- [实验](../../academy/experiments.md)：提示词、模型、代码变体
+- [评估](../../academy/evaluate.md)：评判器、自定义评估、标注
 
 在生产环境中，对应用做追踪和监控，并直接针对监控暴露出的问题迭代。在开发阶段，构建数据集，然后实验和评估，不断迭代直到某个改动足够好。部署它，循环又会在新的追踪上重新开始。
 

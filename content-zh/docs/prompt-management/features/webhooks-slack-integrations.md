@@ -18,15 +18,15 @@ description: 当 Langfuse 中的提示词版本被创建、更新或删除时，
 
 进入 `Prompts`，点击 `Automations`。
 
-![选择事件](https://langfuse.com/images/docs/webhook-navigation.png)
+![选择事件](../../../../public/images/docs/webhook-navigation.png)
 
 点击 `Create Automation`。
 
-![选择事件](https://langfuse.com/images/docs/webhook-create.png)
+![选择事件](../../../../public/images/docs/webhook-create.png)
 
 选择要监听的事件。
 
-![选择事件](https://langfuse.com/images/docs/webhook-trigger.png)
+![选择事件](../../../../public/images/docs/webhook-trigger.png)
 
 选择应触发 Webhook 的提示词版本操作：
 
@@ -44,7 +44,7 @@ description: 当 Langfuse 中的提示词版本被创建、更新或删除时，
 
 ### 配置请求
 
-![配置请求](https://langfuse.com/images/docs/webhook-action.png)
+![配置请求](../../../../public/images/docs/webhook-action.png)
 
 - **URL**：接受 POST 请求的 HTTPS 端点。
 - **Headers**：默认包含以下请求头：
@@ -183,18 +183,18 @@ export function verifyLangfuseSignature(
 
 ### 将 Slack 与 Langfuse 授权连接
 
-![配置请求](https://langfuse.com/images/docs/slack/slack-connection-auth-init.png)
+![配置请求](../../../../public/images/docs/slack/slack-connection-auth-init.png)
 
 - Langfuse 通过 OAuth 连接到 Slack。
 - 我们会把 Slack 密钥加密后存储在自己的数据库中。
 
 ### 选择接收通知的频道
 
-![配置请求](https://langfuse.com/images/docs/slack/slack-connection-channel-select.png)
+![配置请求](../../../../public/images/docs/slack/slack-connection-channel-select.png)
 
 - 你可以选择一个接收通知的频道。
 - 你可以先试运行，确认消息能到达你的频道。
 
 ### 在 Slack 中查看消息
 
-![配置请求](https://langfuse.com/images/docs/slack/slack-prompt-message.png)
+![配置请求](../../../../public/images/docs/slack/slack-prompt-message.png)

@@ -6,7 +6,7 @@ description: 在 Langfuse 中给线上生产追踪打分。设置一个评估器
 
 # 评估生产流量
 
-本指南带你给 Langfuse 中线上生产追踪打分。如果你还不清楚要评估什么，先从[选择评估什么](https://langfuse.com/academy/evaluate/choosing-what-to-evaluate)开始。关于评估器、评分与规则如何配合，见[核心概念](../core-concepts.md)。
+本指南带你给 Langfuse 中线上生产追踪打分。如果你还不清楚要评估什么，先从[选择评估什么](../../../academy/evaluate/choosing-what-to-evaluate.md)开始。关于评估器、评分与规则如何配合，见[核心概念](../core-concepts.md)。
 
 **从 Langfuse 开始** [注册](https://langfuse.com/cloud)
 
@@ -119,7 +119,7 @@ _[视频：端到端设置在线评估](https://static.langfuse.com/docs-videos/
 
 打开 [Evaluators 页面](https://cloud.langfuse.com/project/~/evals)，点击 **New evaluator**。选一个模板，或从零创建评估器。
 
-![Evaluators 页面，带有 New evaluator 按钮和模板起点](https://langfuse.com/images/docs/evaluation/create-evaluator.png)
+![Evaluators 页面，带有 New evaluator 按钮和模板起点](../../../../public/images/docs/evaluation/create-evaluator.png)
 
 - **[LLM-as-a-Judge](../evaluation-methods/llm-as-a-judge.md) 用 LLM 打分。** 适合需要语言理解的质量维度，比如相关性、语气，或某个请求是否超出范围。你需要先配置一个 [LLM 连接](../../administration/llm-connection.md)。
 - **[决策模型评估器](../evaluation-methods/decision-models.md) 提出带类型的问题。** 适合你想在每个观测上都拿到的标签、评分档位或是/否标记。你需要先配置一个提供决策模型的 [LLM 连接](../../administration/llm-connection.md)。
@@ -129,7 +129,7 @@ _[视频：端到端设置在线评估](https://static.langfuse.com/docs-videos/
 
 在右侧筛选出有代表性的生产观测，选择其中一个，运行评估器，反复迭代直到结果符合你的预期。
 
-![用样本观测测试 LLM-as-a-Judge 评估器](https://langfuse.com/images/docs/evaluation/test-llm-evaluator.png)
+![用样本观测测试 LLM-as-a-Judge 评估器](../../../../public/images/docs/evaluation/test-llm-evaluator.png)
 
 ### 给传入追踪挂上规则
 
@@ -159,6 +159,6 @@ _[为什么我的观测级评估器没有执行？](https://langfuse.com/faq/all
 
 ## 下一步
 
-- [阅读 Langfuse Academy 的评估模块](https://langfuse.com/academy/evaluate)，决定要衡量什么，以及如何写出可信赖的评估器
+- [阅读 Langfuse Academy 的评估模块](../../../academy/evaluate.md)，决定要衡量什么，以及如何写出可信赖的评估器
 - [设置告警](../../observability/features/alerts.md)，在评分低于阈值时收到通知
 - [在自定义仪表盘中分析质量](../../metrics/features/custom-dashboards.md)

@@ -8,7 +8,7 @@ description: 了解 Langfuse 中 LLM 评估背后的基础概念：评分、评�
 
 本页深入讲解评估的各个概念，以及 Langfuse 中可用的能力。
 
-如果你还在决定*要衡量什么*，[Langfuse Academy 中的「选择评估对象」](https://langfuse.com/academy/evaluate/choosing-what-to-evaluate)会讲解如何把观测到的失败转化为一小组指标，[「编写好的评估器」](https://langfuse.com/academy/evaluate/writing-evaluators)则讲解如何让这些检查值得信任。
+如果你还在决定*要衡量什么*，[Langfuse Academy 中的「选择评估对象」](../../academy/evaluate/choosing-what-to-evaluate.md)会讲解如何把观测到的失败转化为一小组指标，[「编写好的评估器」](../../academy/evaluate/writing-evaluators.md)则讲解如何让这些检查值得信任。
 
 准备好开始了吗？
 
@@ -21,19 +21,21 @@ description: 了解 Langfuse 中 LLM 评估背后的基础概念：评分、评�
 
 ## 评估循环
 
-LLM 应用通常有一个持续的[测试与监控循环](https://langfuse.com/academy/ai-engineering-loop)。
+LLM 应用通常有一个持续的[测试与监控循环](../../academy/ai-engineering-loop.md)。
 
-**[离线评估](https://langfuse.com/academy/evaluate)让你在部署前用固定数据集测试应用。** 你让新的提示词或模型跑测试用例，查看[评分](#评分)，反复迭代直到结果满意，然后部署改动。在 Langfuse 中，你可以通过运行[实验](#实验)来完成这件事。
+**[离线评估](../../academy/evaluate.md)让你在部署前用固定数据集测试应用。** 你让新的提示词或模型跑测试用例，查看[评分](#评分)，反复迭代直到结果满意，然后部署改动。在 Langfuse 中，你可以通过运行[实验](#实验)来完成这件事。
 
-**[在线评估](https://langfuse.com/academy/monitoring)为线上追踪打分，捕捉真实流量中的问题。** 当你发现数据集没有覆盖的边界情况时，把它们加回数据集，让以后的实验能捕捉到。
+**[在线评估](../../academy/monitoring.md)为线上追踪打分，捕捉真实流量中的问题。** 当你发现数据集没有覆盖的边界情况时，把它们加回数据集，让以后的实验能捕捉到。
+
+![AI 工程循环](../../../public/images/academy/academy-loop-default.png)
 
 AI 工程循环：
 
-- [追踪](https://langfuse.com/academy/tracing)：追踪、会话、agent、提示词
-- [监控](https://langfuse.com/academy/monitoring)：仪表盘、LLM-as-judge、反馈
-- [构建数据集](https://langfuse.com/academy/datasets)：数据集、把功能当作测试
-- [实验](https://langfuse.com/academy/experiments)：提示词、模型、代码变体
-- [评估](https://langfuse.com/academy/evaluate)：评判器、自定义评估、标注
+- [追踪](../../academy/tracing.md)：追踪、会话、agent、提示词
+- [监控](../../academy/monitoring.md)：仪表盘、LLM-as-judge、反馈
+- [构建数据集](../../academy/datasets.md)：数据集、把功能当作测试
+- [实验](../../academy/experiments.md)：提示词、模型、代码变体
+- [评估](../../academy/evaluate.md)：评判器、自定义评估、标注
 
 在生产环境中，对应用做追踪和监控，并直接针对监控暴露出的问题迭代。在开发阶段，构建数据集，然后实验和评估，不断迭代直到某个改动足够好。部署它，循环又会在新的追踪上重新开始。
 
@@ -146,7 +148,7 @@ Langfuse 会预填指标、评估器过滤器和标签，并排除评估器的�
 4. 点击「操作」→「评估」。
 5. 选择评估器，对选中的追踪运行它。
 
-![批量评估前已应用过滤器的追踪表格](https://langfuse.com/images/docs/llm-as-a-judge/observation-backfill.png)
+![批量评估前已应用过滤器的追踪表格](../../../public/images/docs/llm-as-a-judge/observation-backfill.png)
 
 生成的评分会挂到每条选中追踪中匹配的观测上。
 
@@ -177,7 +179,7 @@ Langfuse 会预填指标、评估器过滤器和标签，并排除评估器的�
 
 你通常想给这些实验结果打分。你可以使用各种[评估方法](#评估方法)，它们接收数据集条目和任务函数产生的输出，并按你定义的标准产出一个评分。基于这些评分，你就能完整了解应用在所有测试用例上的表现。
 
-![实验流程](https://langfuse.com/images/docs/evaluation/experiments-flow.jpg)
+![实验流程](../../../public/images/docs/evaluation/experiments-flow.jpg)
 
 你可以对比实验运行，看新的提示词版本是否提升了评分，或找出应用表现吃力的具体输入。基于这些实验结果，你可以决定该改动是否已可以部署到生产环境。
 

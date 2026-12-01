@@ -13,7 +13,7 @@ Langfuse n8n 节点把 [Langfuse 的提示词管理](https://langfuse.com/docs/p
 **示例 n8n 工作流中的 Langfuse 节点：**
 
 ![langfuse 的
-  n8n 节点](https://langfuse.com/images/docs/prompt-management-node-in-n8n-workflow.png)
+  n8n 节点](../../../../public/images/docs/prompt-management-node-in-n8n-workflow.png)
 
 想追踪 n8n 工作流？请参阅 [n8n/Langfuse 集成页面](https://langfuse.com/integrations/no-code/n8n)。
 

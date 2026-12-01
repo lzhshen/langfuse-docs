@@ -46,7 +46,7 @@ sidebarTitle: 标签
 - 按标签切分[自定义仪表盘](../../metrics/features/custom-dashboards.md)和[指标](../../metrics/features/metrics-api.md)，例如对比 `checkout` 与 `support-bot` 的成本或延迟。
 - 按功能、端点或工作流组织追踪，而不把这类分类混进环境、用户或会话。
 
-  ![带 Trace Tags 列的追踪表](https://langfuse.com/images/docs/tags-traces-table.png)
+  ![带 Trace Tags 列的追踪表](../../../../public/images/docs/tags-traces-table.png)
 
 ## 标签之后无法修改
 

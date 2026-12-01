@@ -38,7 +38,7 @@ Langfuse 的审计日志系统全面跟踪所有系统活动，详细记录谁�
 
 审计日志查看器在 Enterprise Edition 中提供，它可以：
 
-![审计日志界面](https://langfuse.com/images/changelog/2025-01-21-audit-logs.png)
+![审计日志界面](../../../public/images/changelog/2025-01-21-audit-logs.png)
 
 ### 访问控制
 

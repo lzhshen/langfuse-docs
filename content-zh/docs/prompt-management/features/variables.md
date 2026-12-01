@@ -20,7 +20,7 @@ description: 使用在运行时解析的变量，把动态文本插入提示词�
 
 在 Langfuse UI 中创建提示词时，只需在提示词文本的任意位置使用双花括号 `{{variable_name}}` 来定义变量。
 
-![Langfuse Playground 变量面板，为 context 和 customer-question 占位符填写了示例值](https://langfuse.com/images/docs/playground-variables.png)
+![Langfuse Playground 变量面板，为 context 和 customer-question 占位符填写了示例值](../../../../public/images/docs/playground-variables.png)
 
 变量在**文本提示词**和**对话提示词**中都可用。你可以在任何消息内容中使用它们。
 

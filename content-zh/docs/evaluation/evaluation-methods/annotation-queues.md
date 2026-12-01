@@ -42,7 +42,7 @@ _[视频：创建并使用标注队列](https://static.langfuse.com/docs-videos/
 3. 点击 `Add to queue`，把选中的追踪、会话或观测添加到队列。
 4. 选择你要加入追踪、会话或观测的队列。
 
-![标注](https://langfuse.com/images/docs/add_multiple_items_to_queue.png)
+![标注](../../../../public/images/docs/add_multiple_items_to_queue.png)
 
 **单条条目**
 
@@ -51,7 +51,7 @@ _[视频：创建并使用标注队列](https://static.langfuse.com/docs-videos/
 1. 点击 `Annotate` 下拉菜单。
 2. 选择你要加入该追踪、会话或观测的队列。
 
-![标注](https://langfuse.com/images/docs/add_to_queue.png)
+![标注](../../../../public/images/docs/add_to_queue.png)
 
 ### 处理标注队列
 

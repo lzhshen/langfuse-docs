@@ -8,8 +8,8 @@ sidebarTitle: 用户反馈
 
 用户反馈用来衡量你的 AI 是否真的帮到了用户。用它发现质量问题、构建更好的评估数据集，并基于真实的用户体验排定改进优先级。在 Langfuse 中，反馈以[评分](https://langfuse.com/docs/scores)的形式采集，并关联到追踪。
 
-![用户反馈示例](https://langfuse.com/images/docs/observability/user-feedback-example.png)
-![反馈分析](https://langfuse.com/images/docs/observability/user-feedback-score.png)
+![用户反馈示例](../../../../public/images/docs/observability/user-feedback-example.png)
+![反馈分析](../../../../public/images/docs/observability/user-feedback-score.png)
 
 ## 反馈类型
 
@@ -92,7 +92,7 @@ function FeedbackButtons({ messageId }: { messageId: string }) {
 
 反馈会作为评分出现在追踪上。你可以按 `user-feedback < 1` 筛选，找出评价较低的回答。
 
-![反馈分析](https://langfuse.com/images/docs/observability/user-feedback-score.png)
+![反馈分析](../../../../public/images/docs/observability/user-feedback-score.png)
 
 ## 服务端反馈
 
@@ -124,7 +124,7 @@ else:
 
 用 LLM 作为裁判，自动评估每个回答在用户情绪、满意度或参与度等方面的表现。这样无需用户介入，你就能收集到大规模的反馈。
 
-![LLM-as-a-Judge 评估语气](https://langfuse.com/images/docs/observability/llm-as-a-judge-feedback.png)
+![LLM-as-a-Judge 评估语气](../../../../public/images/docs/observability/llm-as-a-judge-feedback.png)
 
 实现方式与示例见 [LLM-as-a-Judge 评估器](../../evaluation/evaluation-methods/llm-as-a-judge.md)。
 

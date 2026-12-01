@@ -49,7 +49,7 @@ Langfuse 中复杂 AI agent 工作流的可视化表示。Agent 图谱展示追�
 
 相关：追踪、LLM-as-a-Judge、数据集、评估器
 
-[了解更多](https://langfuse.com/academy/ai-engineering-loop)
+[了解更多](../academy/ai-engineering-loop.md)
 
 ### 告警
 

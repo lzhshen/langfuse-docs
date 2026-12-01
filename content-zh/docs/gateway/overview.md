@@ -31,7 +31,7 @@ AI 正被用在公司的许多不同领域：工程师使用编码 agent，生�
 
 如果你有反馈、问题或功能需求，请[在 GitHub 上提出](https://github.com/orgs/langfuse/discussions/19686)。
 
-![Gateway 分析页面，展示总成本、请求数、token 数、成本随时间的变化，以及每个用户的成本与请求数](https://langfuse.com/images/docs/ai-gateway/analytics.png)
+![Gateway 分析页面，展示总成本、请求数、token 数、成本随时间的变化，以及每个用户的成本与请求数](../../../public/images/docs/ai-gateway/analytics.png)
 
 ## Langfuse AI Gateway 能做什么
 

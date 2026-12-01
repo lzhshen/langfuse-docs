@@ -600,17 +600,17 @@ console.log(await result.format());
 - **导航到** `Your Project` > `Datasets`
 - **点击**你想为其设置远程实验触发器的数据集
 
-  ![带首都城市基准的数据集列表](https://langfuse.com/images/docs/navigate-to-dataset.png)
+  ![带首都城市基准的数据集列表](../../../../public/images/docs/navigate-to-dataset.png)
 
 ### 打开设置页
 
 **点击** `Run experiment` 打开设置页
 
-![数据集实验标签页及 Run experiment 按钮](https://langfuse.com/images/docs/trigger-process.png)
+![数据集实验标签页及 Run experiment 按钮](../../../../public/images/docs/trigger-process.png)
 
 **点击** `Configure`（在 `via Webhook` 下）。
 
-![已选中 via Webhook 的 Run Experiment 对话框](https://langfuse.com/images/docs/trigger-remote-experiment-1.png)
+![已选中 via Webhook 的 Run Experiment 对话框](../../../../public/images/docs/trigger-remote-experiment-1.png)
 
 ### 配置 webhook
 
@@ -619,13 +619,13 @@ console.log(await result.format());
 
 远程实验触发请求可以选择携带与[提示词 webhook](../../prompt-management/features/webhooks-slack-integrations.md)相同的、经 HMAC 签名的 `x-langfuse-signature` 请求头。在设置表单中启用请求签名，并在 **Advanced Options** 中配置额外的自定义请求头。已有的、不带签名或自定义请求头的触发器仍可继续工作。你的端点应快速返回 2xx 响应，并异步运行实验。
 
-![带请求签名和自定义请求头的远程实验触发设置表单](https://langfuse.com/images/docs/trigger-remote-experiment-2.png)
+![带请求签名和自定义请求头的远程实验触发设置表单](../../../../public/images/docs/trigger-remote-experiment-2.png)
 
 ### 触发实验
 
 配置完成后，团队成员可以通过 **via Webhook** 选项下的 `Run` 按钮触发远程实验。Langfuse 会把数据集元数据（ID 和名称）以及自定义配置一起发送到你的 webhook。
 
-![已配置的 via Webhook 选项，含 Run 按钮和设置控件](https://langfuse.com/images/docs/trigger-remote-experiment-3.png)
+![已配置的 via Webhook 选项，含 Run 按钮和设置控件](../../../../public/images/docs/trigger-remote-experiment-3.png)
 
 </Steps>
 

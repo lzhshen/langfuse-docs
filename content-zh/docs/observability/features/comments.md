@@ -14,7 +14,7 @@ sidebarTitle: 评论
 - 协调提示词的改进
 - 在开发与评审过程中留下反馈
 
-  ![带有 @mentions 和表情回应的评论](https://langfuse.com/images/changelog/2025-10-29-comment-mentions.png)
+  ![带有 @mentions 和表情回应的评论](../../../../public/images/changelog/2025-10-29-comment-mentions.png)
 
 ## 支持的对象类型
 

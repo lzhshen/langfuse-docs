@@ -213,11 +213,11 @@ await startActiveObservation("agent-run", async () => {
 
 选中一个 **generation**，打开 **Preview → Skills**。展开可用 skill 列表即可看到版本链接。**Requested** 和 **Not requested** 区分由该 generation 的工具调用请求的 skill；查看工具结果以确认加载成功：
 
-![一个 generation 上报了四个可用 skill，并请求了 refund-policy v1。](https://langfuse.com/images/changelog/2026-11-03-skill-management-generation.png)
+![一个 generation 上报了四个可用 skill，并请求了 refund-policy v1。](../../../public/images/changelog/2026-11-03-skill-management-generation.png)
 
 选中一次成功的 **loadSkill** 工具调用，打开 **Preview → Skills**。展开已加载 skill 列表，再展开某个 skill 的文件数量，即可看到已加载的路径：
 
-![一个 skill 加载工具，显示 refund-policy 版本 1 及其已加载的 SKILL.md 资源。](https://langfuse.com/images/changelog/2026-11-03-skill-management-tool-load.png)
+![一个 skill 加载工具，显示 refund-policy 版本 1 及其已加载的 SKILL.md 资源。](../../../public/images/changelog/2026-11-03-skill-management-tool-load.png)
 
 ## 查看跨运行的使用情况
 
@@ -225,6 +225,6 @@ await startActiveObservation("agent-run", async () => {
 
 使用 **Any**、**Available** 或 **Loaded** 筛选观测。点击 **File usage** 下的文件，可显示加载它的调用；清除 **File** 筛选即可取消这一限制。
 
-![refund-policy 的 Usage 标签页，显示可用与已加载数量、每个文件的加载次数以及已关联的观测。](https://langfuse.com/images/changelog/2026-11-03-skill-management-usage.png)
+![refund-policy 的 Usage 标签页，显示可用与已加载数量、每个文件的加载次数以及已关联的观测。](../../../public/images/changelog/2026-11-03-skill-management-usage.png)
 
 如果缺了 skill 或已加载文件，参见[故障排查](https://langfuse.com/faq/all/skill-management-limits-and-troubleshooting#missing-trace-skills)。

@@ -10,9 +10,9 @@ Langfuse 指标从[可观测性](https://langfuse.com/docs/observability)与[评
 
 指标可以通过[可自定义仪表盘](features/custom-dashboards.md)和 [Metrics API](features/metrics-api.md) 灵活切片与组合。设置[告警](../observability/features/alerts.md)，在指标越过阈值时收到通知。
 
-关于如何判断哪些指标值得追踪，以及如何把看到的结果转化为具体修复，请阅读 [Langfuse Academy 中的监控课程](https://langfuse.com/academy/monitoring)及其[错误分析](https://langfuse.com/academy/monitoring/error-analysis)章节。
+关于如何判断哪些指标值得追踪，以及如何把看到的结果转化为具体修复，请阅读 [Langfuse Academy 中的监控课程](../../academy/monitoring.md)及其[错误分析](../../academy/monitoring/error-analysis.md)章节。
 
-![Langfuse 指标仪表盘，展示追踪量、模型成本、评估评分、观测趋势和模型使用情况](https://langfuse.com/images/docs/llm-analytics.png)
+![Langfuse 指标仪表盘，展示追踪量、模型成本、评估评分、观测趋势和模型使用情况](../../../public/images/docs/llm-analytics.png)
 
 ## 功能
 

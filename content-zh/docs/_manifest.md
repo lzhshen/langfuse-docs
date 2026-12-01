@@ -8,6 +8,7 @@ description: content-zh/docs 译文与英文源文件的对应关系、源快照
 ## 源快照
 
 - 英文源：`public/md-src/docs/`，共 131 个 `.md`（外加 `/docs` 落地页 `public/md-src/docs.md`，对应 `content-zh/docs/index.md`）。
+- 第二棵译文树：`public/md-src/academy/` 共 16 个 `.md`（外加 `/academy` 落地页 `public/md-src/academy.md`），对应 `content-zh/academy/`。`japan/` 是日文版，不译。
 - 源提交：`895961aaa`（`fix(md-src): absolute URLs and plain headings in static markdown output`）。
 - 生成本地快照：`node scripts/copy_md_sources.js`。该目录被 `.gitignore` 忽略，`prebuild` 会先清空再重建，**不要**把译文放进 `public/md-src/`。
 
@@ -18,13 +19,17 @@ description: content-zh/docs 译文与英文源文件的对应关系、源快照
 - `content-zh/docs/_glossary.md`：术语与规则，翻译前必读。
 - `content-zh/docs/_plan.md`：剩余文档的分档依据、选定范围（A+B 共 104 篇）与 5 个执行批次。
 - `content-zh/docs/_manifest.md`：本文件。
+- `content-zh/academy/<相对路径>.md` 与 `public/md-src/academy/` 一一对应，例外是落地页 `public/md-src/academy.md` 对应 `content-zh/academy/index.md`。
 
 ## 校验
 
 ```bash
-node scripts/verify-docs-zh.js                 # 校验全部译文
-node scripts/verify-docs-zh.js content-zh/docs/xxx.md  # 校验单篇
+node scripts/verify-docs-zh.js                        # 校验 docs 与 academy 全部译文
+node scripts/verify-docs-zh.js content-zh/docs/xxx.md # 校验单篇
+node scripts/verify-docs-zh.js content-zh/academy     # 校验一个目录
 ```
+
+重写链接（可重复执行）：`node scripts/relink-docs-zh.js --write`。它把指向已译页面的绝对 URL 换成相对文件链接，并让锚点跟随译后标题；docs 与 academy 之间可以互相引用。
 
 等价于 `pnpm docs-zh:verify`（若本机 `postinstall` 能跑通）。
 
@@ -76,6 +81,43 @@ node scripts/verify-docs-zh.js content-zh/docs/xxx.md  # 校验单篇
 - **`/docs` 落地页**：`public/md-src/docs.md` 对应 `content-zh/docs/index.md`，本轮未译。`_plan.md` 的 104 篇按 `public/md-src/docs/` 的相对路径枚举，该落地页不在其中。
 - **C 档 16 篇与 D 档 3 篇**：理由见 `content-zh/docs/_plan.md`。
 - **`public/md-src/faq/` 下 129 篇 FAQ**：本轮不译，理由同上。
+
+## Academy 译文
+
+`content-zh/academy/` 共 17 篇：英文 16 篇加 `/academy` 落地页。
+
+| 译文                                                       | 源                                              |
+| ---------------------------------------------------------- | ----------------------------------------------- |
+| `content-zh/academy/index.md`                              | `academy.md`（`/academy` 落地页）               |
+| `content-zh/academy/ai-engineering-loop.md`                | `academy/ai-engineering-loop.md`                |
+| `content-zh/academy/tracing.md`                            | `academy/tracing.md`                            |
+| `content-zh/academy/monitoring.md`                         | `academy/monitoring.md`                         |
+| `content-zh/academy/monitoring/capturing-signals.md`       | `academy/monitoring/capturing-signals.md`       |
+| `content-zh/academy/monitoring/error-analysis.md`          | `academy/monitoring/error-analysis.md`          |
+| `content-zh/academy/datasets.md`                           | `academy/datasets.md`                           |
+| `content-zh/academy/datasets/designing-great-datasets.md`  | `academy/datasets/designing-great-datasets.md`  |
+| `content-zh/academy/experiments.md`                        | `academy/experiments.md`                        |
+| `content-zh/academy/experiments/cost-optimization.md`      | `academy/experiments/cost-optimization.md`      |
+| `content-zh/academy/evaluate.md`                           | `academy/evaluate.md`                           |
+| `content-zh/academy/evaluate/choosing-what-to-evaluate.md` | `academy/evaluate/choosing-what-to-evaluate.md` |
+| `content-zh/academy/evaluate/writing-evaluators.md`        | `academy/evaluate/writing-evaluators.md`        |
+| `content-zh/academy/examples.md`                           | `academy/examples.md`                           |
+| `content-zh/academy/examples/customer-support-chatbot.md`  | `academy/examples/customer-support-chatbot.md`  |
+| `content-zh/academy/examples/music-streaming-dj.md`        | `academy/examples/music-streaming-dj.md`        |
+| `content-zh/academy/library.md`                            | `academy/library.md`                            |
+
+`academy/japan/` 的 11 篇是同一批页面的日文版，不进入中文树。`content-zh/docs/` 中原先指向 `langfuse.com/academy/...` 的链接已改成本地文件链接。
+
+## Academy 图表
+
+Academy 的图（循环图、追踪树、trace 视图、成本与错误分析步骤图、DJ 界面）在站点上是 React 组件，纯 Markdown 渲染不出来，因此站点的 `.md` 与译文都只有文字。现在这些组件统一改为输出图片：
+
+- 截图存放在 `public/images/academy/academy-*.png`，每个变体一张（循环图按高亮步骤分 5 张，日文版另有一套 `-ja`）。
+- `lib/markdown-component-renderers.js` 里的 `renderLoopDiagramFigure` 等渲染器把组件替换为 `![](...)`，所以 `public/md-src/academy/**` 与任何 Markdown 阅读器都能直接看到图。
+- 日文页面有些组件是 `@/components/academy/japan/*` 下以原名导入的，渲染器按 import 路径判断语言，日文页取 `-ja` 截图。
+- `content-zh` 是纯文件夹，不是站点路由，图片因此写成指向仓库内的相对路径（`../../public/images/...`），Markdown 预览直接读本地文件即可显示，离线也能看。`scripts/relink-docs-zh.js` 负责把 `https://langfuse.com/images/...` 与 `/images/...` 两种写法统一改成这个相对路径，`scripts/verify-docs-zh.js` 按图片指向的文件而不是字面 URL 比对，因此英文源与译文的写法不同也视为一致。
+
+校验：`node scripts/copy_md_sources.js` 后，`/academy/*.md` 引用的每张图都在磁盘上且返回 `image/png`；`content-zh/academy` 与英文源逐篇图片数量一致。
 
 ## 已知取舍
 

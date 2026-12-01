@@ -29,25 +29,25 @@ _[视频：手动为 generation 评分](https://static.langfuse.com/docs-videos/
 
 在追踪、会话或观测的详情页点击 `Annotate`，打开标注表单。
 
-![标注](https://langfuse.com/images/docs/trigger_annotation.png)
+![标注](../../../../public/images/docs/trigger_annotation.png)
 
 ### 选择要使用的评分配置
 
-![标注](https://langfuse.com/images/docs/select_score_configs.png)
+![标注](../../../../public/images/docs/select_score_configs.png)
 
 ### 设置评分值
 
-![标注](https://langfuse.com/images/docs/set_score_values.png)
+![标注](../../../../public/images/docs/set_score_values.png)
 
 ### 添加评分评论（可选）
 
-![标注](https://langfuse.com/images/docs/scores_comment.png)
+![标注](../../../../public/images/docs/scores_comment.png)
 
 ### 查看评分
 
 要查看你在追踪或观测上新添加的评分，请**点击**追踪或观测详情页上的 `Scores` 标签页。
 
-![评分详情表格](https://langfuse.com/images/docs/see_created_scores.png)
+![评分详情表格](../../../../public/images/docs/see_created_scores.png)
 
 </Steps>
 
@@ -60,7 +60,7 @@ _[视频：手动为 generation 评分](https://static.langfuse.com/docs-videos/
 - 为你想要评估的维度设置[评分配置](https://langfuse.com/faq/all/manage-score-configs)
 - 执行一次[通过 UI 的实验](../experiments/experiments-via-ui.md)或[通过 SDK 的实验](../experiments/experiments-via-sdk.md)，生成待审阅的结果
 
-  ![在对比视图中标注](https://langfuse.com/images/changelog/2025-10-23-annotate-compare-view-overview.png)
+  ![在对比视图中标注](../../../../public/images/changelog/2025-10-23-annotate-compare-view-overview.png)
 
 对比视图保留完整的实验上下文：你审阅每一条条目时，输入、输出和自动评分都会显示。添加标注评分时汇总指标会同步更新，让你能跟踪整个实验的进展。
 

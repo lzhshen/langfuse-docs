@@ -138,7 +138,7 @@ _[视频：设置代码评估器](https://static.langfuse.com/docs-videos/2026-0
 
 前往 Evaluators 页面，点击 **New evaluator**。在模板库中选择 **代码评估器**，然后选择 Python 或 TypeScript。
 
-![带有 New evaluator 按钮的 Evaluators 页面](https://langfuse.com/images/docs/evaluation/create-evaluator.png)
+![带有 New evaluator 按钮的 Evaluators 页面](../../../../public/images/docs/evaluation/create-evaluator.png)
 
 ### 定义并测试评估器
 
@@ -150,7 +150,7 @@ _[视频：设置代码评估器](https://static.langfuse.com/docs-videos/2026-0
 
 与 LLM-as-a-Judge 不同，代码评估器没有单独的变量映射步骤。你的代码直接从 `ctx` 读取所需数据。
 
-![用样例观测测试代码评估器](https://langfuse.com/images/docs/evaluation/test-code-evaluator.png)
+![用样例观测测试代码评估器](../../../../public/images/docs/evaluation/test-code-evaluator.png)
 
 ### 保存评估器
 
@@ -423,7 +423,7 @@ function evaluate({
 在追踪表格中筛选环境 `langfuse-code-eval`，即可显示代码评估器的执行追踪：
 
 ![筛选出代码评估器执行记录的追踪
-  表格](https://langfuse.com/images/docs/code-evaluators/debugging.png)
+  表格](../../../../public/images/docs/code-evaluators/debugging.png)
 
 <Details>
 <Summary>代码评估器执行状态</Summary>

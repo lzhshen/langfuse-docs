@@ -538,7 +538,7 @@ _[什么时候应该调用 `langfuse.flush()`？](data-model.md#后台处理)_
 
 **4. 运行你的应用，在 Langfuse 中查看追踪：**
 
-![Langfuse 中的第一条追踪](https://langfuse.com/images/docs/observability/first-trace-python.png)
+![Langfuse 中的第一条追踪](../../../public/images/docs/observability/first-trace-python.png)
 
 查看 [Langfuse 中的这条追踪](https://cloud.langfuse.com/project/cloramnkj0002jz088vzn1ja4/traces/b8789d62464dc7627016d9748a48ad0d?observation=5c7c133ec919ded7&timestamp=2025-12-03T14:56:19.285Z)。
 
@@ -709,7 +709,7 @@ _[一条好的追踪长什么样？](best-practices.md)_
 
 追踪开始流入之后，打开 [Topics](https://langfuse.com/docs/observability/features/topics)，把相似的追踪自动归入命名的聚类。你无需手动逐条查看追踪，就能了解用户都在问什么、交互进行得如何、你的应用在哪些地方吃力。你还可以探索其他的[后续步骤](#后续步骤)，但 Topics 通常是上手最容易、价值最高的地方。
 
-![展示聚类追踪与追踪摘要的 Topics 矩形树图视图](https://langfuse.com/images/blog/introducing-topics/launch-thumbnail.jpg)
+![展示聚类追踪与追踪摘要的 Topics 矩形树图视图](../../../public/images/blog/introducing-topics/launch-thumbnail.jpg)
 
 </Steps>
 
@@ -725,7 +725,7 @@ _[一条好的追踪长什么样？](best-practices.md)_
 
 ## 后续步骤
 
-现在第一条追踪已经进入 Langfuse，可以通过阅读 [Langfuse Academy 中关于监控的章节](https://langfuse.com/academy/monitoring)来学会读懂你的追踪。
+现在第一条追踪已经进入 Langfuse，可以通过阅读 [Langfuse Academy 中关于监控的章节](../../academy/monitoring.md)来学会读懂你的追踪。
 
 或者，如果你已经清楚自己要找什么，下面是最常用的功能：
 

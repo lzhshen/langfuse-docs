@@ -58,7 +58,7 @@ sidebarTitle: 评分分析
 5. **探索**分布图，了解评分值如何分布
 6. **检查**随时间变化趋势图，跟踪时间上的模式
 
-![单评分分析](https://langfuse.com/images/docs/score-analytics-boolean-single.png)
+![单评分分析](../../../../public/images/docs/score-analytics-boolean-single.png)
 
 ### 对比两个评分
 
@@ -75,7 +75,7 @@ sidebarTitle: 评分分析
 4. **在**匹配数据与全量数据两个标签页中**对比**分布
 5. **跟踪**两个评分随时间如何共同变化
 
-![布尔评分对比](https://langfuse.com/images/docs/score-analytics-boolean-compare.png)
+![布尔评分对比](../../../../public/images/docs/score-analytics-boolean-compare.png)
 
 </Steps>
 

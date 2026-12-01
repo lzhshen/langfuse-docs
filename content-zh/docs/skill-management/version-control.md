@@ -175,7 +175,7 @@ curl --request PATCH \
 
 在 UI 中发布 skill 时，先检查文件变更，再创建版本。已保存的 skill 视图会显示它的文件树、版本历史、标签，以及 Files 和 Usage 标签页。
 
-![已保存的 refund-policy skill，包含文件树、版本历史、标签，以及 Files 和 Usage 标签页。](https://langfuse.com/images/changelog/2026-11-03-skill-management-editor.png)
+![已保存的 refund-policy skill，包含文件树、版本历史、标签，以及 Files 和 Usage 标签页。](../../../public/images/changelog/2026-11-03-skill-management-editor.png)
 
 ## 相关资源
 

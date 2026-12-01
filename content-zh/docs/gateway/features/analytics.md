@@ -15,7 +15,7 @@ description: 按用户、API 密钥与模型跟踪 Langfuse AI Gateway 的成本
 - **所有者和管理员**能看到组织中全部的网关用量，包括 **User** 筛选器，以及每个用户的成本与请求数。选中用户后，**Gateway key** 筛选器会收窄为这些用户名下的密钥（不含服务账号密钥）。
 - **拥有 AI Gateway 角色的人**只能看到用他们自己的网关密钥发出的请求。
 
-  ![网关分析页面，展示总成本、请求数、token 数、成本随时间的变化，以及每个用户的成本与请求数](https://langfuse.com/images/docs/ai-gateway/analytics.png)
+  ![网关分析页面，展示总成本、请求数、token 数、成本随时间的变化，以及每个用户的成本与请求数](../../../../public/images/docs/ai-gateway/analytics.png)
 
 ## 图表只使用网关数据
 

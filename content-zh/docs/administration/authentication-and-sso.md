@@ -61,7 +61,7 @@ Langfuse 仅通过 OIDC 支持 **Enterprise SSO**（例如 Okta、Authentik、On
 - **授权：** Enterprise SSO 不会在注册时为新用户自动预配[角色](rbac.md)。用户必须被邀请加入组织，可以通过 UI（设置 > 成员）或 [SCIM API](scim-and-org-api.md)。
 - **登录：** 要用 Enterprise SSO 提供方登录，请（1）输入你的邮箱地址，（2）点击「继续」。你将被重定向到 Enterprise SSO 提供方进行身份验证。
 
-  ![SSO 登录流程](https://langfuse.com/images/security/sso-signin.png)
+  ![SSO 登录流程](../../../public/images/security/sso-signin.png)
 
 ### 在 Langfuse Cloud 上配置 Enterprise SSO
 

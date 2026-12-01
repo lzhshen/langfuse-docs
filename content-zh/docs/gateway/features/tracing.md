@@ -10,7 +10,7 @@ description: Langfuse AI Gateway 为每次模型调用记录的内容、FULL 与
 
 网关会把它路由的每次模型调用记录为一条 Langfuse [generation](../../observability/data-model.md)。网关追踪就是普通的 Langfuse 追踪，因此你可以像对待 SDK 产生的追踪一样对它们做筛选、评估和图表分析。
 
-![网关记录的 Codex 对话在 Langfuse 会话视图中的样子，包含消息、工具调用、成本和 token 用量](https://langfuse.com/images/docs/ai-gateway/tracing-session.png)
+![网关记录的 Codex 对话在 Langfuse 会话视图中的样子，包含消息、工具调用、成本和 token 用量](../../../../public/images/docs/ai-gateway/tracing-session.png)
 
 ## 摄取模式
 

@@ -120,7 +120,7 @@ _[什么时候需要调用 `langfuse.flush()`？](../data-model.md#后台处理)
 
 **4. 运行应用，在 Langfuse 中查看追踪：**
 
-![Langfuse 中的第一个追踪](https://langfuse.com/images/docs/observability/first-trace-python.png)
+![Langfuse 中的第一个追踪](../../../../public/images/docs/observability/first-trace-python.png)
 
 在 Langfuse 中查看[该追踪](https://cloud.langfuse.com/project/cloramnkj0002jz088vzn1ja4/traces/b8789d62464dc7627016d9748a48ad0d?observation=5c7c133ec919ded7&timestamp=2025-12-03T14:56:19.285Z)。
 
@@ -191,7 +191,7 @@ _[什么时候需要使用 `shutdown()`？](../data-model.md#后台处理)_
 npx tsx index.ts
 ```
 
-![Langfuse 中的第一个追踪](https://langfuse.com/images/docs/observability/first-trace.png)
+![Langfuse 中的第一个追踪](../../../../public/images/docs/observability/first-trace.png)
 
 在 Langfuse 中查看[该追踪](https://cloud.langfuse.com/project/cloramnkj0002jz088vzn1ja4/traces/ef10df7b3f9e4a8adc834c18934bace0?timestamp=2025-12-03T14%3A44%3A10.907Z&observation=c71b480595bbe18c)。
 
